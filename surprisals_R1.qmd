@@ -243,7 +243,7 @@ Now, $S_i$ can be large for two distinct and interrelated reasons: either becaus
 
 That is, in the general case, where we are searching for surprisals over the conditional model without $\bm{X}$ being fixed, the behavior of $S_i$ is determined by that of the joint distribution:
 $$
-  \Pr(S_i > s) = \int \mathbbm{1}(-\log f_Z(z \mid \bm{x}) > s) f_Z(z \mid \bm{x}) f_X(\bm{x})\,dz\,d\bm{x}.
+  \Pr(S_i > s) = \int \mathds{1}(-\log f_Z(z \mid \bm{x}) > s) f_Z(z \mid \bm{x}) f_X(\bm{x})\,dz\,d\bm{x}.
 $$
 This clarifies that extreme behavior in $S_i$ can result from extreme values of $Z$, $\bm{X}$, or simply values of $Z$ and $\bm{X}$ where $f_Z(Z \mid \bm{X})$ is very small. Critically, the latter can occur even when $Z$ and $\bm{X}$ take on values that are typical for their marginal distribution, but which are not well-captured by the assumed conditional model.
 
