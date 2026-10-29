@@ -14,7 +14,7 @@ AMBA.png
 EQUIS.png
 MBSportrait.jpg
 monash2.png
-surprisals_files/*
-surprisals_cache/*
+*_files/*
+*_cache/*
 /.uvr/library/
 /.uvr/activate*
