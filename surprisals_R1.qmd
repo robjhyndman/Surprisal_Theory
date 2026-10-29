@@ -141,7 +141,7 @@ We will usually not know $F$, and so we need to estimate it from data or from th
 
 Our approach begins with an assumed $F$, which may be estimated from data, or obtained from theory. This distribution is used to compute the surprisal values $\{s_1,\dots,s_n\}$.
 
-If we also use the assumed distribution $F$ to compute the tail probabilities, we obtain $p_i = \int I\{f(\bm{y}) \le e^{-s_i}\} d\bm{y}$, where $I$ is the indicator function. However, this makes the strong assumption that $F$ is an accurate representation of the data, and in practice it may be poorly estimated or mis-specified.
+If we also use the assumed distribution $F$ to compute the tail probabilities, we obtain $p_i = \int \mathds{1}\{f(\bm{y}) \le e^{-s_i}\} d\bm{y}$, where $\mathds{1}$ is the indicator function. However, this makes the strong assumption that $F$ is an accurate representation of the data, and in practice it may be poorly estimated or mis-specified.
 
 So, instead, we use one of the following two approximations:
 
