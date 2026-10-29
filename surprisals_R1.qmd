@@ -125,7 +125,7 @@ This makes clear that the surprisal probability is related to the highest densit
 
 If $F = N(\mu, \sigma^2)$, then $p_i = 2[1 - \Phi(|y_i - \mu|/\sigma)]$, where $\Phi$ is the standard Normal distribution function. In this case, identifying anomalies as observations with $p_i < \alpha$ is equivalent to a z-score test with the threshold set to $\Phi^{-1}(1 - \alpha/2)$. Hence, our approach can be seen as a generalization of anomaly detection methods based on z-scores including Grubbs' test [@Grubbs1950].
 
-It can also be seen as a generalization of other anomaly detection methods. For example, the Hampel identifier, due to a proposal of Frank Hampel [@Davies1993], is designed to identify anomalies in a time series based on whether an observation is very different from the neighboring observations. It denotes an observation as an anomaly if $|y_t - m_t|/a_t > \tau$, where
+It can also be seen as a generalization of other anomaly detection methods. For example, the Hampel identifier, due to a proposal of Frank Hampel [@Hampel1986;@Davies1993], is designed to identify anomalies in a time series based on whether an observation is very different from the neighboring observations. It denotes an observation as an anomaly if $|y_t - m_t|/a_t > \tau$, where
 \begin{align*}
   m_t & = \text{median}(y_{t-h}, \dots, y_{t+h}),                 \\
   \text{and}\qquad
