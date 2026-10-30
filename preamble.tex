@@ -3,3 +3,5 @@
 \mathtoolsset{showonlyrefs,mathic=true}
 
 \newcommand{\E}{\mathbb{E}}
+
+\AtBeginDocument{\urlstyle{tt}\ifdefined\harvardurl\renewcommand{\harvardurl}[1]{\textbf{URL:} \url{#1}}\fi}
