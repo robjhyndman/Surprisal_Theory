@@ -154,12 +154,12 @@
 \usepackage{amsthm}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
-\theoremstyle{plain}
-\newtheorem{corollary}{Corollary}[section]
 \theoremstyle{definition}
 \newtheorem{definition}{Assumption}[section]
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
+\theoremstyle{plain}
+\newtheorem{corollary}{Corollary}[section]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Proof}}
 \newtheorem*{remark}{Remark}
@@ -176,11 +176,16 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={Anomaly detection using surprisals},
   pdfauthor={Rob J Hyndman; David T Frazier},
-  pdfkeywords={Extreme value theory, Generalized Pareto
-Distribution, Outlier detection, Tail bounds},
+  pdfkeywords={\xmpquote{Extreme value theory}, \xmpquote{Generalized
+Pareto Distribution}, \xmpquote{Outlier detection}, \xmpquote{Tail
+bounds}},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},

@@ -61,5 +61,6 @@ create_fig_expt1 <- function(norm, t4) {
     ggplot(aes(x = y, y = Probability, col = Estimate, lty = Distribution)) +
     geom_line() +
     facet_wrap(~Model, scales = "free_x") +
+    guides(lty = guide_legend(order = 1), col = guide_legend(order = 2)) +
     theme(legend.position = "bottom")
 }

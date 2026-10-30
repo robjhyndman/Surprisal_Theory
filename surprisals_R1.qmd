@@ -139,7 +139,7 @@ The false anomaly rate is $\alpha = 2[1 - \Phi(\tau/\Phi^{-1}(0.75))]$.
 
 We will usually not know $F$, and so we need to estimate it from data or from theory. Such estimates are particularly fragile or uncertain in areas of low density, which is precisely where we are looking for anomalies. Further, we are seeking a method that does not make strong distributional assumptions.
 
-Our approach begins with an assumed distribution $\widetilde{F}$, with generalized density $\tilde{f}$, which may be estimated from data, or obtained from theory. This distribution is used to compute the surprisal values $\tilde{s}_i = -\log \tilde{f}(\bm{y}_i)$, $i=1,\dots,n$.
+Our approach begins with an assumed distribution $\widetilde{F}$, with generalized density $\tilde{f}$, which may be estimated from data, or obtained from theory. This distribution is used to compute the surprisal values $\tilde{s}_i = -\log \tilde{f}(\bm{y}_i)$, $i = 1,\dots,n$.
 
 If we also use the assumed distribution $\widetilde{F}$ to compute the tail probabilities, we obtain $\hat{p}_i = \int \mathds{1}\{\tilde{f}(\bm{y}) \le e^{-\tilde{s}_i}\} d\widetilde{F}(\bm{y})$, where $\mathds{1}$ is the indicator function. However, this makes the strong assumption that $\widetilde{F}$ is an accurate representation of the data, and in practice it may be poorly estimated or mis-specified.
 
@@ -181,7 +181,7 @@ The GPD approximation uses extreme value theory applied to the (univariate) surp
 
 An important precursor to this work is @lookout who proposed estimating $F$ by a leave-one-out kernel density estimate, and then fitting a Generalized Pareto Distribution (GPD) to the most extreme surprisal values. The underlying idea is that even if $F$ is not particularly well-estimated, the tail of the surprisal distribution should still be well-approximated by a GPD. @lookout2 provide some theoretical justification for this approach in the context of kernel density estimation.
 
-Here we extend that idea to allow $F$ to be any continuous distribution, including conditional distributions; certain discrete distributions can be handled at the cost of additional technicalities, while others would not deliver surprisals with a continuous GPD limit. Specifically, we set the threshold $u$ to be the $100(1-\beta)$% sample quantile of $\{\tilde{s}_i\}_{i=1}^n$, and fit a GPD to the excesses $\tilde{s}_i - u$ of the surprisals above $u$, obtaining estimates $\hat\omega$ and $\hat\xi$ of the scale and shape parameters. We then estimate the probability of a surprisal at least as large as that of each observation by $\hat{p}_i = \beta\left[ 1 - H_{\hat\xi}\{(\tilde{s}_i - u)/\hat\omega\} \right]$, where $H_\xi$ is the GPD distribution function defined below. Observations with $\tilde{s}_i \le u$ are assigned $\hat{p}_i = \beta$.
+Here we extend that idea to allow $F$ to be any continuous distribution, including conditional distributions; certain discrete distributions can be handled at the cost of additional technicalities, while others would not deliver surprisals with a continuous GPD limit. Specifically, we set the threshold $u$ to be the $100(1 - \beta)$% sample quantile of $\{\tilde{s}_i\}_{i=1}^n$, and fit a GPD to the excesses $\tilde{s}_i - u$ of the surprisals above $u$, obtaining estimates $\hat\omega$ and $\hat\xi$ of the scale and shape parameters. We then estimate the probability of a surprisal at least as large as that of each observation by $\hat{p}_i = \beta\left[ 1 - H_{\hat\xi}\{(\tilde{s}_i - u)/\hat\omega\} \right]$, where $H_\xi$ is the GPD distribution function defined below. Observations with $\tilde{s}_i \le u$ are assigned $\hat{p}_i = \beta$.
 
 To justify this approach, specifically to ensure a Pickands--Balkema--de Haan theorem is satisfied, we seek conditions on the distribution of the surprisal $\widetilde{S} := -\log \tilde{f}(\bm{Y})$, where $\bm{Y} \sim F$, and $\tilde{f}$ is the assumed or estimated density function, which may be distinct from $f$. We formulate our results using moments of $\widetilde{S}$, as well as additional regularity conditions. We believe this formulation is helpful as the moment behavior of $\widetilde{S}$ can often be directly discerned at a glance and so does not require that the practitioner have previous knowledge of EVT or any knowledge of the domain of attraction to which $\widetilde{S}$ belongs. For instance, if we know that $Y \sim N(0,1)$ and $\tilde{f} = f$, then it is immediately obvious that $\widetilde{S}$ is a shifted and scaled chi-squared random variable, and it is taught in undergraduate statistics classes that chi-squared random variables have an exponential moment.
 
@@ -207,14 +207,14 @@ Define the GPD distribution function
 $$
   H_{\xi}(y)=\left\{\begin{array}{lll}
   1-(1+\xi y)^{-1 / \xi}, & \xi \neq 0, & 1+\xi y>0 \\
-  1-e^{-y}, & \xi=0, &
+  1-e^{-y}, & \xi=0. &
   \end{array}\right.
 $$
 
 ::: {#thm-gpd}
 Let $\bm{y}_1,\dots,\bm{y}_n$ be an iid sequence from $F$, and let $\widetilde{S} = -\log \tilde{f}(\bm{Y})$, where $\bm{Y} \sim F$, with $\mu = \E[\widetilde{S}]$. Let the regularity conditions in @def-regular be satisfied with $S = \widetilde{S}$. Then, there exists a scale function $\omega(u) > 0$ such that
 $$
-  \lim_{u \uparrow \infty}\sup_{y \ge 0} \left| \Pr\left( \frac{(\widetilde{S} - \mu) - u}{\omega(u)} \le y\bigg{|}(\widetilde{S} - \mu) > u \right) - H_\xi(y) \right| = 0,
+  \lim_{u \uparrow \infty}\sup_{y \ge 0} \left| \Pr\left( \frac{(\widetilde{S} - \mu) - u}{\omega(u)} \le y\,\Big|\,(\widetilde{S} - \mu) > u \right) - H_\xi(y) \right| = 0,
 $$
 with $\xi = 0$ under @def-bounded or $0 \le \xi \le 1/q$ under @def-poly.
 :::
@@ -229,7 +229,7 @@ Even if the assumed distribution $F$ is not correct, provided the tail of the su
 
 # Applicability for conditional distributions {#sec-conditional}
 
-The theoretical results in @lem-confident and @thm-gpd assume that the surprisal is based on iid data $\bm{Y}$ generated from some unknown distribution. In this way, these results are agnostic as to the dimension of $\bm{Y}$; the resulting surprisal $\widetilde{S}_i = -\log \tilde{f}(\bm{Y}_i)$ is always univariate, and remains iid since any function of $\bm{Y}$ is also iid.
+The theoretical results in @lem-confident and @thm-gpd assume that the surprisal is based on iid data $\bm{Y}$ generated from some unknown distribution. In this way, these results are agnostic to the dimension of $\bm{Y}$; the resulting surprisal $\widetilde{S}_i = -\log \tilde{f}(\bm{Y}_i)$ is always univariate, and remains iid since any function of $\bm{Y}$ is also iid.
 
 However, there are many modeling situations, such as regression settings, where we are not necessarily interested in measuring the surprisal that results from the joint distribution of the data, but along a fixed vector of conditioning variables (e.g., age, or gender). In such cases, we can think of our observed data being the variables $\bm{Y} = (Z,\bm{X})$ where $Z$ is some outcome of interest and $\bm{X}$ are variables that are used to predict or explain $Z$. In such cases, we can directly apply the surprisal approach with a conditional model of the form $\tilde{f}_Z(z \mid \bm{X} = \bm{x})$, and the surprisal $\widetilde{S} = -\log \tilde{f}_Z(Z \mid \bm{X} = \bm{x})$ can be thought of as being computed "conditional on a given $\bm{X} = \bm{x}$".
 
@@ -251,7 +251,7 @@ where $f_Z$ and $f_{\bm{X}}$ denote the true conditional and marginal densities.
 
 ## Standard univariate normal values
 
-Although we need to assume some density function $f$ when computing surprisals, we want the resulting tail probabilities to be robust to a mis-specified distribution. Suppose we generate 1000 observations from a $N(0,1)$ distribution, but use a $t(4)$ distribution to compute the surprisal values. The empirical tail probabilities, and those obtained using the GPD approximation, should still give reasonable estimates of the tail probabilities, despite the incorrect distribution being used to compute the surprisals.
+Although we need to assume some density function $f$ when computing surprisals, we want the resulting tail probabilities to be robust to a mis-specified distribution. Suppose we generate 1000 observations from a $N(0,1)$ distribution $f$, but use a $t(4)$ distribution $\widetilde{f}$ to compute the surprisal values. The empirical tail probabilities, and those obtained using the GPD approximation, should still give reasonable estimates of the tail probabilities, despite the incorrect distribution being used to compute the surprisals.
 
 To study the effect of the assumed distribution, we compute the surprisal values using both the correct Normal density and an incorrect $t(4)$ density. Then, for each set of surprisal values, we estimate the surprisal tail probabilities in three ways: (a) using the same distribution used to compute the surprisal values; (b) using the empirical approximation; and (c) using the GPD approximation fitted to the largest 100 surprisal values.
 
@@ -306,12 +306,13 @@ tar_read(fr_mortality_plot)
 
 ```{r}
 #| label: fig-hampel_fr
+#| fig-pos: "!htb"
 #| fig-cap: Anomalies identified in the French mortality data by year and age. Wars and epidemics in French history are revealed.
 
 tar_read(fr_anomaly_plot)
 ```
 
-We compute the surprisals using the conditional distribution ([-@eq-hampel]), and then compute the surprisal probabilities using the GPD approximation with $\alpha = 0.01$. With so many observations, there is a high likelihood of many false positives, so we only retain anomalies when at least three age groups are anomalous in the same year, and for the same sex. This results in `r NROW(fr_anomalies)` anomalies out of `r NROW(fr_mortality)` observations. @fig-hampel_fr shows these anomalies, which coincide with various wars and epidemics that have occurred over French history:
+We compute the surprisals using the conditional distribution ([-@eq-hampel]), and then compute the surprisal probabilities using the GPD approximation with $\alpha = 0.01$. With so many observations, there is a high likelihood of many false positives, so we only retain anomalies when at least three age groups are anomalous in the same year, and for the same sex. This results in `r NROW(fr_anomalies)` anomalies out of `r NROW(fr_mortality)` observations. @fig-hampel_fr shows these anomalies, which coincide with various wars and epidemics that have occurred over French history [@Bourdelais1987; @french_mortality]:
 
 - 1832, 1849: Cholera outbreaks
 - 1870: Franco--Prussian war
@@ -322,9 +323,9 @@ We compute the surprisals using the conditional distribution ([-@eq-hampel]), an
 
 In addition, there appears to have been unusually high infant mortality in 1834, and unusually high elderly mortality in 1837. The causes of these is unknown.
 
-## Test cricket not outs
 The empirical approximation gives a similar but more conservative result. Each age--sex series contains only `r length(unique(fr_mortality$Year))` years, so with $\alpha = 0.01$ the empirical approximation can flag at most one observation per series (the most extreme one), and it is noisy when $n\alpha$ is this small. Using it instead of the GPD approximation, the same filtering rule gives `r NROW(fr_anomalies_emp)` anomalies rather than `r NROW(fr_anomalies)`. Almost all of these (`r length(intersect(paste(fr_anomalies$Year, fr_anomalies$Sex, fr_anomalies$Age), paste(fr_anomalies_emp$Year, fr_anomalies_emp$Sex, fr_anomalies_emp$Age)))`) are also found by the GPD approximation. The anomalies in 1832 and 1871, the two world wars and the Spanish flu are all still detected, but the weaker signals in 1834, 1837, 1849 (males only) and 1870 are lost. The GPD approximation is able to extrapolate beyond the observed maximum, and so retains more of the anomalies in these small samples.
 
+## Test cricket not outs
 
 ```{r}
 tar_load(c(not_outs, notouts_aug))
