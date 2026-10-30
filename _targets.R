@@ -112,6 +112,22 @@ list(
     fig_of,
     create_of_plot(of_anomalies, of_gmm)
   ),
+  # Response to reviewers
+  tar_target(
+    responses_tex,
+    "responses.tex",
+    format = "file"
+  ),
+  tar_target(
+    refs_bib,
+    "refs.bib",
+    format = "file"
+  ),
+  tar_target(
+    responses,
+    compile_responses(responses_tex, refs_bib),
+    format = "file"
+  ),
   # Paper
   tar_quarto(
     paper,
