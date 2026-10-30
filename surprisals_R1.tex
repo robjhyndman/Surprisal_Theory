@@ -112,7 +112,8 @@
 \addtolength{\textwidth}{1in}%
 \addtolength{\textheight}{1.7in}%
 \addtolength{\topmargin}{-1in}%
-\usepackage{mathtools,todonotes,bm, dsfont}
+\usepackage[no-weekday]{eukdate}
+\usepackage{mathpazo,mathtools,todonotes,bm, dsfont}
 
 \mathtoolsset{showonlyrefs,mathic=true}
 
@@ -155,9 +156,9 @@
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \usepackage{amsthm}
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
-\theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
 \newtheorem{definition}{Assumption}[section]
 \theoremstyle{remark}
@@ -698,7 +699,7 @@ distribution used to compute the surprisal values; (b) using the
 empirical approximation; and (c) using the GPD approximation fitted to
 the largest 100 surprisal values.
 
-\begin{figure}
+\begin{figure}[!htb]
 
 \centering{
 
@@ -785,6 +786,89 @@ the Student-t is heavier-tailed. This suggests that it is safer to err
 on the side of assuming heavier tails, as underestimating tail heaviness
 leads to slow convergence, while overestimating tail heaviness incurs
 relatively little cost.
+
+\subsection{Inlying anomalies in bimodal
+data}\label{inlying-anomalies-in-bimodal-data}
+
+The previous experiments only involve anomalies in the tails of the
+distribution. A key feature of the surprisal approach is that it also
+finds inlying anomalies, such as observations that lie in the
+low-density gap between the modes of a multimodal distribution. To
+demonstrate this, we generate \(n=1000\) observations, of which 990 are
+drawn from the bimodal mixture \(\tfrac12 N(-4,1) + \tfrac12 N(4,1)\),
+and the remaining 10 are inlying anomalies drawn from \(N(0,0.5^2)\),
+which lie in the gap between the two modes.
+
+We compare five methods. In each case the anomaly probability is
+estimated and an observation is flagged as an anomaly if the probability
+is at most \(\alpha = 0.01\). The first four use surprisals, computed
+from either the true mixture density or a two-component Gaussian mixture
+fitted to the data by maximum likelihood (the fit includes the
+anomalies, so it is itself slightly mis-specified), with tail
+probabilities estimated using either the empirical approximation or the
+GPD approximation fitted to the largest 10\% of surprisal values. The
+fifth is the local outlier factor (LOF) of \citet{Breunig2000}, a
+standard density-based method that compares the local density around
+each observation to that of its neighbours. We use \(k=50\) nearest
+neighbours (5\% of \(n\)), and flag the 1\% of observations with the
+largest LOF scores, so that it can be compared with the other methods at
+the same level.
+
+\begin{figure}[!htb]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-expt3-1.pdf}}
+
+}
+
+\caption{\label{fig-expt3}One simulated data set from the bimodal
+experiment, with 10 inlying anomalies between the modes. Each panel
+shows the observations flagged as anomalies at \(\alpha=0.01\) by one
+method. Points are jittered vertically to reduce overplotting.}
+
+\end{figure}%
+
+\begin{longtable}[]{@{}lrr@{}}
+
+\caption{\label{tbl-expt3}Average detection rate of the 10 inlying
+anomalies, and average false anomaly rate among the 990 observations
+from the mixture, over 500 simulated data sets with \(\alpha=0.01\).}
+
+\tabularnewline
+
+\toprule\noalign{}
+Method & Detection rate & False anomaly rate \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Empirical (fitted mixture) & 0.874 & 0.001 \\
+Empirical (true mixture) & 0.881 & 0.001 \\
+GPD (fitted mixture) & 0.959 & 0.003 \\
+GPD (true mixture) & 0.964 & 0.003 \\
+LOF & 0.514 & 0.005 \\
+
+\end{longtable}
+
+Figure~\ref{fig-expt3} shows one simulated data set, and
+Table~\ref{tbl-expt3} summarizes 500 repetitions. LOF finds only about
+half of the inlying anomalies. It is also sensitive to \(k\): with small
+\(k\) the 10 anomalies are each other's nearest neighbours, so they look
+like a small cluster rather than anomalies, and in a preliminary run
+with \(k=5\) and \(k=10\) almost none were found. In contrast, all four
+surprisal-based methods identify most of the inlying anomalies, because
+the density is very low in the gap between the modes, and they do not
+depend on a neighbourhood size. The few anomalies that are missed are
+those furthest from zero, which lie closer to the modes and so are not
+truly unusual under the mixture. The empirical approximation is limited
+by \(n\alpha = 10\): at most about 10 observations can be flagged, and
+some of these are taken up by extreme observations in the tails of the
+modes. The GPD approximation detects more of the inlying anomalies at
+the cost of a slightly higher false anomaly rate, which remains well
+below \(\alpha\). Finally, the results using the fitted mixture are
+almost identical to those using the true mixture, so the approach does
+not require the density to be known.
 
 \section{Applications}\label{sec-applications}
 

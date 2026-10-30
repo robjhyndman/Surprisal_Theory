@@ -2,7 +2,7 @@ library(targets)
 library(tarchetypes)
 
 tar_option_set(
-  packages = c("weird", "tsibble", "tibble", "feasts")
+  packages = c("weird", "tsibble", "tibble", "feasts", "mclust", "dbscan")
 )
 tar_option_set(seed = 2025)
 tar_source()
@@ -37,6 +37,23 @@ list(
   tar_target(
     fig_gpd_shape,
     create_gpd_shape_fig(gpd_shape_estimates)
+  ),
+  # Experiment 3
+  tar_target(
+    expt3_example,
+    get_expt3_example()
+  ),
+  tar_target(
+    fig_expt3,
+    create_fig_expt3(expt3_example)
+  ),
+  tar_target(
+    expt3_sim,
+    get_expt3_sim()
+  ),
+  tar_target(
+    tab_expt3,
+    create_tab_expt3(expt3_sim)
   ),
   # French mortality
   tar_target(
