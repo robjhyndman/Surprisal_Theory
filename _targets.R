@@ -99,6 +99,19 @@ list(
     not_outs_plot,
     create_notouts_plot(not_outs)
   ),
+  # Old Faithful
+  tar_target(
+    of_gmm,
+    fit_of_gmm(weird::oldfaithful)
+  ),
+  tar_target(
+    of_anomalies,
+    find_of_anomalies(weird::oldfaithful, of_gmm)
+  ),
+  tar_target(
+    fig_of,
+    create_of_plot(of_anomalies, of_gmm)
+  ),
   # Paper
   tar_quarto(
     paper,
