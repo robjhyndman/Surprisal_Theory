@@ -47,7 +47,7 @@ create_fr_mortality_plot <- function(fr_mortality) {
     scale_y_log10(labels = scales::comma)
 }
 
-find_fr_anomalies <- function(fr_mortality) {
+find_fr_anomalies <- function(fr_mortality, approximation = "gpd") {
   fr_anomalies <- fr_mortality |>
     group_by(Age, Sex) |>
     mutate(
@@ -55,7 +55,7 @@ find_fr_anomalies <- function(fr_mortality) {
         Mortality,
         bandwidth = 7,
         alpha = 0.01,
-        approximation = "gpd"
+        approximation = approximation
       )
     ) |>
     ungroup() |>

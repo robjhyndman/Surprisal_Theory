@@ -52,6 +52,10 @@ list(
     find_fr_anomalies(fr_mortality)
   ),
   tar_target(
+    fr_anomalies_emp,
+    find_fr_anomalies(fr_mortality, approximation = "empirical")
+  ),
+  tar_target(
     fr_anomaly_plot,
     create_fr_anomaly_plot(fr_anomalies)
   ),

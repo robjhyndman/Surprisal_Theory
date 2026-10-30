@@ -289,7 +289,7 @@ Note that the empirical tail probabilities are identical under both the correct 
 ## French mortality rates
 
 ```{r}
-tar_load(c(fr_mortality, fr_anomalies))
+tar_load(c(fr_mortality, fr_anomalies, fr_anomalies_emp))
 ```
 
 French mortality rates, disaggregated by age (single years) and sex, are available from the @HMD. We will consider male and female data from `r min(fr_mortality$Year)` to `r max(fr_mortality$Year)` over ages `r min(fr_mortality$Age)` to `r max(fr_mortality$Age)`, giving `r fr_mortality |> dplyr::select(Age, Sex) |> dplyr::distinct() |> NROW()` separate time series, each of length `r max(fr_mortality$Year) - min(fr_mortality$Year) + 1`.
@@ -323,6 +323,8 @@ We compute the surprisals using the conditional distribution ([-@eq-hampel]), an
 In addition, there appears to have been unusually high infant mortality in 1834, and unusually high elderly mortality in 1837. The causes of these is unknown.
 
 ## Test cricket not outs
+The empirical approximation gives a similar but more conservative result. Each age--sex series contains only `r length(unique(fr_mortality$Year))` years, so with $\alpha = 0.01$ the empirical approximation can flag at most one observation per series (the most extreme one), and it is noisy when $n\alpha$ is this small. Using it instead of the GPD approximation, the same filtering rule gives `r NROW(fr_anomalies_emp)` anomalies rather than `r NROW(fr_anomalies)`. Almost all of these (`r length(intersect(paste(fr_anomalies$Year, fr_anomalies$Sex, fr_anomalies$Age), paste(fr_anomalies_emp$Year, fr_anomalies_emp$Sex, fr_anomalies_emp$Age)))`) are also found by the GPD approximation. The anomalies in 1832 and 1871, the two world wars and the Spanish flu are all still detected, but the weaker signals in 1834, 1837, 1849 (males only) and 1870 are lost. The GPD approximation is able to extrapolate beyond the observed maximum, and so retains more of the anomalies in these small samples.
+
 
 ```{r}
 tar_load(c(not_outs, notouts_aug))
