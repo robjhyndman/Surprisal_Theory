@@ -63,8 +63,8 @@ list(
   tar_target(
     not_outs,
     cricket_batting |>
-      filter(Innings > 0) |>
-      mutate(prop_no = NotOuts / Innings)
+      filter(Innings > 0, Gender == "Men") |>
+      mutate(prop_no = NotOuts / Innings, RPI = Runs / Innings)
   ),
   tar_target(
     fit_no,
@@ -76,7 +76,7 @@ list(
   ),
   tar_target(
     not_outs_plot,
-    create_notouts_plot(notouts_aug)
+    create_notouts_plot(not_outs)
   ),
   # Paper
   tar_quarto(

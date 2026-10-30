@@ -1,6 +1,6 @@
 fit_notouts <- function(not_outs) {
-  fit <- mgcv::gam(
-    prop_no ~ s(Innings),
+  mgcv::gam(
+    prop_no ~ s(RPI) + s(Start),
     data = not_outs,
     family = binomial(link = logit),
     weights = Innings
@@ -8,36 +8,20 @@ fit_notouts <- function(not_outs) {
 }
 
 augment_notouts <- function(fit, not_outs) {
-  broom::augment(fit, data = not_outs, type.predict = "response")
-}
-
-create_notouts_plot <- function(notouts_aug) {
-  notouts_aug |>
-    ggplot(aes(x = Innings, y = prop_no)) +
-    geom_point(alpha = 0.2) +
-    geom_line(aes(y = .fitted), color = "#0072B2") +
-    geom_ribbon(
-      aes(
-        ymin = .fitted - 2 * .se.fit,
-        ymax = .fitted + 2 * .se.fit
-      ),
-      fill = "#0072B2",
-      alpha = 0.2
-    ) +
-    labs(y = "Proportion of not outs") +
-    ggrepel::geom_text_repel(
-      data = notouts_aug |> filter(Player == "JM Anderson"),
-      aes(label = "JM Anderson"),
-      col = "red"
-    )
-}
-
-noutouts_anomalies <- function(fit_notouts, notouts_aug) {
-  fit_notouts |>
+  broom::augment(fit, data = not_outs, type.predict = "response") |>
     mutate(
-      surprisals = surprisals(fit_notouts),
-      prob = surprisals_prob(fit_notouts, approximation = "gpd")
+      p = surprisals_prob(fit, approximation = "gpd"),
+      p_emp = surprisals_prob(fit, approximation = "empirical")
     ) |>
-    select(Player:Country, Innings:NotOuts, prop_no:.fitted, surprisals:prob) |>
-    arrange(desc(surprisals))
+    arrange(p)
+}
+
+create_notouts_plot <- function(not_outs) {
+  not_outs |>
+    arrange(Innings) |>
+    ggplot(aes(x = RPI, y = prop_no, colour = Innings >= 20)) +
+    geom_point() +
+    scale_colour_manual(values = c("FALSE" = "grey70", "TRUE" = "#0072B2")) +
+    labs(y = "Proportion of not outs", x = "Runs per innings") +
+    guides(alpha = "none")
 }

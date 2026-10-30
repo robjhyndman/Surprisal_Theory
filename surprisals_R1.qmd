@@ -327,40 +327,49 @@ In addition, there appears to have been unusually high infant mortality in 1834,
 ```{r}
 tar_load(c(not_outs, notouts_aug))
 p <- sum(not_outs$NotOuts) / sum(not_outs$Innings)
-jma <- notouts_aug |> filter(Player == "JM Anderson")
 ```
 
-Career batting data for all men and women to have played test cricket between 1834 and 6 October 2025 were obtained from @Rweird. We will investigate if there are some batters who have an unusually high proportion of innings where they have not been dismissed, known as a "not out". The data set contains results from `r sum(not_outs$Innings)` innings, of which `r sum(not_outs$NotOuts)` were not outs. So the overall proportion of not outs is $`r sum(not_outs[["NotOuts"]])` / `r sum(not_outs[["Innings"]])` = `r sprintf("%.3f", p)`$.
+Career batting data for all men to have played Test cricket between 1877 and 6 October 2025 were obtained from @Rweird. We will investigate if there are some batters who have an unusually high proportion of innings where they have not been dismissed, known as a "not out". The data set contains results from `r sum(not_outs$Innings)` innings, of which `r sum(not_outs$NotOuts)` were not outs. So the overall proportion of not outs is $`r sum(not_outs[["NotOuts"]])` / `r sum(not_outs[["Innings"]])` = `r sprintf("%.3f", p)`$.
 
-@fig-notouts shows the proportion of not outs for each batter as a function of the number of innings they played. The unusual patterns on the left of each plot are due to the discrete nature of the data --- both the number of not outs and the number of innings must be integers. There is some overplotting that occurs due to batters having the same numbers of not-outs and innings, which results in the higher color density of the corresponding plotted points. Batters who have played only a few innings tend to have a higher proportion of not outs on average, and a higher variance, than those who have played many innings.
+Batters who bat early in the batting order are more likely to be dismissed than those who bat last, but the data do not record batting position. However, the best batters tend to bat early, leaving the least skilled batters (usually specialist bowlers) to bat last. A measure of batting skill is the number of runs scored per innings (RPI), the uncensored batting average. (Unlike the conventional batting average, RPI is not directly affected by the number of not outs.) @fig-notouts shows the proportion of not outs for each batter against their RPI. The relationship is slightly U-shaped: weaker batters are disproportionately likely to be the "last man standing", while the very best batters are harder to dismiss. The horizontal patterns in the grey points are due to the discrete nature of the data, as batters with few innings can only have a small number of possible proportions.
 
 ```{r}
 #| label: fig-notouts
-#| fig.cap: >-
-#|   Proportion of not outs for each batter as a function of the number of innings they played. The blue line and associated 95% confidence interval shows the probability of a batter not being dismissed as a function of the number of innings they have played.
+#| fig-pos: "!htb"
+#| fig-cap: >-
+#|   Proportion of not outs for each batter as a function of their runs per innings. Batters with fewer than 20 innings are shown in grey.
 #| message: false
 #| code-fold: false
 
 tar_read(not_outs_plot)
 ```
 
-This suggests that we can construct a generalized additive model [@Wood2017gam] for the number of not outs for each batter as a function of the number of innings they played. It is natural to use a Binomial distribution with a logit link function:
+The style of play and playing conditions have also changed considerably over almost 150 years of Test cricket. To account for these changes, and for the variation in batter skills, we construct a generalized additive model [@Wood2017gam] for the number of not outs as a function of RPI and the year in which the batter started playing. It is natural to use a Binomial distribution with a logit link function:
 $$
-  \text{NotOuts} \mid \text{Innings} \sim \text{Binomial}(n = \text{Innings},~ p),
+  \text{NotOuts} \mid \text{RPI}, \text{Start} \sim \text{Binomial}(n = \text{Innings},~ q),
 $$
-where $p$ denotes the probability of a batter not being dismissed in an innings,
+where $q$ denotes the probability of a batter not being dismissed in an innings,
 $$
-  \log(p / (1 - p)) = g(\text{Innings}),
+  \log(q / (1 - q)) = g_1(\text{RPI}) + g_2(\text{Start}),
 $$
-and $g()$ is a smooth function to be estimated nonparametrically. The resulting estimate, obtained from the mgcv package with penalized regression splines [@mgcv], is shown in blue in @fig-notouts.
+and $g_1()$ and $g_2()$ are smooth functions estimated nonparametrically using penalized regression splines in the mgcv package [@mgcv].
 
 Now we can use the fitted model to compute the surprisals from the Binomial distribution, and find the most anomalous batters. While the Binomial distribution is probably a good first approximation, it does assume that the probability of a batter being dismissed does not change over their career, which is an unlikely assumption as it does not allow for the development of skill, the value of experience, or the effect of aging. So we will use the GPD approximation to compute the surprisal probabilities.
 
-The most anomalous batters are all "tail-enders" (i.e., not skilled batters) who played for a long time (so they have many innings). Because they batted last, or nearly last, they are more likely to be not out at the end of the team's innings.
+```{r}
+pollock <- as.list(notouts_aug[1, ])
+boult <- as.list(notouts_aug[2, ])
+pollock$expected <- pollock$.fitted * pollock$Innings
+boult$expected <- boult$.fitted * boult$Innings
+```
 
-The largest surprisal is for English batter Jimmy Anderson, who has had `r jma[["NotOuts"]][1]` not outs in `r jma[["Innings"]][1]` innings, which is much higher than the expected number of not outs of $`r jma[["Innings"]][1]` \times `r sprintf("%.3f", jma[[".fitted"]][1])` = `r sprintf("%.1f", jma[[".fitted"]][1]*jma[["Innings"]][1])`$. This anomaly is also seen in @fig-notouts, as being somewhat unusual for that part of the data. Although Jimmy Anderson was not a great batter, he was good at defense, and was able to bat for a long time without being dismissed, leaving the other batter time to score runs.
+The largest surprisal is for South African Shaun Pollock, who had `r pollock[["NotOuts"]]` not outs in `r pollock[["Innings"]]` innings, which is much higher than the expected number of not outs of $`r pollock[["Innings"]]` \times `r sprintf("%.3f", pollock[[".fitted"]])` = `r sprintf("%.1f", pollock[["expected"]])`$. Pollock was a bowling all-rounder and a capable lower-order batter, who played a crucial role in building partnerships with the weakest batters.
 
-We have identified an anomaly that is not anomalous in the proportion of not-outs, or in the number of innings, and the difference between the actual proportion and the predicted proportion is not anomalous either compared to some of the other values. However, because we have used a statistical model, we have been able to account for the particular features of this data set, such as the discrete nature of the data, and the changing variance, to identify an observation that is anomalous in the context of the model.
+The next most anomalous batter is New Zealander Trent Boult, a specialist bowler who batted last and showed an unusual flair for entertaining batting. He had `r boult[["NotOuts"]]` not outs in `r boult[["Innings"]]` innings, compared to the expected number of $`r boult[["Innings"]]` \times `r sprintf("%.3f", boult[[".fitted"]])` = `r sprintf("%.1f", boult[["expected"]])`$.
+
+Neither batter's proportion of not outs is exceptional by itself (`r sum(not_outs$Innings >= 20 & not_outs$prop_no > boult[["prop_no"]])` batters with at least 20 innings have a higher proportion than Boult), but they become anomalous once their RPI and year of debut are taken into account. Because we have used a statistical model, we have been able to account for the particular features of this data set, such as the discrete nature of the data, and the changing variance, to identify observations that are anomalous in the context of the model.
+
+Here the choice of approximation makes almost no difference. With `r NROW(notouts_aug)` batters, the empirical approximation gives the same ten most anomalous batters in the same order, and the probabilities for Pollock and Boult are `r sprintf("%.4f", notouts_aug[["p_emp"]][1])` and `r sprintf("%.4f", notouts_aug[["p_emp"]][2])`, compared with `r sprintf("%.4f", notouts_aug[["p"]][1])` and `r sprintf("%.4f", notouts_aug[["p"]][2])` from the GPD approximation. The sample is large enough that $n\alpha$ is not small, so the empirical approximation is already accurate.
 
 # Discussion {#sec-discussion}
 
