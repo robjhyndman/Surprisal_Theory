@@ -108,14 +108,14 @@ Let $\bm{y}_1,\dots,\bm{y}_n$ be iid observations from a probability distributio
 The *surprisal* of observation $\bm{y}_i$ is defined as [@Stone2022]
 $$
   s_i = -\log f(\bm{y}_i).
-$$
+$$ {#eq-surprisal}
 While these are better known as "log scores" in statistics [@Good1952-zw], in this context we prefer the term "surprisal" [coined by @Tribus61], as it captures the idea that observations with low density are more "surprising" (and therefore potentially anomalous) than those with high density. A large value of $s_i$ indicates that $\bm{y}_i$ is an unlikely value, and so is a potential anomaly. On the other hand, typical values will have low surprisals. In information theory, the average surprisal is known as the entropy of a random variable [@Cover2006;@Stone2022] and provides a measure of uncertainty. If $f$ is obtained from a parametric model, then the sum of the surprisals is equal to minus the log likelihood of the data.
 
 Let $G(s) = \Pr\{S \le s\}$ be the distribution function of the surprisal values, where $S = -\log f(\bm{Y})$ and $\bm{Y} \sim F$. Then the probability of observing a value with surprisal at least as large as $s$ is given by $\Pr(S \ge s) = 1 - G(s^-)$, where $G(s^-) = \lim_{t \uparrow s} G(t)$. This leads to a natural way of assigning an anomaly score to each observation $\bm{y}_i$:
 $$
   p_i = \Pr(S \ge s_i) = 1 - G(s_i^-),
-$$
-where $s_i = -\log f(\bm{y}_i)$. We define anomalies as observations with $p_i < \alpha$, giving a false positive rate of $\alpha$ if all observations are from $F$. This is preferable to directly computing the probabilities from the tail of $F$, as it allows for anomalies to occur anywhere in the distribution of $F$, not just in its tails. For example, anomalies may lie between modes in a multimodal distribution, or in otherwise low-density regions of the distribution $F$. It is also preferable to a distance-based approach to anomaly detection [e.g., @hdoutliers], as it naturally handles skewed and heavy-tailed distributions.
+$$ {#eq-pi}
+where $s_i$ is given by ([-@eq-surprisal]). We define anomalies as observations with $p_i < \alpha$, giving a false positive rate of $\alpha$ if all observations are from $F$. This is preferable to directly computing the probabilities from the tail of $F$, as it allows for anomalies to occur anywhere in the distribution of $F$, not just in its tails. For example, anomalies may lie between modes in a multimodal distribution, or in otherwise low-density regions of the distribution $F$. It is also preferable to a distance-based approach to anomaly detection [e.g., @hdoutliers], as it naturally handles skewed and heavy-tailed distributions.
 
 The surprisal approach converts the problem of working with $F$, a potentially multivariate distribution (or even one on a manifold or some non-Euclidean space), to working with a univariate distribution $G$ defined on $\mathbb{R}$. We can write
 $$
@@ -154,7 +154,7 @@ In @sec-empirical, we develop the necessary theory to support the use of empiric
 
 # Empirical surprisal probabilities {#sec-empirical}
 
-Under the empirical approximation, we estimate $p_i = \Pr(S \ge s_i)$ by $\hat{p}_i$, the proportion of observed surprisals $\tilde{s}_1,\dots,\tilde{s}_n$ at least as large as $\tilde{s}_i$. The anomaly boundary for a threshold of $\alpha$ corresponds to the $100(1 - \alpha)$\% highest density region computed using the quantile density approach of @HDR96.
+Under the empirical approximation, we estimate $p_i$ in ([-@eq-pi]) by $\hat{p}_i$, the proportion of observed surprisals $\tilde{s}_1,\dots,\tilde{s}_n$ at least as large as $\tilde{s}_i$. The anomaly boundary for a threshold of $\alpha$ corresponds to the $100(1 - \alpha)$\% highest density region computed using the quantile density approach of @HDR96.
 
 Let $F(\cdot)$ denote the true distribution function of $\bm{Y}$, and suppose we use $\widetilde{F}$ to model $\bm{Y}$. The corresponding generalized density functions will be denoted by $f(\cdot)$ and $\tilde{f}(\cdot)$ respectively. For the empirical approximation to be accurate, the ordering of large surprisal values under the fitted model should match that under the true distribution. Thus, a sufficient condition is that the true and fitted surprisals are related by a strictly increasing transformation on the upper tail.
 
@@ -185,7 +185,11 @@ The GPD approximation uses extreme value theory applied to the (univariate) surp
 
 An important precursor to this work is @lookout who proposed estimating $F$ by a leave-one-out kernel density estimate, and then fitting a Generalized Pareto Distribution (GPD) to the most extreme surprisal values. The underlying idea is that even if $F$ is not particularly well-estimated, the tail of the surprisal distribution should still be well-approximated by a GPD. @lookout2 provide some theoretical justification for this approach in the context of kernel density estimation.
 
-Here we extend that idea to allow $F$ to be any continuous distribution, including conditional distributions; certain discrete distributions can be handled at the cost of additional technicalities, while others would not deliver surprisals with a continuous GPD limit. Specifically, we set the threshold $u$ to be the $100(1 - \beta)$% sample quantile of $\{\tilde{s}_i\}_{i=1}^n$, and fit a GPD to the excesses $\tilde{s}_i - u$ of the surprisals above $u$, obtaining estimates $\hat\omega$ and $\hat\xi$ of the scale and shape parameters. We then estimate the probability of a surprisal at least as large as that of each observation by $\hat{p}_i = \beta\left[ 1 - H_{\hat\xi}\{(\tilde{s}_i - u)/\hat\omega\} \right]$, where $H_\xi$ is the GPD distribution function defined below. Observations with $\tilde{s}_i \le u$ are assigned $\hat{p}_i = \beta$.
+Here we extend that idea to allow $F$ to be any continuous distribution, including conditional distributions; certain discrete distributions can be handled at the cost of additional technicalities, while others would not deliver surprisals with a continuous GPD limit. Specifically, we set the threshold $u$ to be the $100(1 - \beta)$% sample quantile of $\{\tilde{s}_i\}_{i=1}^n$, and fit a GPD to the excesses $\tilde{s}_i - u$ of the surprisals above $u$, obtaining estimates $\hat\omega$ and $\hat\xi$ of the scale and shape parameters. We then estimate the probability of a surprisal at least as large as that of each observation by
+$$
+  \hat{p}_i = \beta\left[ 1 - H_{\hat\xi}\{(\tilde{s}_i - u)/\hat\omega\} \right],
+$$ {#eq-gpdprob}
+where $H_\xi$ is the GPD distribution function given in ([-@eq-gpd]). Observations with $\tilde{s}_i \le u$ are assigned $\hat{p}_i = \beta$.
 
 To justify this approach, specifically to ensure a Pickands--Balkema--de Haan theorem is satisfied, we seek conditions on the distribution of the surprisal $\widetilde{S} := -\log \tilde{f}(\bm{Y})$, where $\bm{Y} \sim F$, and $\tilde{f}$ is the assumed or estimated density function, which may be distinct from $f$. We formulate our results using moments of $\widetilde{S}$, as well as additional regularity conditions. We believe this formulation is helpful as the moment behavior of $\widetilde{S}$ can often be directly discerned at a glance and so does not require that the practitioner have previous knowledge of EVT or any knowledge of the domain of attraction to which $\widetilde{S}$ belongs. For instance, if we know that $Y \sim N(0,1)$ and $\tilde{f} = f$, then it is immediately obvious that $\widetilde{S}$ is a shifted and scaled chi-squared random variable, and it is taught in undergraduate statistics classes that chi-squared random variables have an exponential moment.
 
@@ -213,7 +217,7 @@ $$
   1-(1+\xi y)^{-1 / \xi}, & \xi \neq 0, & 1+\xi y>0 \\
   1-e^{-y}, & \xi=0. &
   \end{array}\right.
-$$
+$$ {#eq-gpd}
 
 ::: {#thm-gpd}
 Let $\bm{y}_1,\dots,\bm{y}_n$ be an iid sequence from $F$, and let $\widetilde{S} = -\log \tilde{f}(\bm{Y})$, where $\bm{Y} \sim F$, with $\mu = \E[\widetilde{S}]$. Let the regularity conditions in @def-regular be satisfied with $S = \widetilde{S}$. Then, there exists a scale function $\omega(u) > 0$ such that
