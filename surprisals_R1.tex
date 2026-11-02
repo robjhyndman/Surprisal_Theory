@@ -745,6 +745,31 @@ occur even when \(Z\) and \(\bm{X}\) take on values that are typical for
 their marginal distribution, but which are not well-captured by the
 assumed conditional model.
 
+This determines which tail probability is estimated. When surprisals are
+pooled over observations with different covariate values, as in all our
+applications, the empirical and GPD approximations estimate the marginal
+tail probability \(\Pr(\widetilde{S} \ge \tilde{s}_i)\) given above,
+where \((Z, \bm{X})\) varies over its joint distribution. This is an
+average over \(\bm{x}\) of the conditional tail probabilities
+\(\Pr(\widetilde{S} \ge \tilde{s}_i \mid \bm{X} = \bm{x})\). The two
+coincide when the conditional distribution of \(\widetilde{S}\) given
+\(\bm{X} = \bm{x}\) does not depend on \(\bm{x}\). This holds when the
+surprisal depends on the data only through a standardized residual whose
+distribution does not depend on \(\bm{x}\). Examples are the Gaussian
+regression above when the model is correct, where
+\(2(\widetilde{S}_i - c)\) has a \(\chi^2_1\) distribution at every
+\(\bm{x}\), and the French mortality application in
+Section~\ref{sec-applications}, where the surprisal is computed from the
+standardized residual of each series. When the conditional distribution
+of \(\widetilde{S}\) depends on \(\bm{x}\), as in the Binomial model for
+the cricket data where the number of innings differs between batters, an
+observation is flagged when its surprisal is unusual relative to all
+observations, not only those with the same covariate values. Estimating
+the conditional tail at a fixed \(\bm{x}\) requires many observations at
+(or near) that value of \(\bm{x}\), or else computing the tail
+probability directly from the conditional model, which relies on that
+model being correct.
+
 \section{Experiments}\label{sec-experiments}
 
 \subsection{Standard univariate normal
