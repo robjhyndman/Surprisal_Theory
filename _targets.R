@@ -112,6 +112,51 @@ list(
     fig_of,
     create_of_plot(of_anomalies, of_gmm)
   ),
+  # EVT diagnostics (supplementary material)
+  tar_target(
+    fr_surprisal_values,
+    fr_surprisals(fr_mortality)
+  ),
+  tar_target(
+    fr_gpd,
+    fr_gpd_summary(fr_surprisal_values)
+  ),
+  tar_target(
+    fr_sample,
+    fr_sample_series(fr_surprisal_values)
+  ),
+  tar_target(
+    fig_fr_sample,
+    fr_sample_figure(fr_surprisal_values, fr_sample)
+  ),
+  tar_target(
+    fig_fr_shape,
+    fr_shape_figure(fr_gpd)
+  ),
+  tar_target(
+    fig_fr_stability,
+    fr_stability_figure(fr_gpd)
+  ),
+  tar_target(
+    fig_fr_pooled_qq,
+    fr_pooled_qq_figure(fr_gpd)
+  ),
+  tar_target(
+    cricket_surprisal_values,
+    weird::surprisals(fit_no)
+  ),
+  tar_target(
+    fig_cricket_evt,
+    evt_diagnostic_figure(cricket_surprisal_values)
+  ),
+  tar_target(
+    of_surprisal_values,
+    of_surprisals(weird::oldfaithful, of_gmm)
+  ),
+  tar_target(
+    fig_of_evt,
+    evt_diagnostic_figure(of_surprisal_values)
+  ),
   # Response to reviewers
   tar_target(
     responses_tex,
@@ -127,6 +172,14 @@ list(
     responses,
     compile_responses(responses_tex, refs_bib),
     format = "file"
+  ),
+  # Supplementary material
+  tar_quarto(
+    supplement,
+    "surprisals_supplement.qmd",
+    extra_files = c("refs.bib", "preamble.tex"),
+    quiet = FALSE,
+    quarto_args = c("--to", "jasa-pdf")
   ),
   # Paper
   tar_quarto(

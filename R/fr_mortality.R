@@ -8,6 +8,17 @@ hampel_anomalies <- function(
   approximation = c("none", "gpd", "empirical")
 ) {
   approximation = match.arg(approximation)
+  s <- hampel_surprisals(y, bandwidth)
+  p <- weird:::surprisal_prob_from_s(
+    s,
+    distribution = dist_normal(),
+    approximation = approximation
+  )
+  return(p < alpha)
+}
+
+# Surprisals of the robust z-scores used by the Hampel filter
+hampel_surprisals <- function(y, bandwidth) {
   if (abs(bandwidth - round(bandwidth)) > 1e-8) {
     stop("Bandwidth must be an integer")
   }
@@ -29,14 +40,7 @@ hampel_anomalies <- function(
       na.rm = TRUE
     )
   }
-  # Find anomalies
-  s <- -dnorm(abs((y - m) / mad) * qnorm(0.75), log = TRUE)
-  p <- weird:::surprisal_prob_from_s(
-    s,
-    distribution = dist_normal(),
-    approximation = approximation
-  )
-  return(p < alpha)
+  -dnorm(abs((y - m) / mad) * qnorm(0.75), log = TRUE)
 }
 
 create_fr_mortality_plot <- function(fr_mortality) {

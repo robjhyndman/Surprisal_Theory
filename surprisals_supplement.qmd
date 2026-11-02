@@ -1,0 +1,150 @@
+---
+title: "Supplementary material for: Anomaly detection using surprisals"
+subtitle: "Extreme value diagnostics for the GPD approximation"
+author:
+  - name: Rob J Hyndman
+    affiliation:
+      - ref: ebs
+    email: Rob.Hyndman@monash.edu
+    corresponding: true
+    orcid: 0000-0002-2140-5352
+  - name: David T Frazier
+    affiliation:
+      - ref: ebs
+affiliations:
+  - id: ebs
+    name: Monash University
+    department: Department of Econometrics & Business Statistics
+    city: Clayton
+    country: Australia
+    postal-code: 3800
+abstract: |
+  This supplement gives standard peaks-over-threshold diagnostics for the GPD approximation used in the three applications in the paper: mean residual life plots, parameter stability plots over a range of thresholds, and quantile plots of the fitted GPD. For the French mortality data, where a separate GPD is fitted to each of 172 series, we show the diagnostics for a random sample of series and summarise the fits across all series.
+bibliography: refs.bib
+format:
+  jasa-pdf:
+    output-file: surprisals_supplement.pdf
+    keep-tex: false
+    pdf-engine: pdflatex
+    include-in-header: preamble.tex
+    shift-heading-level-by: 0
+    journal:
+      blinded: false
+date-format: "D MMMM YYYY"
+fig-height: 5
+fig-width: 8
+knitr:
+  opts_chunk:
+    echo: false
+    warning: false
+    message: false
+---
+
+```{r}
+#| label: setup
+
+library(targets)
+library(ggplot2)
+library(dplyr)
+
+tar_source()
+tar_load(c(
+  fr_gpd,
+  fr_sample,
+  cricket_surprisal_values,
+  of_surprisal_values
+))
+
+cr_fit <- fit_surprisal_gpd(cricket_surprisal_values)
+cr_sweep <- gpd_threshold_sweep(cricket_surprisal_values)
+cr_ks <- ks.test(gpd_exponential_residuals(cr_fit), "pexp")$p.value
+of_fit <- fit_surprisal_gpd(of_surprisal_values)
+of_sweep <- gpd_threshold_sweep(of_surprisal_values)
+of_ks <- ks.test(gpd_exponential_residuals(of_fit), "pexp")$p.value
+fr_sweep_median <- fr_gpd |>
+  select(sweep) |>
+  tidyr::unnest(sweep) |>
+  group_by(beta) |>
+  summarise(shape = median(shape, na.rm = TRUE))
+
+fmt <- function(x, digits = 2) formatC(x, format = "f", digits = digits)
+shape_at <- function(sweep, b) fmt(sweep$shape[abs(sweep$beta - b) < 1e-8])
+```
+
+# Diagnostics
+
+In the paper, the GPD approximation fits a two-parameter GPD to the excesses of the surprisals over the threshold $u$, the $100(1-\beta)\%$ sample quantile of the surprisals, with $\beta = 0.1$ in all applications. Here we give standard peaks-over-threshold diagnostics [@coles2001introduction, Ch.\ 4] for the three applications. For each data set we show:
+
+* **Mean residual life plot.** The mean excess $\bar e(u)$ of the surprisals over $u$, plotted against $u$, with pointwise 95% intervals. If the GPD holds above $u_0$ with shape $\xi<1$, then $\bar e(u)$ is linear in $u$ for $u>u_0$.
+* **Parameter stability plots.** The GPD is refitted with $\beta$ ranging from 0.05 to 0.30, and the estimates of the shape $\xi$ and the modified scale $\omega - \xi u$ are plotted against $\beta$, with 95% Wald intervals. If the GPD holds above some threshold, both should be roughly constant for all higher thresholds (smaller $\beta$).
+* **Quantile plot.** The observed surprisals above $u$ against the corresponding quantiles of the fitted GPD, for $\beta = 0.1$. Where the fitted GPD is very heavy-tailed, we instead transform the exceedances to the standard exponential scale using the fitted GPD, and plot them against standard exponential quantiles.
+
+The dashed vertical line in each plot marks the threshold corresponding to $\beta = 0.1$. All fits use the same estimator as the paper (maximum likelihood, with the GPD location fixed at $u$). We also report Kolmogorov--Smirnov tests of the transformed exceedances against the standard exponential distribution. Because the GPD parameters are estimated from the same exceedances, these tests are conservative.
+
+# Test cricket not outs
+
+With $n = `r length(cricket_surprisal_values)`$ batters and $\beta = 0.1$, the GPD is fitted to `r cr_fit$n_exceed` exceedances, giving $\hat\xi = `r fmt(cr_fit$shape)`$ (standard error `r fmt(cr_fit$shape_se)`). @fig-cricket shows the diagnostics. The estimated shape is stable between `r fmt(min(cr_sweep$shape))` and `r fmt(max(cr_sweep$shape))` over the whole range of $\beta$, the mean residual life plot is close to linear above the threshold, and the quantile plot shows a good fit. A Kolmogorov--Smirnov test of the exceedances, transformed to standard exponential using the fitted GPD, gives a p-value of `r fmt(cr_ks)`. The surprisals here come from a Binomial model and so are discrete, but they take many distinct values in the tail and the GPD approximation is not affected noticeably.
+
+```{r}
+#| label: fig-cricket
+#| fig-cap: "EVT diagnostics for the surprisals in the Test cricket application. Top left: mean residual life plot. Top right: quantile plot for the GPD fitted with $\\beta = 0.1$. Bottom: parameter stability plots. Grey bands are pointwise 95% intervals."
+#| fig-height: 6
+tar_read(fig_cricket_evt)
+```
+
+# Old Faithful eruptions
+
+With $n = `r length(of_surprisal_values)`$ eruptions and $\beta = 0.1$, the GPD is fitted to `r of_fit$n_exceed` exceedances, giving $\hat\xi = `r fmt(of_fit$shape)`$ (standard error `r fmt(of_fit$shape_se)`). @fig-of shows the diagnostics. The quantile plot shows a good fit (Kolmogorov--Smirnov p-value `r fmt(of_ks)`). The estimated shape decreases from `r shape_at(of_sweep, 0.05)` at $\beta = 0.05$ to `r shape_at(of_sweep, 0.3)` at $\beta = 0.3$, and the modified scale also changes, so the GPD is not adequate for the larger values of $\beta$. Between $\beta = 0.05$ and $\beta = 0.1$ the estimates are within their sampling variability, so $\beta = 0.1$ is about as large a value as the data support.
+
+```{r}
+#| label: fig-of
+#| fig-cap: "EVT diagnostics for the surprisals in the Old Faithful application. Top left: mean residual life plot. Top right: quantile plot for the GPD fitted with $\\beta = 0.1$. Bottom: parameter stability plots. Grey bands are pointwise 95% intervals."
+#| fig-height: 6
+tar_read(fig_of_evt)
+```
+
+# French mortality
+
+In the French mortality application a separate GPD is fitted to the surprisals of each of the `r nrow(fr_gpd)` series (`r n_distinct(fr_gpd$Age)` ages for each sex). Each series has 184 annual observations, so with $\beta = 0.1$ each GPD is fitted to `r unique(fr_gpd$n_exceed)` exceedances. With so few exceedances, the diagnostics for any single series are imprecise, so we show them for a random sample of `r nrow(fr_sample)` series, and then summarise the fits across all series.
+
+@fig-fr-sample shows the diagnostics for the randomly selected series. The exponential quantile plots show some departures from the line (most clearly for males aged 24), which is not surprising with only `r unique(fr_gpd$n_exceed)` points, and the intervals in the mean residual life and stability plots are wide. These four series have estimated shapes above 1, for which the mean excess is infinite, so the mean residual life plots are not informative for them.
+
+```{r}
+#| label: fig-fr-sample
+#| fig-cap: "EVT diagnostics for the surprisals of four randomly selected French mortality series. Left: mean residual life plots. Centre: exceedances transformed to the standard exponential scale using the GPD fitted with $\\beta = 0.1$, against standard exponential quantiles. Right: stability plots for the shape parameter. Grey bands are pointwise 95% intervals."
+#| fig-height: 9
+tar_read(fig_fr_sample)
+```
+
+@fig-fr-shape shows the estimated shape parameter for every series with $\beta = 0.1$. The median is `r fmt(median(fr_gpd$shape))`, with interquartile range `r fmt(quantile(fr_gpd$shape, 0.25))` to `r fmt(quantile(fr_gpd$shape, 0.75))`; `r sum(fr_gpd$shape < 0)` of the `r nrow(fr_gpd)` estimates are negative and `r sum(fr_gpd$shape > 1)` exceed 1. So the surprisals in this application are heavy-tailed. This is consistent with the construction of the surprisals: the robust $z$-scores are scaled by a running MAD computed from only 15 observations, so their tails are much heavier than the Normal tails assumed when computing the surprisals. There is no clear pattern by age or sex.
+
+```{r}
+#| label: fig-fr-shape
+#| fig-cap: "Estimated GPD shape parameter for the surprisals of each French mortality series, with $\\beta = 0.1$."
+#| fig-height: 3.5
+tar_read(fig_fr_shape)
+```
+
+@fig-fr-stability summarises the stability plots across all series. The median shape estimate increases from `r fmt(fr_sweep_median$shape[1])` at $\beta = 0.05$ to `r fmt(fr_sweep_median$shape[abs(fr_sweep_median$beta - 0.1) < 1e-8])` at $\beta = 0.1$, and is roughly constant, at about `r fmt(fr_sweep_median$shape[abs(fr_sweep_median$beta - 0.2) < 1e-8], 1)`, for larger $\beta$.
+
+```{r}
+#| label: fig-fr-stability
+#| fig-cap: "Distribution of the estimated GPD shape parameter across the French mortality series, as a function of $\\beta$. The line is the median, and the dark and light bands show the 25--75% and 10--90% ranges across series."
+#| fig-height: 3.5
+tar_read(fig_fr_stability)
+```
+
+To check the fit across all series together, we transform the exceedances of each series to the standard exponential scale using its own fitted GPD, and pool them. If the GPDs fit well, the pooled values should be approximately standard exponential. @fig-fr-pooled-qq compares them with the standard exponential distribution. The pooled values have a lighter upper tail than the exponential. Some of this is expected when each GPD is fitted to only `r unique(fr_gpd$n_exceed)` exceedances, so the grey band shows pointwise 95% limits obtained by simulating each series from its fitted GPD, refitting, and pooling the transformed values in the same way. The observed values lie within the band up to about the 93rd percentile, but the larger values fall below it. So the most extreme surprisals are less extreme than the fitted GPDs imply, and the fitted GPDs overstate the tail probabilities of these observations. For anomaly detection this is conservative: it leads to fewer anomalies being flagged, not more. The Kolmogorov--Smirnov test does not reject at the 5% level for any of the `r nrow(fr_gpd)` series, although, as noted above, these tests are conservative.
+
+```{r}
+#| label: fig-fr-pooled-qq
+#| fig-cap: "Exponential quantile plot of the exceedances from all French mortality series, each transformed using the GPD fitted to its own series with $\\beta = 0.1$. The grey band shows pointwise 95% limits from a parametric bootstrap, which allows for estimating the GPD parameters from 18 exceedances per series."
+#| fig-height: 3.5
+#| fig-width: 4.5
+tar_read(fig_fr_pooled_qq)
+```
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
