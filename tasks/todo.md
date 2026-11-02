@@ -73,12 +73,20 @@ targets pruned. tar_make builds paper, supplement and responses with no unresolv
 
 One commit per change, no push.
 
-- [ ] Fix Hampel false anomaly rate formula (tau / Phi^{-1}(0.75) should be tau * Phi^{-1}(0.75))
-- [ ] Sec 3 intro: theory is about threshold excesses, not the maximum
-- [ ] Discussion: GPD approximation also needs tail ordering; remove "large n implies correct ordering"; F -> F-tilde
-- [ ] AE(5): threshold sensitivity for the simulations (supplement), Discussion guidance, response
-- [ ] AE(7): dependence (paper paragraph + response)
-- [ ] AE(8): robust estimation response
-- [ ] AE(9): which tail is targeted in Sec 4 + response
-- [ ] Closing AE comment: short response
-- [ ] tar_make: paper, supplement, responses build cleanly
+- [x] Fix Hampel false anomaly rate formula (tau / Phi^{-1}(0.75) should be tau * Phi^{-1}(0.75))
+- [x] Sec 3 intro: theory is about threshold excesses, not the maximum
+- [x] Discussion: GPD approximation also needs tail ordering; remove "large n implies correct ordering"; F -> F-tilde
+- [x] AE(5): threshold sensitivity for the simulations (supplement), Discussion guidance, response
+- [x] AE(7): dependence (paper paragraph + response)
+- [x] AE(8): robust estimation response
+- [x] AE(9): which tail is targeted in Sec 4 + response
+- [x] Closing AE comment: short response
+- [x] tar_make: paper, supplement, responses build cleanly
+
+## Review
+10 commits (7aa37d7..5516569), not pushed. Full tar_make builds paper, supplement
+and responses; no unresolved refs, no TBA left. Threshold study (500 reps):
+alpha=0.01 rates 0.0098-0.0116 for beta 0.05-0.2; alpha=0.001 beta=0.2 with Normal
+assumed density gives 0.00035 at n=5000. French surprisals: median lag-1 acf 0.21,
+P(exceed next yr | exceed) = 0.25. Not done: an experiment where Assumption 2.1
+clearly fails, and a robust-distance comparison (AE 8) -- left to Rob.

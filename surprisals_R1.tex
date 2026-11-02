@@ -157,12 +157,12 @@
 \floatname{codelisting}{Listing}
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \usepackage{amsthm}
-\theoremstyle{definition}
-\newtheorem{definition}{Assumption}[section]
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Assumption}[section]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Proof}}
 \newtheorem*{remark}{Remark}
@@ -258,23 +258,19 @@ that may not hold in practice. We aim to address this by defining
 anomalies as observations of low probability under a specified model,
 and proposing a general framework for anomaly detection that estimates
 the probability mass associated with observations of equal or lower
-density (thus more anomalous). Our approach allows for a unified
-treatment of anomaly detection that can be applied to any anomaly
-detection problem, provided a probability distribution can be defined on
-the space of observations. It allows for univariate and multivariate
-settings, and can be applied to both unconditional and conditional
-distributions. Although it requires a specified probability
-distribution, it is robust to substantial mis-specification of that
-distribution.
+density (thus more anomalous). The approach applies to any anomaly
+detection problem for which a probability distribution can be defined on
+the space of observations, including univariate and multivariate data,
+and unconditional and conditional distributions. Although it requires a
+specified probability distribution, it is robust to substantial
+mis-specification of that distribution.
 
 The basic idea is to calculate the surprisal (equal to the negative log
 density) of each observation, and then estimate the tail probability
-from the surprisal distribution. This allows us to estimate the
-probability of obtaining a surprisal at least as large as that of the
-observation, which can then be used to flag anomalies. The surprisal
-approach to anomaly detection provides a principled way to control the
-false positive rate when flagging anomalies, by setting a threshold on
-the estimated tail probabilities.
+from the surprisal distribution. This gives the probability of obtaining
+a surprisal at least as large as that of the observation, and a
+threshold on these probabilities controls the false positive rate when
+flagging anomalies.
 
 Let \(\bm{y}_1,\dots,\bm{y}_n\) be iid observations from a probability
 distribution \(F\) defined on an appropriate sample space, and let \(f\)
@@ -477,19 +473,18 @@ with probability at least \(1 - \delta\), for every
 
 Lemma~\ref{lem-confident} implies that if the fitted distribution has
 tails that are similarly located to the actual data distribution, then
-the fitted empirical surprisal probabilities are very accurate measures
-of the true surprisal probability, \(G(s)\). Critically, this does not
-require that the tails of the fitted distribution are the same as the
-actual data distribution, and only requires that, beyond a threshold
-value \(s_\star\), the two are related through a monotone
-transformation. That is, for the empirical approximation to be accurate,
-we must be confident that the fitted distribution has regions of low
-density in the same locations as the true data distribution.
+the fitted empirical surprisal probabilities are accurate measures of
+the true surprisal probability, \(G(s)\). The tails of the fitted
+distribution need not be the same as those of the data distribution;
+beyond a threshold value \(s_\star\), the two need only be related
+through a monotone transformation. So the fitted distribution must have
+its regions of low density in the same locations as the true data
+distribution.
 
-Importantly, Assumption~\ref{def-empirical_pis} is not satisfied by all
-pairs of distributions: if the true data has skewness but the fitted
-model assumes symmetry, or if there is bimodality in the observed data
-that is not modeled, then Assumption~\ref{def-empirical_pis} may not be
+Assumption~\ref{def-empirical_pis} is not satisfied by all pairs of
+distributions: if the true data has skewness but the fitted model
+assumes symmetry, or if there is bimodality in the observed data that is
+not modeled, then Assumption~\ref{def-empirical_pis} may not be
 satisfied.
 
 In other cases Assumption~\ref{def-empirical_pis} holds exactly. If the
@@ -599,12 +594,10 @@ For some \(q > 1\), \(\E[|S-\mu|^{q}] < \infty\).
 
 \end{definition}
 
-Assumption~\ref{def-bounded}, or variations thereof, underlies much of
-modern statistical analysis and in plain language ensures that \(S\) is
-a sub-exponential random variable. This condition is easy to check for
-many distributions. For example, if \(Y \sim t(k)\), \(k \ge 1\), then
-it is straightforward to show that \(S = -\log f(Y)\) has a moment
-generating function, on a certain domain, which implies
+Assumption~\ref{def-bounded} ensures that \(S\) is a sub-exponential
+random variable, and is easy to check for many distributions. For
+example, if \(Y \sim t(k)\), \(k \ge 1\), then \(S = -\log f(Y)\) has a
+moment generating function, on a certain domain, which implies
 Assumption~\ref{def-bounded} is satisfied: the quantities
 \(\mu,\sigma^2\) and \(\nu\) can be directly calculated from the MGF and
 are functions of the degrees of freedom parameter \(k\).
@@ -645,14 +638,12 @@ an exponential tail and full support, then the conditional excess
 distribution function of the surprisal behaves like a shifted
 exponential distribution; if instead the surprisal only has a polynomial
 moment, when \(\xi \ne 0\) the conditional excess distribution function
-converges to the Pareto distribution. Theorem~\ref{thm-gpd} then gives
-theoretical credence to our proposed POT approach: in large samples the
-conditional excess distribution function of the surprisal converges to
-the GPD, and using the fitted GPD as an approximation for the true
-surprisal probability should deliver a reasonably accurate approximation
-in large sample, under regularity conditions, and so long as we can
-accurately estimate the parameters of the Generalized Pareto
-Distribution \citep[Theorem 4.1]{coles2001introduction}.
+converges to the Pareto distribution. Theorem~\ref{thm-gpd} therefore
+justifies the peaks-over-threshold approach: the fitted GPD should give
+an accurate approximation to the true surprisal probability in large
+samples, provided we can accurately estimate the parameters of the
+Generalized Pareto Distribution \citep[Theorem
+4.1]{coles2001introduction}.
 
 It is possible to link Assumptions \ref{def-bounded} and \ref{def-poly}
 to the domain of attraction conditions usually considered in extreme
@@ -720,17 +711,17 @@ covariates \(\bm{x}\), then Lemma~\ref{lem-confident} and
 Theorem~\ref{thm-gpd} can be applied conditional on this fixed set of
 covariates.
 
-However, it is important to realize that if we wish to calculate
-surprisals across both the outcomes and covariates (i.e., when allowing
-both \(Z\) and \(\bm{X}\) to vary), then what is a surprisal may change
-from instance to instance. To see why, consider the simple example where
-we wish to detect surprisals using a simple Gaussian regression model
-for \(Z \mid X\), so that \[
+However, if we wish to calculate surprisals across both the outcomes and
+covariates (i.e., when allowing both \(Z\) and \(\bm{X}\) to vary), then
+what is a surprisal may change from instance to instance. To see why,
+consider the simple example where we wish to detect surprisals using a
+simple Gaussian regression model for \(Z \mid X\), so that \[
   \widetilde{S}_i = -\log \tilde{f}_Z(Z_i \mid X_i) = c + (Z_i - \beta_0 - \beta_1 X_i)^2/(2\sigma_Z^2).
 \] Now, \(\widetilde{S}_i\) can be large for two distinct and
 interrelated reasons: either because \(Z\) itself is large, relative to
 the observed values of \(\beta_0 + \beta_1 X\), or because \(X\) is
-atypical so that \(Z - \beta_0 - \beta_1 X\) is large.
+atypical, where the assumed regression may be a poor approximation, so
+that \(Z - \beta_0 - \beta_1 X\) is large.
 
 That is, in the general case, where we are searching for surprisals over
 the conditional model without \(\bm{X}\) being fixed, the behavior of
@@ -740,17 +731,18 @@ the conditional model without \(\bm{X}\) being fixed, the behavior of
 marginal densities. This clarifies that extreme behavior in
 \(\widetilde{S}_i\) can result from extreme values of \(Z\), \(\bm{X}\),
 or simply values of \(Z\) and \(\bm{X}\) where
-\(\tilde{f}_Z(Z \mid \bm{X})\) is very small. Critically, the latter can
-occur even when \(Z\) and \(\bm{X}\) take on values that are typical for
-their marginal distribution, but which are not well-captured by the
-assumed conditional model.
+\(\tilde{f}_Z(Z \mid \bm{X})\) is very small. The latter can occur even
+when \(Z\) and \(\bm{X}\) take on values that are typical for their
+marginal distribution, but which are not well-captured by the assumed
+conditional model.
 
 This determines which tail probability is estimated. When surprisals are
-pooled over observations with different covariate values, as in all our
-applications, the empirical and GPD approximations estimate the marginal
-tail probability \(\Pr(\widetilde{S} \ge \tilde{s}_i)\) given above,
-where \((Z, \bm{X})\) varies over its joint distribution. This is an
-average over \(\bm{x}\) of the conditional tail probabilities
+pooled over observations with different covariate values, as in the
+French mortality and cricket applications, the empirical and GPD
+approximations estimate the marginal tail probability
+\(\Pr(\widetilde{S} \ge \tilde{s}_i)\) given above, where
+\((Z, \bm{X})\) varies over its joint distribution. This is an average
+over \(\bm{x}\) of the conditional tail probabilities
 \(\Pr(\widetilde{S} \ge \tilde{s}_i \mid \bm{X} = \bm{x})\). The two
 coincide when the conditional distribution of \(\widetilde{S}\) given
 \(\bm{X} = \bm{x}\) does not depend on \(\bm{x}\). This holds when the
@@ -831,10 +823,10 @@ empirical and GPD approximations are again close to the truth under both
 assumed densities, while the probabilities computed directly from either
 density are far too small.
 
-In summary, even when we don't know the distribution of the data, we can
-use some incorrect assumed distribution to compute the surprisals, and
-then apply either the GPD or the empirical approximation to obtain good
-estimates of the surprisal probabilities.
+So even when we don't know the distribution of the data, we can use an
+incorrect assumed distribution to compute the surprisals, and then apply
+either the GPD or the empirical approximation to obtain good estimates
+of the surprisal probabilities.
 
 \subsection{Bivariate gamma values}\label{bivariate-gamma-values}
 
@@ -992,7 +984,7 @@ ages. The mortality rates have improved over time for all ages,
 especially since 1950. Infant mortality (age 0, shown as the top purple
 line) is much higher than the rest of childhood, with mortality rates at
 a minimum at about age 10 in all years. The highest mortality rates are
-for the oldest age groups. The effect of the two wars are particularly
+for the oldest age groups. The effects of the two wars are particularly
 evident in the male mortality rates.
 
 \begin{figure}
@@ -1018,8 +1010,8 @@ different for different age groups.}
 }
 
 \caption{\label{fig-hampel_fr}Anomalies identified in the French
-mortality data by year and age. Wars and epidemics in French history are
-revealed.}
+mortality data by year and age. They coincide with wars and epidemics in
+French history.}
 
 \end{figure}%
 
@@ -1089,7 +1081,7 @@ approximately stationary sequence with weak serial dependence, the
 empirical distribution of the surprisals still estimates the marginal
 distribution consistently, and the threshold excesses still have an
 approximate GPD marginal distribution \citep[Ch.
-5]{coles2001introduction}. What changes is the precision. The effective
+5]{coles2001introduction}. It does reduce the precision. The effective
 sample size is smaller than \(n\), so the bound in
 Lemma~\ref{lem-confident} is optimistic, and the GPD fit treats the
 exceedances as independent and so understates the uncertainty of its
@@ -1166,8 +1158,8 @@ flagged as anomalies; we discuss the two most anomalous.
 The largest surprisal is for South African Shaun Pollock, who had 39 not
 outs in 156 innings, which is much higher than the expected number of
 not outs of \(156 \times 0.091 = 14.1\). Pollock was a bowling
-all-rounder and a capable lower-order batter, who played a crucial role
-in building partnerships with the weakest batters.
+all-rounder and a capable lower-order batter, who often built
+partnerships with the weakest batters.
 
 The next most anomalous batter is New Zealander Trent Boult, a
 specialist bowler who batted last and showed an unusual flair for
@@ -1249,16 +1241,14 @@ The two approximations agree on the most anomalous eruptions.
 
 \section{Discussion}\label{sec-discussion}
 
-The surprisal-based framework provides a flexible and principled way to
-quantify how unusual an observation is under any specified
-distributional model. A key feature of our approach is that it remains
-effective even when the assumed distribution is misspecified. This
-stands in contrast to many traditional anomaly detection methods, where
-model misspecification in the tails can lead to severe distortions in
-anomaly scores. By converting the multivariate (or otherwise complex)
-modeling problem into the univariate problem of estimating the tail of
-the surprisal distribution, we simplify the problem to a domain where
-empirical and extreme‑value techniques can be easily applied.
+The surprisal of an observation measures how unusual it is under a
+specified distributional model, and our tail approximations remain
+accurate even when that model is misspecified. Methods that compute
+anomaly scores directly from the assumed distribution do not have this
+property, as Figure~\ref{fig-expt1} shows. Converting a multivariate (or
+otherwise complex) problem into estimating the upper tail of a
+univariate surprisal distribution lets us use standard empirical and
+extreme-value methods.
 
 Our theoretical results make clear what kind of misspecification can be
 tolerated. Anomalies are defined relative to regions of low density of
@@ -1271,12 +1261,12 @@ this requirement: the true and fitted surprisals need only agree up to a
 strictly increasing transformation on the extreme tail. When this
 condition holds, Lemma~\ref{lem-confident} guarantees that the empirical
 surprisal probabilities form a valid uniform confidence band for the
-true tail probabilities on the upper tail. Remarkably, this does not
-require \(\widetilde{F}\) to have the correct tail behavior or even the
-correct distributional form, only the correct tail \emph{ordering}. When
-the condition fails, such as when the assumed model imposes symmetry
-where the data are skewed, or unimodality where the data are multimodal,
-the empirical approximation no longer provides uniform guarantees. In
+true tail probabilities on the upper tail. This does not require
+\(\widetilde{F}\) to have the correct tail behavior or even the correct
+distributional form, only the correct tail \emph{ordering}. When the
+condition fails, such as when the assumed model imposes symmetry where
+the data are skewed, or unimodality where the data are multimodal, the
+empirical approximation no longer provides uniform guarantees. In
 practice, such gross mis-specifications should be identifiable through
 exploratory data analysis.
 
@@ -1327,21 +1317,18 @@ exceedances, but within 0.001 of the nominal rate once \(n\beta \ge 50\)
 \(n\beta \ge 50\) as a rough minimum. When the surprisal distribution
 exhibits discreteness, spikes, or other non-smooth features that one may
 not wish to smooth away with a parametric tail model, the empirical
-approximation may be preferable. In many cases, it may be advisable to
-use both approaches in tandem as a robustness check. While both
-approaches can be expected to perform well under moderate model
-misspecification, neither approach is guaranteed if the misspecification
-is severe enough that the tail orderings of the true and fitted
-distributions differ substantially.
+approximation may be preferable. Often it is worth computing both, as a
+check on each other. While both approaches can be expected to perform
+well under moderate model misspecification, neither approach is
+guaranteed if the misspecification is severe enough that the tail
+orderings of the true and fitted distributions differ substantially.
 
-The surprisal framework also brings interpretability and scalability
-benefits. Surprisals provide a single, model-based measure of
-unlikeliness that applies equally to discrete, continuous, and mixed
-distributions. This avoids the difficulties inherent in distance-based
-methods, especially in high-dimensional or highly skewed settings.
-Computationally, the method is efficient: surprisal computation is
-linear in the sample size, empirical tail estimation requires only
-sorting, and GPD fitting is fast even for very large datasets.
+Surprisals are defined in the same way for discrete, continuous and
+mixed distributions, and need no notion of distance or centre, which is
+hard to define for skewed, multi-modal, or high-dimensional data. The
+method is also cheap to compute: surprisal computation is linear in the
+sample size, empirical tail estimation requires only sorting, and GPD
+fitting is fast even for very large datasets.
 
 Because anomalies are defined by low density rather than by distance
 from a centre, the framework finds inlying anomalies between the modes
@@ -1372,20 +1359,24 @@ including a robust one. For example, the French mortality application
 uses a running median and MAD to define the conditional distribution for
 this reason.
 
-In summary, the surprisal framework yields a robust, interpretable, and
-theoretically grounded approach to anomaly detection. By separating the
-specification of a working model from the estimation of tail
-probabilities, and by leveraging both empirical and extreme‑value
-methods, we achieve a flexible system that performs well even under
-substantial model misspecification. The applications demonstrate how
-these ideas can be used to detect meaningful anomalies in complex
-real-world data, while the theoretical results clarify when and why the
-approach succeeds.
+The surprisal framework rests on a clear definition of an anomaly as an
+observation of low probability, and gives both finite-sample and
+extreme-value guarantees for the resulting anomaly scores, without
+requiring the model to be correct. The working model is used only to
+compute the surprisals; the tail probabilities are then estimated from
+the surprisals themselves, using either their empirical distribution or
+a fitted GPD. So the model must rank the observations correctly in the
+tail, but need not get their probabilities right. In the simulations and
+in all three applications this was enough. Using models that were at
+best approximations, the approach found the wars and epidemics in two
+centuries of French mortality data, the batters with unusually many not
+outs once their skill and era were taken into account, and the Old
+Faithful eruptions whose duration and waiting time are each unremarkable
+but rare in combination.
 
 Our methods are implemented in the \texttt{weird} R package
-\citep{Rweird}, which provides a user-friendly interface for computing
-surprisals and estimating tail probabilities using both the empirical
-and GPD approximations.
+\citep{Rweird}, which computes surprisals and estimates their tail
+probabilities using both the empirical and GPD approximations.
 
 \subsection*{Software and
 reproducibility}\label{software-and-reproducibility}
@@ -1448,7 +1439,7 @@ with probability at least \(1-\delta\).
 \section{\texorpdfstring{Proof of
 Theorem~\ref{thm-gpd}}{Proof of Theorem~}}\label{proof-of-thm-gpd}
 
-Before proving the main result, we state and prove two key Lemmas.
+We first state and prove two lemmas.
 
 \subsection{Lemmas}\label{lemmas}
 
