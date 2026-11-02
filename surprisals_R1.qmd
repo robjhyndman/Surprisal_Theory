@@ -131,7 +131,7 @@ It can also be seen as a generalization of other anomaly detection methods. For 
 $$
   F = N(m, a^2/\Phi^{-2}(0.75)).
 $$ {#eq-hampel}
-The false anomaly rate is $\alpha = 2[1 - \Phi(\tau/\Phi^{-1}(0.75))]$. The Hampel identifier is often applied to time series using a moving window [@Davies1993], so that each observation is compared with its neighbours. Then $m$ and $a$ in ([-@eq-hampel]) are replaced by
+The false anomaly rate is $\alpha = 2[1 - \Phi(\tau\,\Phi^{-1}(0.75))]$. The Hampel identifier is often applied to time series using a moving window [@Davies1993], so that each observation is compared with its neighbours. Then $m$ and $a$ in ([-@eq-hampel]) are replaced by
 \begin{align*}
   m_t & = \text{median}(y_{t-h}, \dots, y_{t+h}),                 \\
   \text{and}\qquad
