@@ -183,7 +183,7 @@ In other cases @def-empirical_pis holds exactly. If the true and fitted densitie
 
 # Extreme value theory for the surprisal distribution {#sec-gpd}
 
-The GPD approximation uses extreme value theory applied to the (univariate) surprisal values. We will show that under weak conditions on the tail of the surprisal distribution, the normalized maximum surprisal converges to either a Gumbel or Fréchet limit. This justifies fitting a Generalized Pareto Distribution (GPD) to the largest surprisal values, and using it to estimate tail probabilities.
+The GPD approximation uses extreme value theory applied to the (univariate) surprisal values. We will show that under weak conditions on the tail of the surprisal distribution, the excesses of the surprisal over a high threshold converge to a GPD, with the surprisal distribution in either the Gumbel or Fréchet domain of attraction. This justifies fitting a Generalized Pareto Distribution (GPD) to the largest surprisal values, and using it to estimate tail probabilities.
 
 An important precursor to this work is @lookout who proposed estimating $F$ by a leave-one-out kernel density estimate, and then fitting a Generalized Pareto Distribution (GPD) to the most extreme surprisal values. The underlying idea is that even if $F$ is not particularly well-estimated, the tail of the surprisal distribution should still be well-approximated by a GPD. @lookout2 provide some theoretical justification for this approach in the context of kernel density estimation.
 

@@ -114,8 +114,10 @@
 \addtolength{\topmargin}{-1in}%
 \usepackage[no-weekday]{eukdate}
 \usepackage{mathpazo,mathtools,todonotes,bm, dsfont}
+\usepackage{caption}
+\captionsetup{labelfont=bf,textfont=it}
 
-\mathtoolsset{showonlyrefs,mathic=true}
+\mathtoolsset{mathic=true}
 
 \newcommand{\E}{\mathbb{E}}
 
@@ -157,10 +159,10 @@
 \usepackage{amsthm}
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
 \newtheorem{definition}{Assumption}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Proof}}
 \newtheorem*{remark}{Remark}
@@ -234,9 +236,9 @@ threshold. For the empirical approximation we give conditions under
 which tail ordering is preserved and derive finite-sample confidence
 guarantees via the Dvoretzky--Kiefer--Wolfowitz inequality. For the GPD
 approximation we establish broad tail conditions ensuring classical
-extreme-value behavior. Simulations and applications to French mortality
-and Test-cricket data show the approach remains effective under
-substantial model misspecification.
+extreme-value behavior. Simulations and applications to French
+mortality, Test-cricket and Old Faithful geyser data show the approach
+remains effective under substantial model misspecification.
 \end{abstract}
 
 \noindent%
@@ -283,37 +285,47 @@ probability mass function if \(F\) is discrete, and a combination of
 both if \(F\) is a mixture of continuous and discrete components.
 
 The \emph{surprisal} of observation \(\bm{y}_i\) is defined as
-\citep{Stone2022} \[
+\citep{Stone2022}
+\begin{equation}\protect\phantomsection\label{eq-surprisal}{
   s_i = -\log f(\bm{y}_i).
-\] While these are better known as ``log scores'' in statistics
-\citep{Good1952-zw}, in this context we prefer the term ``surprisal''
-\citep[coined by][]{Tribus61}, as it captures the idea that observations
-with low density are more ``surprising'' (and therefore potentially
-anomalous) than those with high density. A large value of \(s_i\)
-indicates that \(\bm{y}_i\) is an unlikely value, and so is a potential
-anomaly. On the other hand, typical values will have low surprisals. In
-information theory, the average surprisal is known as the entropy of a
-random variable \citep{Cover2006, Stone2022} and provides a measure of
-uncertainty. If \(f\) is obtained from a parametric model, then the sum
-of the surprisals is equal to minus the log likelihood of the data.
+}\end{equation} While these are better known as ``log scores'' in
+statistics \citep{Good1952-zw}, in this context we prefer the term
+``surprisal'' \citep[coined by][]{Tribus61}, as it captures the idea
+that observations with low density are more ``surprising'' (and
+therefore potentially anomalous) than those with high density. A large
+value of \(s_i\) indicates that \(\bm{y}_i\) is an unlikely value, and
+so is a potential anomaly. On the other hand, typical values will have
+low surprisals. In information theory, the average surprisal is known as
+the entropy of a random variable \citep{Cover2006, Stone2022} and
+provides a measure of uncertainty. If \(f\) is obtained from a
+parametric model, then the sum of the surprisals is equal to minus the
+log likelihood of the data.
 
 Let \(G(s) = \Pr\{S \le s\}\) be the distribution function of the
 surprisal values, where \(S = -\log f(\bm{Y})\) and \(\bm{Y} \sim F\).
 Then the probability of observing a value with surprisal at least as
 large as \(s\) is given by \(\Pr(S \ge s) = 1 - G(s^-)\), where
 \(G(s^-) = \lim_{t \uparrow s} G(t)\). This leads to a natural way of
-assigning an anomaly score to each observation \(\bm{y}_i\): \[
+assigning an anomaly score to each observation \(\bm{y}_i\):
+\begin{equation}\protect\phantomsection\label{eq-pi}{
   p_i = \Pr(S \ge s_i) = 1 - G(s_i^-),
-\] where \(s_i = -\log f(\bm{y}_i)\). We define anomalies as
-observations with \(p_i < \alpha\), giving a false positive rate of
-\(\alpha\) if all observations are from \(F\). This is preferable to
-directly computing the probabilities from the tail of \(F\), as it
-allows for anomalies to occur anywhere in the distribution of \(F\), not
-just in its tails. For example, anomalies may lie between modes in a
-multimodal distribution, or in otherwise low-density regions of the
-distribution \(F\). It is also preferable to a distance-based approach
-to anomaly detection \citep[e.g.,][]{hdoutliers}, as it naturally
-handles skewed and heavy-tailed distributions.
+}\end{equation} where \(s_i\) is given by (\ref{eq-surprisal}). We
+define anomalies as observations with \(p_i < \alpha\), giving a false
+positive rate of \(\alpha\) if all observations are from \(F\). This is
+preferable to directly computing the probabilities from the tail of
+\(F\), as it allows for anomalies to occur anywhere in the distribution
+of \(F\), not just in its tails. For example, anomalies may lie between
+modes in a multimodal distribution, or in otherwise low-density regions
+of the distribution \(F\).
+
+Distance-based approaches \citep[e.g.,][]{hdoutliers} instead flag
+observations that are far from a centre, using a distance such as
+\(|y_i - \hat\mu|/\hat\sigma\) or a Mahalanobis distance, ideally with
+robust estimates of location and scale. When the density is unimodal and
+elliptically symmetric, the surprisal is a monotone function of the
+Mahalanobis distance, so the two approaches flag the same observations.
+They differ when the distribution is skewed or multimodal, as low
+density then no longer corresponds to large distance from a centre.
 
 The surprisal approach converts the problem of working with \(F\), a
 potentially multivariate distribution (or even one on a manifold or some
@@ -334,21 +346,23 @@ Hence, our approach can be seen as a generalization of anomaly detection
 methods based on z-scores including Grubbs' test \citep{Grubbs1950}.
 
 It can also be seen as a generalization of other anomaly detection
-methods. For example, the Hampel identifier, due to a proposal of Frank
-Hampel \citep{Hampel1986, Davies1993}, is designed to identify anomalies
-in a time series based on whether an observation is very different from
-the neighboring observations. It denotes an observation as an anomaly if
-\(|y_t - m_t|/a_t > \tau\), where \begin{align*}
-  m_t & = \text{median}(y_{t-h}, \dots, y_{t+h}),                 \\
-  \text{and}\qquad
-  a_t & = \text{median}(|y_{t-h} - m_t|, \dots, |y_{t+h} - m_t|).
-\end{align*} The threshold \(\tau\) is often set under the assumption of
-a Normal distribution. When we take a surprisal perspective, this is
+methods. For example, the Hampel identifier \citep[p.~65]{Hampel1986}
+flags an observation as an anomaly if \(|y_i - m|/a > \tau\), where
+\(m\) is the median and \(a\) is the median absolute deviation (MAD) of
+the data. The threshold \(\tau\) is often set under the assumption of a
+Normal distribution. When we take a surprisal perspective, this is
 equivalent to setting
 \begin{equation}\protect\phantomsection\label{eq-hampel}{
-  F = N(m_t, a^2_t/\Phi^{-2}(0.75)).
+  F = N(m, a^2/\Phi^{-2}(0.75)).
 }\end{equation} The false anomaly rate is
-\(\alpha = 2[1 - \Phi(\tau/\Phi^{-1}(0.75))]\).
+\(\alpha = 2[1 - \Phi(\tau/\Phi^{-1}(0.75))]\). The Hampel identifier is
+often applied to time series using a moving window \citep{Davies1993},
+so that each observation is compared with its neighbours. Then \(m\) and
+\(a\) in (\ref{eq-hampel}) are replaced by \begin{align*}
+  m_t & = \text{median}(y_{t-h}, \dots, y_{t+h}),                 \\
+  \text{and}\qquad
+  a_t & = \text{median}(|y_{t-h} - m_t|, \dots, |y_{t+h} - m_t|),
+\end{align*} giving a different distribution at each time \(t\).
 
 We will usually not know \(F\), and so we need to estimate it from data
 or from theory. Such estimates are particularly fragile or uncertain in
@@ -402,14 +416,14 @@ approximate the tail of the surprisal distribution. While we present the
 main results in terms of iid data, Section~\ref{sec-conditional} shows
 that the methods can be applied to conditional distributions as well. We
 demonstrate the methods with several simulation experiments in
-Section~\ref{sec-experiments}, and in two applications in
+Section~\ref{sec-experiments}, and in three applications in
 Section~\ref{sec-applications}. A discussion follows in
 Section~\ref{sec-discussion}. The appendix contains the proofs needed
 for the results in Sections \ref{sec-empirical} and \ref{sec-gpd}.
 
 \section{Empirical surprisal probabilities}\label{sec-empirical}
 
-Under the empirical approximation, we estimate \(p_i = \Pr(S \ge s_i)\)
+Under the empirical approximation, we estimate \(p_i\) in (\ref{eq-pi})
 by \(\hat{p}_i\), the proportion of observed surprisals
 \(\tilde{s}_1,\dots,\tilde{s}_n\) at least as large as \(\tilde{s}_i\).
 The anomaly boundary for a threshold of \(\alpha\) corresponds to the
@@ -452,8 +466,8 @@ strictly increasing on \([s_\star, \infty)\), such that
 
 Let \(S_1,\dots, S_n\) be iid with distribution function \(G\). If
 Assumption~\ref{def-empirical_pis} is satisfied, then, for any
-\(\alpha \in (0,1)\), and \(\epsilon = \sqrt{\log(2/\alpha)/(2n)}\),
-with probability at least \(1 - \alpha\), for every
+\(\delta \in (0,1)\), and \(\epsilon = \sqrt{\log(2/\delta)/(2n)}\),
+with probability at least \(1 - \delta\), for every
 \(\widetilde{S}_i \ge s_\star\) \[
   \widehat{\mathbb{P}}_n(\widetilde{S}_i) - \epsilon \le G(S_i) \le \widehat{\mathbb{P}}_n(\widetilde{S}_i) + \epsilon.
 \]
@@ -476,6 +490,40 @@ pairs of distributions: if the true data has skewness but the fitted
 model assumes symmetry, or if there is bimodality in the observed data
 that is not modeled, then Assumption~\ref{def-empirical_pis} may not be
 satisfied.
+
+In other cases Assumption~\ref{def-empirical_pis} holds exactly. If the
+true and fitted densities are both decreasing functions of the same
+distance from the same centre, the two sets of surprisals are monotone
+functions of that distance, so \(h\) exists with \(s_\star\) equal to
+the smallest surprisal. For example, this is true when a \(N(0,1)\)
+distribution is fitted to \(t(k)\) data, as in
+Section~\ref{sec-experiments}, or when a multivariate normal
+distribution is fitted to data from an elliptical distribution with the
+same location and the same scatter matrix up to scale. Because
+\(\hat{p}_i\) depends only on the ranks of the surprisals, two fitted
+models that rank the largest surprisals in the same order give identical
+empirical probabilities. This gives a simple practical check: compute
+the surprisals under two or more plausible models (for example, a
+parametric model and a kernel density estimate) and compare the
+observations with the largest surprisals. If they largely agree, the
+ordering is unlikely to depend on the choice of model.
+
+Lemma~\ref{lem-confident} also shows how large \(n\) must be. The bound
+\(\epsilon\) shrinks at rate \(n^{-1/2}\) and does not depend on the
+tail probability, so it is informative only when \(\epsilon\) is small
+compared with the tail probabilities of interest. With \(n = 1000\), the
+95\% bound gives \(\epsilon \approx 0.043\), which is larger than a
+threshold of \(0.01\). A pointwise argument is less conservative: at a
+true tail probability of \(\alpha\), \(\hat{p}_i\) is a binomial
+proportion with relative standard error
+\(\sqrt{(1 - \alpha)/(n\alpha)} \approx (n\alpha)^{-1/2}\). So the
+accuracy of the empirical approximation is governed by \(n\alpha\), the
+expected number of observations beyond the threshold, rather than by
+\(n\) alone. As a rough guide, we suggest \(n\alpha \ge 10\) (a relative
+standard error of about 30\%) for the empirical approximation. When
+\(n\alpha\) is smaller, the GPD approximation of Section~\ref{sec-gpd}
+is preferable, because it uses the largest \(100\beta\%\) of the
+surprisals rather than only those beyond the threshold.
 
 \section{Extreme value theory for the surprisal
 distribution}\label{sec-gpd}
@@ -506,9 +554,10 @@ excesses \(\tilde{s}_i - u\) of the surprisals above \(u\), obtaining
 estimates \(\hat\omega\) and \(\hat\xi\) of the scale and shape
 parameters. We then estimate the probability of a surprisal at least as
 large as that of each observation by
-\(\hat{p}_i = \beta\left[ 1 - H_{\hat\xi}\{(\tilde{s}_i - u)/\hat\omega\} \right]\),
-where \(H_\xi\) is the GPD distribution function defined below.
-Observations with \(\tilde{s}_i \le u\) are assigned
+\begin{equation}\protect\phantomsection\label{eq-gpdprob}{
+  \hat{p}_i = \beta\left[ 1 - H_{\hat\xi}\{(\tilde{s}_i - u)/\hat\omega\} \right],
+}\end{equation} where \(H_\xi\) is the GPD distribution function given
+in (\ref{eq-gpd}). Observations with \(\tilde{s}_i \le u\) are assigned
 \(\hat{p}_i = \beta\).
 
 To justify this approach, specifically to ensure a Pickands--Balkema--de
@@ -551,8 +600,8 @@ For some \(q > 1\), \(\E[|S-\mu|^{q}] < \infty\).
 Assumption~\ref{def-bounded}, or variations thereof, underlies much of
 modern statistical analysis and in plain language ensures that \(S\) is
 a sub-exponential random variable. This condition is easy to check for
-many distributions. For example, if \(Y \sim t_k\), \(k \ge 1\), then it
-is straightforward to show that \(S = -\log f(Y)\) has a moment
+many distributions. For example, if \(Y \sim t(k)\), \(k \ge 1\), then
+it is straightforward to show that \(S = -\log f(Y)\) has a moment
 generating function, on a certain domain, which implies
 Assumption~\ref{def-bounded} is satisfied: the quantities
 \(\mu,\sigma^2\) and \(\nu\) can be directly calculated from the MGF and
@@ -561,16 +610,17 @@ are functions of the degrees of freedom parameter \(k\).
 Assumption~\ref{def-poly} will be satisfied in cases where \(S\) only
 admits a polynomial moment. For instance, if we compute the surprisals
 using a standard Gaussian density \(\tilde{f}\), so that
-\(\widetilde{S} = c + Y^2/2\), but in fact \(Y \sim t_k\), then
+\(\widetilde{S} = c + Y^2/2\), but in fact \(Y \sim t(k)\), then
 \(\widetilde{S}\) will satisfy Assumption~\ref{def-poly} so long as
 \(k > 2\); i.e., provided the observed data have a finite variance.
 
-Define the GPD distribution function \[
+Define the GPD distribution function
+\begin{equation}\protect\phantomsection\label{eq-gpd}{
   H_{\xi}(y)=\left\{\begin{array}{lll}
   1-(1+\xi y)^{-1 / \xi}, & \xi \neq 0, & 1+\xi y>0 \\
   1-e^{-y}, & \xi=0. &
   \end{array}\right.
-\]
+}\end{equation}
 
 \begin{theorem}[]\protect\hypertarget{thm-gpd}{}\label{thm-gpd}
 
@@ -616,6 +666,22 @@ exclude the Gumbel domain of attraction; if, however, we know that the
 \((q + 1)\)-th moment of \((\widetilde{S} - \mu)_{+}\) is infinite, then
 under Assumption~\ref{def-poly} we have that \(\widetilde{G}\) is in the
 Fréchet domain of attraction and \(0 < 1/(1 + q) \le \xi \le 1/q\).
+
+Assumptions \ref{def-bounded} and \ref{def-poly} are sufficient but not
+necessary for the GPD approximation. The GPD limit for threshold
+excesses holds whenever \(\widetilde{G}\) is in the domain of attraction
+of an extreme value distribution \citep[Theorem
+4.1]{coles2001introduction}, and this requires no moments. Because
+Assumption~\ref{def-poly} needs \(q > 1\), Theorem~\ref{thm-gpd} only
+allows \(\xi < 1\), and so excludes surprisal distributions without a
+finite mean. These can still be handled by the GPD approximation. For
+example, if the surprisals are computed from a Gaussian density but
+\(Y \sim t(1)\), then \(\widetilde{S} = c + Y^2/2\) has no finite mean,
+but \(\Pr(\widetilde{S} - c > s) = \Pr(|Y| > \sqrt{2s})\) is
+proportional to \(s^{-1/2}\) for large \(s\), so \(\widetilde{G}\) is in
+the Fréchet domain of attraction with \(\xi = 2\). The cost of such
+heavy tails is statistical rather than theoretical: \(\xi\) is harder to
+estimate, and extrapolation beyond the data is less reliable.
 
 \section{Applicability for conditional
 distributions}\label{sec-conditional}
@@ -691,13 +757,14 @@ probabilities, and those obtained using the GPD approximation, should
 still give reasonable estimates of the tail probabilities, despite the
 incorrect distribution being used to compute the surprisals.
 
-To study the effect of the assumed distribution, we compute the
-surprisal values using both the correct Normal density and an incorrect
-\(t(4)\) density. Then, for each set of surprisal values, we estimate
-the surprisal tail probabilities in three ways: (a) using the same
-distribution used to compute the surprisal values; (b) using the
-empirical approximation; and (c) using the GPD approximation fitted to
-the largest 100 surprisal values.
+To study the effect of the assumed distribution, we generate 1000
+observations from each of the \(N(0,1)\), \(t(4)\) and \(t(1)\)
+distributions, and compute the surprisal values using both a standard
+Normal density and a \(t(4)\) density. Then, for each set of surprisal
+values, we estimate the surprisal tail probabilities in three ways: (a)
+using the same distribution used to compute the surprisal values; (b)
+using the empirical approximation; and (c) using the GPD approximation
+fitted to the largest 100 surprisal values.
 
 \begin{figure}[!htb]
 
@@ -707,38 +774,40 @@ the largest 100 surprisal values.
 
 }
 
-\caption{\label{fig-expt1}Left: Observations are computed from a
-\(N(0,1)\) distribution. Right: Observations are computed from a
-\(t(4)\) distribution. Distribution indicates which distribution was
-used to compute the surprisal values. Estimate shows how the tail
-probabilities were computed. This demonstrates that the surprisal
-probabilities computed using the empirical distribution or under the GPD
-are still relatively accurate, even when the wrong distribution is used
-to compute the surprisal values.}
+\caption{\label{fig-expt1}Left: Observations are generated from a
+\(N(0,1)\) distribution. Middle: Observations are generated from a
+\(t(4)\) distribution. Right: Observations are generated from a \(t(1)\)
+distribution. Assumed distribution \(\widetilde{f}\) indicates which
+distribution was used to compute the surprisal values. Surprisal
+probability \(\hat{p}\) shows how the tail probabilities were computed.
+This demonstrates that the surprisal probabilities computed using the
+empirical distribution or under the GPD are still relatively accurate,
+even when the wrong distribution is used to compute the surprisal
+values.}
 
 \end{figure}%
 
-The various estimates are displayed in the left panel of
-Figure~\ref{fig-expt1} for observations greater than 2.5, showing how
-both the empirical and GPD approximations are still accurate, regardless
-of which distribution was used to compute the surprisals. The solid
-lines show the results for surprisals computed using the true \(N(0,1)\)
-distribution, while the dashed line shows the results for surprisals
-computed using the mis-specified \(t(4)\) distribution. The estimates
-computed directly from \(t(4)\) (``Assumed distribution'') are very
-inaccurate, but all other estimates lie close to the truth.
+Figure~\ref{fig-expt1} shows the estimates for observations greater than
+2.5. In the left panel (\(N(0,1)\) data), the probabilities computed
+directly from the incorrect \(t(4)\) density are far too large, but the
+empirical and GPD approximations are close to the truth under both
+assumed densities. The middle panel (\(t(4)\) data) shows the converse:
+the probabilities computed directly from the incorrect Normal density
+are far too small, but the empirical and GPD approximations remain
+relatively accurate. In the right panel (\(t(1)\) data), neither assumed
+density is correct. Gaussian surprisals do not have a finite mean in
+this case, so Theorem~\ref{thm-gpd} does not apply, but, as noted in
+Section~\ref{sec-gpd}, they are in the Fréchet domain of attraction with
+\(\xi = 2\), so the GPD approximation is still justified. The \(t(4)\)
+surprisals satisfy Assumption~\ref{def-bounded}. Nevertheless, the
+empirical and GPD approximations are again close to the truth under both
+assumed densities, while the probabilities computed directly from either
+density are far too small.
 
 In summary, even when we don't know the distribution of the data, we can
 use some incorrect assumed distribution to compute the surprisals, and
 then apply either the GPD or the empirical approximation to obtain good
 estimates of the surprisal probabilities.
-
-The converse situation is shown in the right panel of
-Figure~\ref{fig-expt1}, where the data are generated from a \(t(4)\)
-distribution, and the surprisal values are computed using both the
-correct \(t(4)\) density and an incorrect \(N(0,1)\) density. Again, the
-empirical and GPD approximations are relatively accurate, even when the
-wrong distribution is used to compute the surprisal values.
 
 \subsection{Bivariate gamma values}\label{bivariate-gamma-values}
 
@@ -749,16 +818,18 @@ of the different approaches across sample sizes. Let
 Gamma(2,2) random variables. We generate \(n\) observations from this
 bivariate distribution, and explore the quality of the probability
 estimates as \(n\) increases from \(100\) to \(10,000\). The surprisal
-values are computed using the correct distribution, as well as the
-incorrect bivariate normal distribution with mean \((1,1)'\) and
-covariance matrix \(0.5\bm{I}\). For each set of surprisal values, we
-estimate the tail probabilities in two ways: (a) using the empirical
-approximation; and (b) using the GPD approximation fitted to the largest
-10\% of surprisal values. We repeat this experiment 1000 times for each
-sample size. The anomaly rate shown is a loess smooth of the proportion
-of anomalies detected when \(\alpha = 0.01\) for different sample sizes,
-along with 95\% confidence intervals. The false anomaly rate under the
-true distribution is, of course, 0.01.
+values are computed using the correct distribution, as well as three
+incorrect distributions, each with independent components: a bivariate
+normal distribution with mean \((1,1)'\) and covariance matrix
+\(0.5\bm{I}\); noncentral \(t(4)\) components with mean 1; and
+Exponential(1) components (i.e., Gamma(1,1)). For each set of surprisal
+values, we estimate the tail probabilities in two ways: (a) using the
+empirical approximation; and (b) using the GPD approximation fitted to
+the largest 10\% of surprisal values. We repeat this experiment 1000
+times for each sample size. The anomaly rate shown is a loess smooth of
+the proportion of anomalies detected when \(\alpha = 0.01\) for
+different sample sizes, along with 95\% confidence intervals. The false
+anomaly rate under the true distribution is, of course, 0.01.
 
 \begin{figure}
 
@@ -773,31 +844,38 @@ approximations when \(\alpha = 0.01\).}
 
 \end{figure}%
 
-Note that the empirical tail probabilities are identical under both the
-correct Gamma and incorrect Normal distributions, because the ranking of
-the surprisals in the tail are unchanged. Clearly, all methods have some
-small-sample bias, with the GPD approximation converging more quickly
-than the empirical approximation. Among the GPD fits, using a Student-t
-reference distribution performs nearly as well as using the true model,
-whereas using a Normal reference distribution is noticeably worse even
-at large sample sizes. The reason is tail mismatch: the Normal
-distribution is lighter-tailed than the true Gamma distribution, while
-the Student-t is heavier-tailed. This suggests that it is safer to err
-on the side of assuming heavier tails, as underestimating tail heaviness
-leads to slow convergence, while overestimating tail heaviness incurs
-relatively little cost.
+The empirical approximation always flags exactly
+\(\lfloor n\alpha \rfloor\) observations, whatever distribution is used
+to compute the surprisals, so its false anomaly rate is
+\(\lfloor n\alpha \rfloor / n\) under all four assumed distributions.
+This falls below \(\alpha\) whenever \(n\alpha\) is not an integer,
+which, rather than estimation error, explains its shortfall at small
+\(n\). The false anomaly rate does not show whether the same
+observations are flagged. The Gamma and Normal surprisals are not
+monotonically related, even in the tail, because the Gamma surprisal is
+unbounded as either component approaches zero while the Normal surprisal
+is not. The GPD approximation flags slightly too many anomalies in small
+samples, but this bias disappears as \(n\) increases. Among the GPD
+fits, using a Student-t reference distribution performs nearly as well
+as using the true model, whereas using a Normal reference distribution
+is noticeably worse even at large sample sizes. The reason is tail
+mismatch: the Normal distribution is lighter-tailed than the true Gamma
+distribution, while the Student-t is heavier-tailed. This suggests that
+it is safer to err on the side of assuming heavier tails, as
+underestimating tail heaviness leads to slow convergence, while
+overestimating tail heaviness incurs relatively little cost.
 
 \subsection{Inlying anomalies in bimodal
 data}\label{inlying-anomalies-in-bimodal-data}
 
 The previous experiments only involve anomalies in the tails of the
-distribution. A key feature of the surprisal approach is that it also
-finds inlying anomalies, such as observations that lie in the
-low-density gap between the modes of a multimodal distribution. To
-demonstrate this, we generate \(n=1000\) observations, of which 990 are
-drawn from the bimodal mixture \(\tfrac12 N(-4,1) + \tfrac12 N(4,1)\),
-and the remaining 10 are inlying anomalies drawn from \(N(0,0.5^2)\),
-which lie in the gap between the two modes.
+distribution. The surprisal approach also finds inlying anomalies, such
+as observations in the low-density gap between the modes of a multimodal
+distribution. To demonstrate this, we generate \(n = 1000\)
+observations, of which 990 are drawn from the bimodal mixture
+\(\tfrac12 N(-4,1) + \tfrac12 N(4,1)\), and the remaining 10 are inlying
+anomalies drawn from \(N(0,0.5^2)\), which lie in the gap between the
+two modes.
 
 We compare five methods. In each case the anomaly probability is
 estimated and an observation is flagged as an anomaly if the probability
@@ -809,7 +887,7 @@ probabilities estimated using either the empirical approximation or the
 GPD approximation fitted to the largest 10\% of surprisal values. The
 fifth is the local outlier factor (LOF) of \citet{Breunig2000}, a
 standard density-based method that compares the local density around
-each observation to that of its neighbours. We use \(k=50\) nearest
+each observation to that of its neighbours. We use \(k = 50\) nearest
 neighbours (5\% of \(n\)), and flag the 1\% of observations with the
 largest LOF scores, so that it can be compared with the other methods at
 the same level.
@@ -856,19 +934,19 @@ Table~\ref{tbl-expt3} summarizes 500 repetitions. LOF finds only about
 half of the inlying anomalies. It is also sensitive to \(k\): with small
 \(k\) the 10 anomalies are each other's nearest neighbours, so they look
 like a small cluster rather than anomalies, and in a preliminary run
-with \(k=5\) and \(k=10\) almost none were found. In contrast, all four
-surprisal-based methods identify most of the inlying anomalies, because
-the density is very low in the gap between the modes, and they do not
-depend on a neighbourhood size. The few anomalies that are missed are
-those furthest from zero, which lie closer to the modes and so are not
-truly unusual under the mixture. The empirical approximation is limited
-by \(n\alpha = 10\): at most about 10 observations can be flagged, and
-some of these are taken up by extreme observations in the tails of the
-modes. The GPD approximation detects more of the inlying anomalies at
-the cost of a slightly higher false anomaly rate, which remains well
-below \(\alpha\). Finally, the results using the fitted mixture are
-almost identical to those using the true mixture, so the approach does
-not require the density to be known.
+with \(k = 5\) and \(k = 10\) almost none were found. In contrast, all
+four surprisal-based methods identify most of the inlying anomalies,
+because the density is very low in the gap between the modes, and they
+do not depend on a neighbourhood size. The few anomalies that are missed
+are those furthest from zero, which lie closer to the modes and so are
+not truly unusual under the mixture. The empirical approximation is
+limited by \(n\alpha = 10\): at most about 10 observations can be
+flagged, and some of these are taken up by extreme observations in the
+tails of the modes. The GPD approximation detects more of the inlying
+anomalies at the cost of a slightly higher false anomaly rate, which
+remains well below \(\alpha\). The results using the fitted mixture are
+almost identical to those using the true mixture, so the density need
+not be known.
 
 \section{Applications}\label{sec-applications}
 
@@ -881,11 +959,11 @@ each of length 184.
 
 Figure~\ref{fig-fr_mortality_plot} shows the data for both sexes and all
 ages. The mortality rates have improved over time for all ages,
-especially since 1950. Infant mortality (age 0) is much higher than the
-rest of childhood, with mortality rates at a minimum at about age 10 in
-all years. The highest mortality rates are for the oldest age groups.
-The effect of the two wars are particularly evident in the male
-mortality rates.
+especially since 1950. Infant mortality (age 0, shown as the top purple
+line) is much higher than the rest of childhood, with mortality rates at
+a minimum at about age 10 in all years. The highest mortality rates are
+for the oldest age groups. The effect of the two wars are particularly
+evident in the male mortality rates.
 
 \begin{figure}
 
@@ -915,48 +993,59 @@ revealed.}
 
 \end{figure}%
 
-We compute the surprisals using the conditional distribution
-(\ref{eq-hampel}), and then compute the surprisal probabilities using
-the GPD approximation with \(\alpha = 0.01\). With so many observations,
-there is a high likelihood of many false positives, so we only retain
-anomalies when at least three age groups are anomalous in the same year,
-and for the same sex. This results in 289 anomalies out of 31648
-observations. Figure~\ref{fig-hampel_fr} shows these anomalies, which
-coincide with various wars and epidemics that have occurred over French
-history \citep{Bourdelais1987, french_mortality}:
+We treat each age--sex series as a separate univariate time series, and
+use the moving-window version of the Hampel model (\ref{eq-hampel}) with
+\(h = 7\), so the running median \(m_t\) and MAD \(a_t\) are computed
+over a 15-year window. The first and last 7 years of each series are not
+tested, as the window is incomplete. Because each MAD is computed from
+only 15 observations, the standardised residuals \((y_t - m_t)/a_t\)
+have much heavier tails than a Normal distribution. Following the advice
+in Section~\ref{sec-experiments} to err on the side of heavier tails, we
+replace the Normal distribution in (\ref{eq-hampel}) by a \(t(4)\)
+distribution with the same median and MAD, and compute the surprisal of
+each standardised residual under this distribution.
+
+Under the model, the standardised residuals have the same distribution
+in every series, and so do their surprisals. So rather than estimating
+the surprisal tail probabilities separately within each series, from
+only 170 values, we pool the surprisals from all series, giving
+\(n = 29{,}240\). We then compute the surprisal probabilities using the
+GPD approximation fitted to the largest 10\% of the surprisals, so
+\(n\beta \approx 2{,}924\), with \(\alpha = 0.01\). With so many
+observations, there is a high likelihood of many false positives (about
+292 are expected), so we only retain anomalies when at least three age
+groups are anomalous in the same year, and for the same sex. This
+results in 309 anomalies out of 31648 observations.
+Figure~\ref{fig-hampel_fr} shows these anomalies, which coincide with
+various wars and epidemics that have occurred over French history
+\citep{Bourdelais1987, french_mortality}:
 
 \begin{itemize}
 \tightlist
 \item
   1832, 1849: Cholera outbreaks
 \item
+  1855: Crimean War (males aged 20--25)
+\item
   1870: Franco--Prussian war
 \item
   1871: Repression of the `Commune de Paris'
 \item
-  1914-1918: World War I
+  1914--1918: World War I
 \item
-  1918: Spanish flu outbreak
+  1918--1919: Spanish flu outbreak
 \item
-  1940: World War II
+  1940, 1944: World War II
 \end{itemize}
 
-In addition, there appears to have been unusually high infant mortality
-in 1834, and unusually high elderly mortality in 1837. The causes of
-these is unknown.
-
-The empirical approximation gives a similar but more conservative
-result. Each age--sex series contains only 184 years, so with
-\(\alpha = 0.01\) the empirical approximation can flag at most one
-observation per series (the most extreme one), and it is noisy when
-\(n\alpha\) is this small. Using it instead of the GPD approximation,
-the same filtering rule gives 149 anomalies rather than 289. Almost all
-of these (146) are also found by the GPD approximation. The anomalies in
-1832 and 1871, the two world wars and the Spanish flu are all still
-detected, but the weaker signals in 1834, 1837, 1849 (males only) and
-1870 are lost. The GPD approximation is able to extrapolate beyond the
-observed maximum, and so retains more of the anomalies in these small
-samples.
+The empirical approximation gives almost the same result. With
+\(n\alpha \approx 292\), it is well within the guideline of
+Section~\ref{sec-empirical}. Using it instead of the GPD approximation,
+the same filtering rule gives 287 anomalies rather than 309, all of
+which are also found by the GPD approximation, and exactly the same
+years are identified. Supplementary material gives extreme value
+diagnostics for the GPD fit, and shows that the anomalous years are the
+same for thresholds between \(\beta = 0.03\) and \(\beta = 0.1\).
 
 \subsection{Test cricket not outs}\label{test-cricket-not-outs}
 
@@ -1018,7 +1107,8 @@ assume that the probability of a batter being dismissed does not change
 over their career, which is an unlikely assumption as it does not allow
 for the development of skill, the value of experience, or the effect of
 aging. So we will use the GPD approximation to compute the surprisal
-probabilities.
+probabilities. With \(\alpha = 0.01\), 33 of the 3214 batters are
+flagged as anomalies; we discuss the two most anomalous.
 
 The largest surprisal is for South African Shaun Pollock, who had 39 not
 outs in 156 innings, which is much higher than the expected number of
@@ -1045,6 +1135,64 @@ batters in the same order, and the probabilities for Pollock and Boult
 are 0.0003 and 0.0006, compared with 0.0003 and 0.0004 from the GPD
 approximation. The sample is large enough that \(n\alpha\) is not small,
 so the empirical approximation is already accurate.
+
+\subsection{Old Faithful eruptions}\label{old-faithful-eruptions}
+
+Our third application is to the Old Faithful geyser in Yellowstone
+National Park. The \texttt{oldfaithful} data set in the \textbf{weird}
+package \citep{Rweird} contains the duration of each of 2097 eruptions
+between 2017 and 2023, along with the waiting time until the following
+eruption, both in seconds, compiled from observations recorded at
+GeyserTimes (\url{https://geysertimes.org}). The joint distribution of
+duration and waiting time is bimodal: there is a cluster of short
+eruptions followed by short waits, and a larger cluster of long
+eruptions followed by long waits, with a sparsely populated region
+between them. Observations in that region are inlying anomalies, and
+none of them would be found by a method that only looks for extreme
+values of each variable, or one that assumes a unimodal elliptical
+distribution.
+
+We model the density with a Gaussian mixture model fitted using the
+\textbf{mclust} package \citep{mclust}, which selects the number of
+components by BIC, and use it to compute the surprisal of each eruption.
+We then estimate the surprisal probabilities using both the empirical
+and the GPD approximations (the latter fitted to the largest 10\% of
+surprisals), and flag eruptions with probability at most
+\(\alpha = 0.01\). The fitted model is itself only an approximation to
+the data-generating process, and is estimated from data that include the
+anomalies, which is the situation the tail approximations are meant to
+handle.
+
+\begin{figure}[!htb]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-oldfaithful-1.pdf}}
+
+}
+
+\caption{\label{fig-oldfaithful}Old Faithful eruption durations and
+waiting times. Grey contours show the 50\%, 90\% and 99\% highest
+density regions of the fitted Gaussian mixture model. Eruptions with
+surprisal probability at most 0.01 are highlighted, according to whether
+they were flagged using the GPD approximation, the empirical
+approximation, or both.}
+
+\end{figure}%
+
+Figure~\ref{fig-oldfaithful} shows the results. The GPD approximation
+flags 12 eruptions and the empirical approximation flags 20; all 12 of
+the former are also flagged by the latter. Some of the anomalies are
+extreme in at least one variable, such as the eruption apparently
+lasting one second, but several lie in the sparse region between the two
+clusters, and away from both of them. For example, the three eruptions
+of 170 to 180 seconds that were followed by waits of about an hour are
+not extreme in either variable on their own, but their combination falls
+in a region of very low density. The empirical approximation flags more
+observations, probably because its probabilities near the threshold are
+noisy, with only about 21 observations below \(\alpha = 0.01\), whereas
+the GPD approximation smooths the tail of the surprisal distribution.
+The two approximations agree on the most anomalous eruptions.
 
 \section{Discussion}\label{sec-discussion}
 
@@ -1107,19 +1255,27 @@ In practice, the choice between the empirical and GPD approximations
 depends on the sample size, \(n\), and the desired level of
 significance, \(\alpha\). The empirical approximation requires no tuning
 or model estimation, and provides finite-sample uniform error control,
-but it can be noisy when \(n\alpha\) is small. The GPD approximation is
-most useful when \(n\alpha\) is small, as it can reduce variance and
-allow extrapolation beyond the observed maximum, but it requires
-choosing a threshold and fitting a parametric model to the tail, which
-introduces additional complexity and potential for mis-specification.
-When the surprisal distribution exhibits discreteness, spikes, or other
-non-smooth features that one may not wish to smooth away with a
-parametric tail model, the empirical approximation may be preferable. In
-many cases, it may be advisable to use both approaches in tandem as a
-robustness check. While both approaches can be expected to perform well
-under moderate model misspecification, neither approach is guaranteed if
-the misspecification is severe enough that the tail orderings of the
-true and fitted distributions differ substantially.
+but it can be noisy when \(n\alpha\) is small; as discussed in
+Section~\ref{sec-empirical}, we suggest \(n\alpha \ge 10\) as a rough
+minimum. The GPD approximation is most useful when \(n\alpha\) is small,
+as it can reduce variance and allow extrapolation beyond the observed
+maximum, but it requires choosing a threshold and fitting a parametric
+model to the tail, which introduces additional complexity and potential
+for mis-specification. For the GPD approximation, what matters is the
+number of exceedances, \(n\beta\), rather than \(n\alpha\). In the
+bivariate Gamma experiment, the false anomaly rate of the GPD
+approximation at \(\alpha = 0.01\) was 0.013 with \(n\beta = 10\)
+exceedances, but within 0.001 of the nominal rate once \(n\beta \ge 50\)
+(that is, \(n \ge 500\) with \(\beta = 0.1\)), so we suggest
+\(n\beta \ge 50\) as a rough minimum. When the surprisal distribution
+exhibits discreteness, spikes, or other non-smooth features that one may
+not wish to smooth away with a parametric tail model, the empirical
+approximation may be preferable. In many cases, it may be advisable to
+use both approaches in tandem as a robustness check. While both
+approaches can be expected to perform well under moderate model
+misspecification, neither approach is guaranteed if the misspecification
+is severe enough that the tail orderings of the true and fitted
+distributions differ substantially.
 
 The surprisal framework also brings interpretability and scalability
 benefits. Surprisals provide a single, model-based measure of
@@ -1129,6 +1285,27 @@ methods, especially in high-dimensional or highly skewed settings.
 Computationally, the method is efficient: surprisal computation is
 linear in the sample size, empirical tail estimation requires only
 sorting, and GPD fitting is fast even for very large datasets.
+
+Because anomalies are defined by low density rather than by distance
+from a centre, the framework finds inlying anomalies between the modes
+of a multimodal distribution as well as outlying anomalies in the tails.
+In the bimodal simulation in Section~\ref{sec-experiments}, the
+surprisal-based methods find most of the inlying anomalies while the
+local outlier factor, a standard density-based method, finds about half.
+In the Old Faithful application, several eruptions are flagged because
+their combination of duration and waiting time falls between the two
+clusters, although neither value is extreme on its own. In both cases
+the Gaussian mixture was fitted to data that included the anomalies, and
+the empirical and GPD approximations still worked.
+
+The surprisals depend on how the assumed distribution is estimated. If
+the data contain anomalies, a non-robust estimate can be distorted by
+them, inflating the density near the anomalies and so masking them.
+Robust estimation methods should therefore be used where possible, and
+the surprisal framework allows any estimate of \(\widetilde{F}\),
+including a robust one. For example, the French mortality application
+uses a running median and MAD to define the conditional distribution for
+this reason.
 
 In summary, the surprisal framework yields a robust, interpretable, and
 theoretically grounded approach to anomaly detection. By separating the
@@ -1194,13 +1371,13 @@ for every \(j\). Summing over \(j\) yields the exact identity \[
 \widehat{\mathbb{P}}_n(\widetilde{S}_i)=\mathbb{P}_n\left(S_i\right) .
 \] Therefore, simultaneously for all eligible indices, \[
 \left|\widehat{\mathbb{P}}_n(\widetilde{S}_i)-G\left(S_i\right)\right|=\left|\mathbb{P}_n\left(S_i\right)-G\left(S_i\right)\right| \leq \sup _{s \in \mathbb{R}}\left|\mathbb{P}_n(s)-G(s)\right| .
-\] Take \(\epsilon=\sqrt{\log (2/\alpha)/(2n)}\). From the
+\] Take \(\epsilon=\sqrt{\log (2/\delta)/(2n)}\). From the
 Dvoretzky-Kiefer-Wolfowitz theorem, \begin{align*}
-\Pr\left\{\exists i\;:\; \;\widetilde{S}_i\ge s_\star,\; \left|\widehat{\mathbb{P}}_n(\widetilde{S}_i)-G\left(S_i\right)\right|>\epsilon\right\}&\le\Pr\left\{\sup_{s\in\mathbb{S}}|\mathbb{P}_n(s)-G(s)|>\epsilon\right\}\\&\le 2e^{-2n\epsilon^2}\\&=2e^{-2n \left(\frac{\log(2/\alpha)}{2n}\right)}\\&=2e^{-\log(2/\alpha)}\\&=\alpha.
+\Pr\left\{\exists i\;:\; \;\widetilde{S}_i\ge s_\star,\; \left|\widehat{\mathbb{P}}_n(\widetilde{S}_i)-G\left(S_i\right)\right|>\epsilon\right\}&\le\Pr\left\{\sup_{s\in\mathbb{S}}|\mathbb{P}_n(s)-G(s)|>\epsilon\right\}\\&\le 2e^{-2n\epsilon^2}\\&=2e^{-2n \left(\frac{\log(2/\delta)}{2n}\right)}\\&=2e^{-\log(2/\delta)}\\&=\delta.
 \end{align*} Re-arranging terms yields the stated inequality: for all
 \(\widetilde{S}_i\ge s_\star\), we have
 \(\widehat{\mathbb{P}}_n(\widetilde{S}_i)-\epsilon\le G(S_i)\le \widehat{\mathbb{P}}_n(\widetilde{S}_i)+\epsilon\)
-with probability at least \(1-\alpha\).
+with probability at least \(1-\delta\).
 \end{proof}
 
 \section{\texorpdfstring{Proof of

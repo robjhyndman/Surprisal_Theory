@@ -68,3 +68,17 @@ sex-year combinations; the same years for beta 0.03-0.1. Per-series shape median
 fell from 0.97 to -0.05. Pooled GPD fit is poor (shape not stable, overstates the far
 tail), reported in the supplement with a threshold-sensitivity table. Old per-series
 targets pruned. tar_make builds paper, supplement and responses with no unresolved refs.
+
+# Remaining AE comments and error fixes (2 Nov, while Rob is away)
+
+One commit per change, no push.
+
+- [ ] Fix Hampel false anomaly rate formula (tau / Phi^{-1}(0.75) should be tau * Phi^{-1}(0.75))
+- [ ] Sec 3 intro: theory is about threshold excesses, not the maximum
+- [ ] Discussion: GPD approximation also needs tail ordering; remove "large n implies correct ordering"; F -> F-tilde
+- [ ] AE(5): threshold sensitivity for the simulations (supplement), Discussion guidance, response
+- [ ] AE(7): dependence (paper paragraph + response)
+- [ ] AE(8): robust estimation response
+- [ ] AE(9): which tail is targeted in Sec 4 + response
+- [ ] Closing AE comment: short response
+- [ ] tar_make: paper, supplement, responses build cleanly
