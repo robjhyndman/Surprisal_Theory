@@ -54,7 +54,7 @@ before skip=10pt,after skip=8pt}
 \begin{document}
 \title{Response to Referees}
 \maketitle
-We thank you for your constructive comments, which have helped us to clarify the methodology and to strengthen its theoretical foundations. Before responding to your specific comments, we first list here the major changes made. Your specific comments are reproduced in shaded boxes, while our responses follow in normal text.
+We thank you for your constructive comments, which have helped us to clarify the methodology and to strengthen its theoretical foundations. Before responding to your specific comments, we first list here the major changes made.
 
 \noindent\textbf{Summary of major changes}
 \begin{itemize}
@@ -64,12 +64,14 @@ We thank you for your constructive comments, which have helped us to clarify the
   \item \textbf{Presentation.} The notation now separates the true, assumed and estimated distributions, to remove some ambiguity. The proposed methods are referred to by name, as the \emph{empirical approximation} and the \emph{GPD approximation}, rather than by numbers.
 \end{itemize}
 
+Next, we respond to your specific comments; they are reproduced in shaded boxes, while our responses follow in normal text.
+
 \section*{Reviewer: 1}
 
 \begin{refcomment}
   Comments to the Author
 
-  This manuscript describes a method to detect anomalies in the data using the concept of the surprisal of a data point (Good 1952, Tribus 1961), that is minus the logarithm of the generalized density in that point. A high surprisal value (up to $+\infty$) is taken to indicate an anomaly. The definition of suprisal is not new, but the manuscript sets up a methodology to use it by studying the upward tail of the univariate distribution of surprisals by two methods, labeled 2. based on the empirical distribution, and 3. based on fitting a generalized Pareto distribution (GPD).
+  This manuscript describes a method to detect anomalies in the data using the concept of the surprisal of a data point (Good 1952, Tribus 1961), that is minus the logarithm of the generalized density in that point. A high surprisal value (up to $+\infty$) is taken to indicate an anomaly. The definition of surprisal is not new, but the manuscript sets up a methodology to use it by studying the upward tail of the univariate distribution of surprisals by two methods, labeled 2. based on the empirical distribution, and 3. based on fitting a generalized Pareto distribution (GPD).
 
   While this idea has some merit, there are also some deficiencies that need to be addressed.
 \end{refcomment}
@@ -81,13 +83,9 @@ We thank you for your constructive comments, which have helped us to clarify the
   This implies that the intended novelty of the paper is in the detection of inlier anomalies, e.g.\ between the modes of a bimodal distribution. However, it doesn't give a single example of that. Both the experiments in section 5, and both the real data analyses in Section 6, only consider outliers, not inliers. This does not suffice to support the main claim of the paper. The paper should provide ample experiments and sufficient real data analyses with inlying anomalies.
 \end{refcomment}
 
-Anomalies based on distances are only a special case of surprisal anomalies when the density is symmetric and unimodal, and the log density is monotone in the distance from the mode. While this covers symmetric unimodal distributions, it does not cover the case of multiple modes, and it does not cover the case of skewed distributions. So to say that inliers are the only novelty is not correct. The revised paper now explains that more clearly.
+Anomalies based on distances are only a special case of surprisal anomalies when the density is symmetric and unimodal, and the log density is monotone in the distance from the mode. While this covers symmetric unimodal distributions, it does not cover the case of multiple modes, and it does not cover the case of skewed distributions. So to say that the only novelty is in the detection of inliers is not correct. The revised paper now explains that more clearly.
 
-We agree that the paper needed examples of inlying anomalies, and have added two.
-
-A new experiment (Section 5.3) generates 990 observations from the bimodal mixture $\frac12 N(-4,1)+\frac12 N(4,1)$ and adds 10 inlying anomalies from $N(0,0.5^2)$ between the modes. We compare the empirical and GPD approximations, using both the true mixture and a two-component Gaussian mixture fitted to the data, with the local outlier factor, a standard density-based method. Over 500 repetitions with $\alpha=0.01$, the empirical approximation finds 87--88\% of the inlying anomalies and the GPD approximation finds 96\%, with a false anomaly rate of at most 0.3\%. The fitted mixture gives almost the same results as the true mixture. The local outlier factor finds only 51\%, and is sensitive to the number of neighbours used.
-
-A new application (Section 6.3) uses the Old Faithful eruption data (2097 eruptions, with duration and waiting time), with the density estimated by a Gaussian mixture model fitted with the \textbf{mclust} package. At $\alpha=0.01$ the GPD approximation flags 12 eruptions and the empirical approximation flags 20. Several lie in the sparse region between the two clusters and are not extreme in either variable alone. We have also added a paragraph to the Discussion about inlying anomalies.
+We have now added a new experiment (Section 5.3) and a new application (Section 6.3) that demonstrate the detection of inlying anomalies.
 
 \begin{refcomment}
   B. Limitations.
@@ -103,7 +101,7 @@ The approach of using the assumed distribution directly to compute tail probabil
 
 Assumption 2.1 is considerably weaker than requiring the assumed distribution to be correct. It requires only that the assumed and true distributions agree on the \emph{ordering} of the low-density regions in the tail, not that the assumed distribution has the correct tail shape or the correct distributional form. It can fail when the assumed model imposes symmetry where the data are skewed, or ignores multimodality in the data; this is stated after Lemma 2.1. Such gross mis-specifications can usually be identified through exploratory data analysis. The two simulation experiments illustrate how much mis-specification can be tolerated when the ordering is preserved. In the bivariate Gamma experiment, the empirical probabilities are identical under the correct Gamma and the incorrect Normal distributions, because the ranking of the surprisals in the tail is unchanged.
 
-Further guidance on when the condition holds, including examples where it can be verified: \textbf{TBA}.
+We have added further clarifications of this point in Section 2 and in the Discussion.
 
 \begin{refcomment}
   Also, how large does the sample size have to be for this approach to work? The first experiment uses n = 1000, and in the second it also appears that the results become accurate for n at least 1000. The real datasets have n = 31648 (although that is not entirely clear, see below) and n = 97649.
@@ -113,7 +111,7 @@ The relevant sample size is the number of surprisals from which the tail probabi
 
 The empirical approximation requires accurate estimation of an upper quantile of the surprisal distribution, so it works well only when $n\alpha$ is not too small. Lemma 2.1 quantifies the error: with probability at least $1-\delta$, the empirical tail probabilities are uniformly within $\epsilon=\sqrt{\log(2/\delta)/(2n)}$ of the true values, so the error shrinks at rate $n^{-1/2}$. Consequently, the sample size required depends on the tail probabilities of interest, and there is no single threshold for $n$ above which the method works. The bivariate Gamma experiment shows the behaviour of both approximations for $n$ from 100 to 10,000. In the French mortality example, the empirical approximation is noisy at $\alpha=0.01$ with only 184 observations per series, whereas for the cricket data the two approximations agree.
 
-Specific numerical guidance on the sample size required: \textbf{TBA}.
+We have added further clarifications of this point in Section 2 and in the Discussion.
 
 \begin{refcomment}
   Method 3 fits a GPD to the surprisals. However, for this it assumes that F has at least a finite second moment, a condition that is problematic in the context of outliers. The paper recommends assuming heavier tails than the data, but nothing heavier than student with 4 degrees of freedom is used. Theorem 3.1 does not hold for t(1) and t(2), but one could try whether the method works in practice, or better, modify it so no moment condition is needed.
@@ -121,7 +119,9 @@ Specific numerical guidance on the sample size required: \textbf{TBA}.
 
 The moment conditions are imposed on the distribution of the \emph{surprisal} $\widetilde S=-\log\tilde f(\bm Y)$, not on the data distribution $F$. In the revised paper the assumptions are an exponential moment condition and a polynomial moment condition (of any order $q>1$) on $\widetilde S$, together with regularity conditions. Neither requires a finite second moment of the data. We no longer state that $F$ must have a finite second moment. If $Y\sim t_k$ with $k\ge1$, including the Cauchy case $k=1$, and the surprisal is computed from the correct $t_k$ density, then $\widetilde S$ has a moment generating function on a suitable domain, and the exponential moment condition holds.
 
-The reviewer is right that the moments of the data matter when the assumed density has lighter tails than the data. For example, if the surprisals are computed from a Gaussian density but $Y\sim t_k$, then $\widetilde S = c + Y^2/2$, and the polynomial moment condition holds only if $k>2$, so the theory does not cover $t(1)$ or $t(2)$ data in this case. This is why the paper recommends erring towards heavier-tailed assumed distributions: with a heavy-tailed assumed density, the surprisal has an exponential moment even when the data have no finite variance. The assumptions are also now linked to the Gumbel and Fr\'echet domains of attraction.
+So $t(1)$ and $t(2)$ data are covered by our theory. The moments of the data matter only when the assumed density has lighter tails than the data. For example, if $Y\sim t_k$ but the surprisals are computed from a Gaussian density, then $\widetilde S = c + Y^2/2$, and the polynomial moment condition holds only if $k>2$. So $t(1)$ and $t(2)$ data are not covered when the surprisals are computed under a Gaussian assumption. They are covered if the surprisals are computed from a heavier-tailed density: under any Student-$t$ density, $\widetilde S$ is a linear function of $\log(1+Y^2/\nu)$, which has an exponential moment for all $k\ge1$. This is why the paper recommends erring towards heavier-tailed assumed distributions.
+
+On the suggestion to remove the moment conditions: some tail condition on $\widetilde S$ is needed for any GPD approximation to be valid. The revised paper (after Theorem 3.1) shows that our conditions correspond to the usual domain-of-attraction conditions of extreme value theory. Under technical conditions, the exponential moment condition places $\widetilde S$ in the Gumbel domain of attraction, while the polynomial moment condition allows either the Gumbel or the Fr\'echet domain, so heavy-tailed surprisals are also covered.
 
 Rerunning Experiment 5.1 with $t(1)$: \textbf{TBA}.
 
@@ -168,7 +168,7 @@ The proposed approaches are now referred to by name throughout, as the \emph{emp
 Yes, this was a typo. The assumptions have been rewritten as an exponential moment condition and a polynomial moment condition on the surprisal, and $\alpha$ no longer appears in them.
 
 \begin{refcomment}
-  caption of Figure 1: "Observations are computed from a N(0,10)..." Do you mean generated?
+  caption of Figure 1: ``Observations are computed from a N(0,10)...'' Do you mean generated?
 \end{refcomment}
 
 \textbf{TBA}
@@ -199,7 +199,7 @@ Adding this description to Section 6.1: \textbf{TBA}.
 
 \textbf{TBA}
 
-\section{Associate Editor}
+\section*{Associate Editor}
 
 \begin{refcomment}
   Comments to the Author:
