@@ -26,7 +26,7 @@ get_expt2_prob_single <- function(n) {
       values_to = "prob"
     ) |>
     filter(prob <= 0.01) |>
-    count(Method) |>
+    dplyr::count(Method) |>
     rename(count = n)
 }
 
