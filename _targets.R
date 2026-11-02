@@ -173,12 +173,11 @@ list(
     quiet = FALSE,
     quarto_args = c("--to", "jasa-pdf")
   ),
-  # Paper
+  # Paper: render all formats, since tar_quarto() tracks every format's output
   tar_quarto(
     paper,
     "surprisals_R1.qmd",
     extra_files = c("refs.bib", "preamble.tex"),
-    quiet = FALSE,
-    quarto_args = c("--to", "jasa-pdf")
+    quiet = FALSE
   )
 )

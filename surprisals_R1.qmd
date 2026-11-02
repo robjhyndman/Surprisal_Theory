@@ -27,16 +27,18 @@ keywords:
 bibliography: refs.bib
 format:
   wp-pdf+wp:
-    output-file: "surprisals.pdf"
+    output-file: "surprisals_R1.pdf"
     keep-tex: false
     wpnumber: no/yr
     jelcodes: C10,C14,C46
     blind: false
     cover: false
     linestretch: 1.5
-    include-in-header: preamble.tex
+    include-in-header:
+      # bm must not reserve math groups: the wp template's mathdesign fonts need them
+      - text: \newcommand{\bmmax}{0}\input{preamble.tex}
   jasa-pdf:
-    output-file: surprisals_jcgs.pdf
+    output-file: surprisals_R1_jcgs.pdf
     keep-tex: true
     pdf-engine: pdflatex
     include-in-header: preamble.tex
@@ -44,7 +46,7 @@ format:
     journal:
       blinded: false
   jasa-pdf+blind:
-    output-file: surprisals_jcgs_blind.pdf
+    output-file: surprisals_R1_jcgs_blind.pdf
     keep-tex: true
     pdf-engine: pdflatex
     include-in-header: preamble.tex
