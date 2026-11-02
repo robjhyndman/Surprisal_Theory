@@ -50,3 +50,21 @@ so 0.1 is about the largest supported; mortality xi median 0.86, 79/172 > 1,
 (fitted tails conservative). Mortality QQ panels switched to exponential scale.
 responses.tex found empty (0 bytes, 2 Nov 12:16); recovered copy of 30 Oct 16:13
 from Positron local history saved to scratchpad, not restored.
+
+# French mortality: t(4) surprisals and pooled tail estimation
+
+- [x] R/fr_mortality.R: robust z-scores, t(4) surprisals of standardised residuals (NA at window ends), pooled tail probabilities
+- [x] _targets.R: fr_anomalies from pooled surprisals; replace per-series EVT targets with one pooled diagnostic figure
+- [x] R/evt_diagnostics.R: drop per-series French functions
+- [x] Paper Section 6.1: method, events list, empirical vs GPD paragraph
+- [x] Supplement: French section for the pooled fit
+- [x] Responses: sample-size and Section 6.1 replies
+- [x] tar_make, check figures and PDFs
+
+## Review
+t(4) surprisals of the standardised residuals, pooled across all 172 series (n = 29,240,
+2,924 exceedances at beta = 0.1). GPD and empirical approximations find the same 17
+sex-year combinations; the same years for beta 0.03-0.1. Per-series shape median
+fell from 0.97 to -0.05. Pooled GPD fit is poor (shape not stable, overstates the far
+tail), reported in the supplement with a threshold-sensitivity table. Old per-series
+targets pruned. tar_make builds paper, supplement and responses with no unresolved refs.

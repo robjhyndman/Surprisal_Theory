@@ -69,12 +69,16 @@ list(
     create_fr_mortality_plot(fr_mortality)
   ),
   tar_target(
+    fr_surprisal_values,
+    fr_surprisals(fr_mortality)
+  ),
+  tar_target(
     fr_anomalies,
-    find_fr_anomalies(fr_mortality)
+    find_fr_anomalies(fr_surprisal_values)
   ),
   tar_target(
     fr_anomalies_emp,
-    find_fr_anomalies(fr_mortality, approximation = "empirical")
+    find_fr_anomalies(fr_surprisal_values, approximation = "empirical")
   ),
   tar_target(
     fr_anomaly_plot,
@@ -118,32 +122,8 @@ list(
   ),
   # EVT diagnostics (supplementary material)
   tar_target(
-    fr_surprisal_values,
-    fr_surprisals(fr_mortality)
-  ),
-  tar_target(
-    fr_gpd,
-    fr_gpd_summary(fr_surprisal_values)
-  ),
-  tar_target(
-    fr_sample,
-    fr_sample_series(fr_surprisal_values)
-  ),
-  tar_target(
-    fig_fr_sample,
-    fr_sample_figure(fr_surprisal_values, fr_sample)
-  ),
-  tar_target(
-    fig_fr_shape,
-    fr_shape_figure(fr_gpd)
-  ),
-  tar_target(
-    fig_fr_stability,
-    fr_stability_figure(fr_gpd)
-  ),
-  tar_target(
-    fig_fr_pooled_qq,
-    fr_pooled_qq_figure(fr_gpd)
+    fig_fr_evt,
+    evt_diagnostic_figure(fr_surprisal_values$s)
   ),
   tar_target(
     cricket_surprisal_values,

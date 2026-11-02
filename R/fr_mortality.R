@@ -1,46 +1,38 @@
 library(weird)
 
-# Replacement for weird::hampel_anomalies to allow approximations to be used.
-hampel_anomalies <- function(
-  y,
-  bandwidth,
-  alpha = 0.01,
-  approximation = c("none", "gpd", "empirical")
-) {
-  approximation = match.arg(approximation)
-  s <- hampel_surprisals(y, bandwidth)
-  p <- weird:::surprisal_prob_from_s(
-    s,
-    distribution = dist_normal(),
-    approximation = approximation
-  )
-  return(p < alpha)
-}
-
-# Surprisals of the robust z-scores used by the Hampel filter
-hampel_surprisals <- function(y, bandwidth) {
+# Robust z-scores (y - m_t) / a_t from a moving window of width 2h + 1,
+# where m_t and a_t are the running median and MAD. The first and last h
+# observations have incomplete windows and are set to NA.
+hampel_z <- function(y, bandwidth) {
   if (abs(bandwidth - round(bandwidth)) > 1e-8) {
     stop("Bandwidth must be an integer")
   }
-  bandwidth <- as.integer(round(bandwidth))
+  h <- as.integer(round(bandwidth))
   n <- length(y)
-  # Running medians
-  m <- stats::runmed(
-    y,
-    2 * bandwidth + 1,
-    endrule = "keep",
-    na.action = "na.omit"
-  )
-  # Set MAD to Inf so end points are not considered anomalies
-  mad <- rep(Inf, n)
-  # Running MADs
-  for (i in (bandwidth + 1):(n - bandwidth)) {
-    mad[i] <- stats::median(
-      abs(y[(i - bandwidth):(i + bandwidth)] - m[i]),
-      na.rm = TRUE
-    )
+  m <- stats::runmed(y, 2 * h + 1, endrule = "keep", na.action = "na.omit")
+  a <- rep(NA_real_, n)
+  for (i in (h + 1):(n - h)) {
+    a[i] <- stats::median(abs(y[(i - h):(i + h)] - m[i]), na.rm = TRUE)
   }
-  -dnorm(abs((y - m) / mad) * qnorm(0.75), log = TRUE)
+  (y - m) / a
+}
+
+# Surprisals of the standardised residuals under a t(df) distribution,
+# scaled so that its quartiles match the running median and MAD
+hampel_surprisals <- function(y, bandwidth, df = 4) {
+  z <- hampel_z(y, bandwidth) * stats::qt(0.75, df)
+  -stats::dt(z, df = df, log = TRUE)
+}
+
+# Surprisals for every age-sex series, omitting the years with incomplete
+# windows
+fr_surprisals <- function(fr_mortality, bandwidth = 7, df = 4) {
+  fr_mortality |>
+    arrange(Sex, Age, Year) |>
+    group_by(Sex, Age) |>
+    mutate(s = hampel_surprisals(Mortality, bandwidth, df)) |>
+    ungroup() |>
+    filter(!is.na(s))
 }
 
 create_fr_mortality_plot <- function(fr_mortality) {
@@ -51,29 +43,33 @@ create_fr_mortality_plot <- function(fr_mortality) {
     scale_y_log10(labels = scales::comma)
 }
 
-find_fr_anomalies <- function(fr_mortality, approximation = "gpd") {
-  fr_anomalies <- fr_mortality |>
-    group_by(Age, Sex) |>
+# Tail probabilities are estimated from the surprisals of all series pooled,
+# as they have the same distribution in every series under the model.
+# Anomalies are kept only when at least 3 age groups of the same sex are
+# anomalous in the same year.
+find_fr_anomalies <- function(
+  fr_surprisals,
+  approximation = c("gpd", "empirical"),
+  alpha = 0.01,
+  beta = 0.1
+) {
+  approximation <- match.arg(approximation)
+  fr_anomalies <- fr_surprisals |>
     mutate(
-      hampel = hampel_anomalies(
-        Mortality,
-        bandwidth = 7,
-        alpha = 0.01,
-        approximation = approximation
+      p = weird:::surprisal_prob_from_s(
+        s,
+        distribution = dist_student_t(4),
+        approximation = approximation,
+        threshold_probability = beta
       )
     ) |>
-    ungroup() |>
-    filter(hampel) |>
+    filter(p < alpha) |>
     arrange(Year, Age)
-  # Keep only those years where there is at least 2 age groups
   yrs <- fr_anomalies |>
-    group_by(Year, Sex) |>
-    mutate(n = n()) |>
-    ungroup() |>
+    dplyr::count(Year, Sex) |>
     filter(n >= 3) |>
-    select(Year, Sex) |>
-    distinct()
-  fr_anomalies |> right_join(yrs, by = c("Year", "Sex"))
+    select(Year, Sex)
+  fr_anomalies |> semi_join(yrs, by = c("Year", "Sex"))
 }
 
 create_fr_anomaly_plot <- function(fr_anomalies) {

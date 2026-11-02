@@ -326,7 +326,7 @@ tar_read(tab_expt3)
 ## French mortality rates
 
 ```{r}
-tar_load(c(fr_mortality, fr_anomalies, fr_anomalies_emp))
+tar_load(c(fr_mortality, fr_anomalies, fr_anomalies_emp, fr_surprisal_values))
 ```
 
 French mortality rates, disaggregated by age (single years) and sex, are available from the @HMD. We will consider male and female data from `r min(fr_mortality$Year)` to `r max(fr_mortality$Year)` over ages `r min(fr_mortality$Age)` to `r max(fr_mortality$Age)`, giving `r fr_mortality |> dplyr::select(Age, Sex) |> dplyr::distinct() |> NROW()` separate time series, each of length `r max(fr_mortality$Year) - min(fr_mortality$Year) + 1`.
@@ -349,18 +349,19 @@ tar_read(fr_mortality_plot)
 tar_read(fr_anomaly_plot)
 ```
 
-We treat each age--sex series as a separate univariate time series, and compute the surprisals within each series using the moving-window version of ([-@eq-hampel]) with $h = 7$, so the running median and MAD are computed over a 15-year window. The first and last 7 years of each series are not tested, as the window is incomplete. We then compute the surprisal probabilities within each series using the GPD approximation, fitted to the largest 10% of the surprisals, with $\alpha = 0.01$. With so many observations, there is a high likelihood of many false positives, so we only retain anomalies when at least three age groups are anomalous in the same year, and for the same sex. This results in `r NROW(fr_anomalies)` anomalies out of `r NROW(fr_mortality)` observations. @fig-hampel_fr shows these anomalies, which coincide with various wars and epidemics that have occurred over French history [@Bourdelais1987; @french_mortality]:
+We treat each age--sex series as a separate univariate time series, and use the moving-window version of the Hampel model ([-@eq-hampel]) with $h = 7$, so the running median $m_t$ and MAD $a_t$ are computed over a 15-year window. The first and last 7 years of each series are not tested, as the window is incomplete. Because each MAD is computed from only 15 observations, the standardised residuals $(y_t - m_t)/a_t$ have much heavier tails than a Normal distribution. Following the advice in @sec-experiments to err on the side of heavier tails, we replace the Normal distribution in ([-@eq-hampel]) by a $t(4)$ distribution with the same median and MAD, and compute the surprisal of each standardised residual under this distribution.
+
+Under the model, the standardised residuals have the same distribution in every series, and so do their surprisals. So rather than estimating the surprisal tail probabilities separately within each series, from only `r length(unique(fr_mortality$Year)) - 14` values, we pool the surprisals from all series, giving $n = `r format(NROW(fr_surprisal_values), big.mark = "{,}")`$. We then compute the surprisal probabilities using the GPD approximation fitted to the largest 10% of the surprisals, so $n\beta \approx `r format(round(0.1 * NROW(fr_surprisal_values)), big.mark = "{,}")`$, with $\alpha = 0.01$. With so many observations, there is a high likelihood of many false positives (about `r round(0.01 * NROW(fr_surprisal_values))` are expected), so we only retain anomalies when at least three age groups are anomalous in the same year, and for the same sex. This results in `r NROW(fr_anomalies)` anomalies out of `r NROW(fr_mortality)` observations. @fig-hampel_fr shows these anomalies, which coincide with various wars and epidemics that have occurred over French history [@Bourdelais1987; @french_mortality]:
 
 - 1832, 1849: Cholera outbreaks
+- 1855: Crimean War (males aged 20--25)
 - 1870: Franco--Prussian war
 - 1871: Repression of the 'Commune de Paris'
-- 1914-1918: World War I
-- 1918: Spanish flu outbreak
-- 1940: World War II
+- 1914--1918: World War I
+- 1918--1919: Spanish flu outbreak
+- 1940, 1944: World War II
 
-In addition, there appears to have been unusually high infant mortality in 1834, and unusually high elderly mortality in 1837. The causes of these is unknown.
-
-The empirical approximation gives a similar but more conservative result. Each age--sex series contains only `r length(unique(fr_mortality$Year))` years, so with $\alpha = 0.01$ the empirical approximation can flag at most one observation per series (the most extreme one), and it is noisy when $n\alpha$ is this small. Using it instead of the GPD approximation, the same filtering rule gives `r NROW(fr_anomalies_emp)` anomalies rather than `r NROW(fr_anomalies)`. Almost all of these (`r length(intersect(paste(fr_anomalies$Year, fr_anomalies$Sex, fr_anomalies$Age), paste(fr_anomalies_emp$Year, fr_anomalies_emp$Sex, fr_anomalies_emp$Age)))`) are also found by the GPD approximation. The anomalies in 1832 and 1871, the two world wars and the Spanish flu are all still detected, but the weaker signals in 1834, 1837, 1849 (males only) and 1870 are lost. The GPD approximation is able to extrapolate beyond the observed maximum, and so retains more of the anomalies in these small samples.
+The empirical approximation gives almost the same result. With $n\alpha \approx `r round(0.01 * NROW(fr_surprisal_values))`$, it is well within the guideline of @sec-empirical. Using it instead of the GPD approximation, the same filtering rule gives `r NROW(fr_anomalies_emp)` anomalies rather than `r NROW(fr_anomalies)`, all of which are also found by the GPD approximation, and exactly the same years are identified. Supplementary material gives extreme value diagnostics for the GPD fit, and shows that the anomalous years are the same for thresholds between $\beta = 0.03$ and $\beta = 0.1$.
 
 ## Test cricket not outs
 
