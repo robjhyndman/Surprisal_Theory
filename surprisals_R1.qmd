@@ -363,6 +363,23 @@ Under the model, the standardised residuals have the same distribution in every 
 
 The empirical approximation gives almost the same result. With $n\alpha \approx `r round(0.01 * NROW(fr_surprisal_values))`$, it is well within the guideline of @sec-empirical. Using it instead of the GPD approximation, the same filtering rule gives `r NROW(fr_anomalies_emp)` anomalies rather than `r NROW(fr_anomalies)`, all of which are also found by the GPD approximation, and exactly the same years are identified. Supplementary material gives extreme value diagnostics for the GPD fit, and shows that the anomalous years are the same for thresholds between $\beta = 0.03$ and $\beta = 0.1$.
 
+```{r}
+fr_u <- quantile(fr_surprisal_values$s, 0.9, na.rm = TRUE)
+fr_dep <- fr_surprisal_values |>
+  group_by(Sex, Age) |>
+  arrange(Year, .by_group = TRUE) |>
+  summarise(
+    r1 = cor(head(s, -1), tail(s, -1), use = "complete.obs"),
+    both = sum(head(s > fr_u, -1) & tail(s > fr_u, -1), na.rm = TRUE),
+    first = sum(head(s > fr_u, -1), na.rm = TRUE),
+    .groups = "drop"
+  )
+fr_r1 <- median(fr_dep$r1)
+fr_pexc <- sum(fr_dep$both) / sum(fr_dep$first)
+```
+
+The theory in Sections [-@sec-empirical] and [-@sec-gpd] assumes independent observations, but these surprisals are dependent. Within each series, the median lag-one autocorrelation of the surprisals is `r sprintf("%.2f", fr_r1)`, and a surprisal above the 90% quantile is followed by another in the next year with probability `r sprintf("%.2f", fr_pexc)`, rather than 0.1. The surprisals are also correlated across ages in the same year, most strongly in years of war and epidemic. This dependence does not change what is being estimated: $p_i$ is a marginal tail probability, and for an approximately stationary sequence with weak serial dependence, the empirical distribution of the surprisals still estimates the marginal distribution consistently, and the threshold excesses still have an approximate GPD marginal distribution [@coles2001introduction, Ch. 5]. What changes is the precision. The effective sample size is smaller than $n$, so the bound in @lem-confident is optimistic, and the GPD fit treats the exceedances as independent and so understates the uncertainty of its parameters. Declustering or estimating the extremal index would be needed to model the clusters themselves, for example to estimate the probability of an anomalous year, but not to estimate $p_i$. The filtering rule above makes use of the dependence across ages: a war or epidemic produces anomalies in many age groups in the same year, whereas false positives are scattered.
+
 ## Test cricket not outs
 
 ```{r}
@@ -453,6 +470,8 @@ In practice, the choice between the empirical and GPD approximations depends on 
 The surprisal framework also brings interpretability and scalability benefits. Surprisals provide a single, model-based measure of unlikeliness that applies equally to discrete, continuous, and mixed distributions. This avoids the difficulties inherent in distance-based methods, especially in high-dimensional or highly skewed settings. Computationally, the method is efficient: surprisal computation is linear in the sample size, empirical tail estimation requires only sorting, and GPD fitting is fast even for very large datasets.
 
 Because anomalies are defined by low density rather than by distance from a centre, the framework finds inlying anomalies between the modes of a multimodal distribution as well as outlying anomalies in the tails. In the bimodal simulation in @sec-experiments, the surprisal-based methods find most of the inlying anomalies while the local outlier factor, a standard density-based method, finds about half. In the Old Faithful application, several eruptions are flagged because their combination of duration and waiting time falls between the two clusters, although neither value is extreme on its own. In both cases the Gaussian mixture was fitted to data that included the anomalies, and the empirical and GPD approximations still worked.
+
+Our theory assumes independent observations. With serially dependent data, such as the French mortality series, both approximations still estimate the marginal tail probabilities, but with less precision than the same number of independent observations would give, and anomalies tend to occur in clusters. Extending the finite-sample guarantee of @lem-confident to dependent data, and using the extremal index to describe clusters of anomalies, are topics for future work.
 
 The surprisals depend on how the assumed distribution is estimated. If the data contain anomalies, a non-robust estimate can be distorted by them, inflating the density near the anomalies and so masking them. Robust estimation methods should therefore be used where possible, and the surprisal framework allows any estimate of $\widetilde{F}$, including a robust one. For example, the French mortality application uses a running median and MAD to define the conditional distribution for this reason.
 
