@@ -251,7 +251,7 @@ However, it is important to realize that if we wish to calculate surprisals acro
 $$
   \widetilde{S}_i = -\log \tilde{f}_Z(Z_i \mid X_i) = c + (Z_i - \beta_0 - \beta_1 X_i)^2/(2\sigma_Z^2).
 $$
-Now, $\widetilde{S}_i$ can be large for two distinct and interrelated reasons: either because $Z$ itself is large, relative to the observed values of $\beta_0 + \beta_1 X$, or because $X$ is atypical so that $Z - \beta_0 - \beta_1 X$ is large.
+Now, $\widetilde{S}_i$ can be large for two distinct and interrelated reasons: either because $Z$ itself is large, relative to the observed values of $\beta_0 + \beta_1 X$, or because $X$ is atypical, where the assumed regression may be a poor approximation, so that $Z - \beta_0 - \beta_1 X$ is large.
 
 That is, in the general case, where we are searching for surprisals over the conditional model without $\bm{X}$ being fixed, the behavior of $\widetilde{S}_i$ is determined by that of the joint distribution:
 $$
