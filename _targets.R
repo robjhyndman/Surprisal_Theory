@@ -18,8 +18,12 @@ list(
     rt(1000, df = 4)
   ),
   tar_target(
+    t1_data,
+    rt(1000, df = 1)
+  ),
+  tar_target(
     fig_expt1,
-    create_fig_expt1(norm_data, t4_data)
+    create_fig_expt1(norm_data, t4_data, t1_data)
   ),
   # Experiment 2
   tar_target(
