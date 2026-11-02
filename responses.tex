@@ -83,7 +83,7 @@ Next, we respond to your specific comments; they are reproduced in shaded boxes,
   This implies that the intended novelty of the paper is in the detection of inlier anomalies, e.g.\ between the modes of a bimodal distribution. However, it doesn't give a single example of that. Both the experiments in section 5, and both the real data analyses in Section 6, only consider outliers, not inliers. This does not suffice to support the main claim of the paper. The paper should provide ample experiments and sufficient real data analyses with inlying anomalies.
 \end{refcomment}
 
-Anomalies based on distances are only a special case of surprisal anomalies when the density is symmetric and unimodal, and the log density is monotone in the distance from the mode. While this covers symmetric unimodal distributions, it does not cover the case of multiple modes, and it does not cover the case of skewed distributions. So to say that the only novelty is in the detection of inliers is not correct. The revised paper now explains that more clearly.
+Anomalies based on distances are only a special case of surprisal anomalies when the density is symmetric and unimodal, and the log density is monotone in the distance from the mode. While this covers symmetric unimodal distributions, it does not cover the case of multiple modes, and it does not cover the case of skewed distributions. So to say that the only novelty is in the detection of inliers is not correct. The Introduction now explains when the two approaches coincide and when they differ.
 
 We have now added a new experiment (Section 5.3) and a new application (Section 6.3) that demonstrate the detection of inlying anomalies.
 
@@ -139,7 +139,7 @@ Section 2 now gives a guideline for the empirical approximation ($n\alpha \ge 10
   The paper can be improved by explaining how the densities are fitted on which the suprisals are based that are the input data of methods 2. and 3., and focus more on inlier anomalies where its novelty lies, also in experiments and real data examples.
 \end{refcomment}
 
-We have added Hampel et al.\ (1986) as a reference for the Hampel identifier, and completed the reference to Davies and Gather (1993).
+We have corrected the description of the Hampel identifier in the Introduction: it is now described in its general form, with the moving-window version for time series as a special case. We have added Hampel et al.\ (1986, p.~65) as a reference, and completed the reference to Davies and Gather (1993). The Introduction now also acknowledges that distance-based methods with robust estimates of location and scale flag the same observations as the surprisal approach for unimodal elliptically symmetric distributions, and that the approaches differ for skewed or multimodal distributions.
 
 We agree that the surprisals depend on how the assumed distribution is estimated, and that non-robust estimates can be distorted by outliers. The surprisal framework does not prevent robust estimation; any estimate of $\widetilde F$ can be used, including a robust one. Indeed, the French mortality example uses robust estimates (a running median and MAD) to define the assumed distribution.
 
@@ -181,21 +181,19 @@ Done. Both methods work well with $t(1)$ data, as shown in the new Figure 1. Som
   Section 6.1: Not enough information is given to follow this data analysis. How are the surprisal values computed? From one big dataset of all 31648 mortalities, or from 172 datasets? If the latter, are they considered as plain univariate datasets or as time series (with which surprisals)?
 \end{refcomment}
 
-The surprisals are computed separately within each of the 172 age--sex series, each treated as a univariate time series of length 184 years. Within each series we use the Hampel identifier with a running median and MAD over a window of 15 years (bandwidth 7), which defines a Normal distribution at each time point (equation (1)). The surprisal of each observation is computed from this distribution, and the tail probabilities are then estimated within each series using the GPD approximation. The anomalies from all series are then filtered, keeping only years in which at least three age groups of the same sex are anomalous.
-
-Adding this description to Section 6.1: \textbf{TBA}.
+Section 6.1 now explains that the surprisals and their tail probabilities are computed separately within each of the 172 age--sex series, each treated as a univariate time series, using the Hampel model (3) with a 15-year window, and how the anomalies are then filtered across series.
 
 \begin{refcomment}
   Figure 3: You say that infant mortality (age 0) is much higher than the rest of childhood. This is not visible in the plots, because ages 0 to ~12 get basically the same color. Do you mean the top dark curve? Maybe it is better to give age 0 a different color.
 \end{refcomment}
 
-\textbf{TBA}
+We now state explicitly that the top dark curve is age 0.
 
 \begin{refcomment}
   Figure 5: For number of innings over 100, it appears that the fitted curve is not very different from constant. In that region, neither mean or variance change much. This would make some of the high points with innings between 100 and 200 about equally surprising as JM Anderson. Are you using some critical value to select the number of `substantial' surprisals?
 \end{refcomment}
 
-\textbf{TBA}
+This application has been changed to include a second predictor variable (the year of debut), and the figure has been replaced by one showing the proportion of not outs against runs per innings. As in the other applications, batters are flagged as anomalies when their surprisal probability is below $\alpha=0.01$; Section 6.2 now states how many are flagged.
 
 \section*{Associate Editor}
 
