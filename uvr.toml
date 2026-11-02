@@ -126,7 +126,7 @@ utf8 = "*"
 vctrs = "*"
 viridisLite = "*"
 warp = "*"
-weird = "*"
+weird = { git = "robjhyndman/weird" }
 whisker = "*"
 withr = "*"
 xfun = "*"

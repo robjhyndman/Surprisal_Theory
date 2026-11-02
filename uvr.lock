@@ -1,4 +1,4 @@
-manifest_fingerprint = "sha256:8232c41b74329e4ed4453d4816ae73fbf5ecf9ac8bec51ed15eb2b1d18fdc44c"
+manifest_fingerprint = "sha256:8112181291453b113081518990426bbe78cf503aac177d90c621404a77341173"
 
 [r]
 version = "4.6.2"
@@ -949,11 +949,11 @@ checksum = "md5:41dff32c7de1b000c61e59595ac6752d"
 
 [[package]]
 name = "nlme"
-version = "3.1.171"
+version = "3.1.172"
 source = "cran"
-raw_version = "3.1-171"
-url = "https://cran.r-project.org/src/contrib/nlme_3.1-171.tar.gz"
-checksum = "md5:f68635ab19fe0acbd0035c5b12e3a6d4"
+raw_version = "3.1-172"
+url = "https://cran.r-project.org/src/contrib/nlme_3.1-172.tar.gz"
+checksum = "md5:f1d1b094f771664e3b34cbae4a1ded4d"
 requires = ["lattice"]
 
 [[package]]
@@ -1531,11 +1531,10 @@ checksum = "md5:b5603af0a2d1b62511f85f5574c747a8"
 
 [[package]]
 name = "weird"
-version = "3.1.0"
-source = "cran"
-raw_version = "3.1.0"
-url = "https://cran.r-project.org/src/contrib/weird_3.1.0.tar.gz"
-checksum = "md5:62715b21a92418c06a1b612cbf90752c"
+version = "3.1.0-4.9000"
+source = "github"
+url = "https://api.github.com/repos/robjhyndman/weird/tarball/27b1462015375d6708f1b5fedf2b279fa0e5e2bf"
+checksum = "git:27b1462015375d6708f1b5fedf2b279fa0e5e2bf"
 requires = [
     "aplpack",
     "broom",
