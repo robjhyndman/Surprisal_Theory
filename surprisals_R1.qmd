@@ -269,7 +269,7 @@ To study the effect of the assumed distribution, we generate 1000 observations f
 #| label: fig-expt1
 #| fig-pos: "!htb"
 #| fig-cap: >-
-#|   Left: Observations are computed from a $N(0,1)$ distribution. Middle: Observations are computed from a $t(4)$ distribution. Right: Observations are computed from a $t(1)$ distribution. Assumed distribution $\widetilde{f}$ indicates which distribution was used to compute the surprisal values. Surprisal probability $\hat{p}$ shows how the tail probabilities were computed. This demonstrates that the surprisal probabilities computed using the empirical distribution or under the GPD are still relatively accurate, even when the wrong distribution is used to compute the surprisal values.
+#|   Left: Observations are generated from a $N(0,1)$ distribution. Middle: Observations are generated from a $t(4)$ distribution. Right: Observations are generated from a $t(1)$ distribution. Assumed distribution $\widetilde{f}$ indicates which distribution was used to compute the surprisal values. Surprisal probability $\hat{p}$ shows how the tail probabilities were computed. This demonstrates that the surprisal probabilities computed using the empirical distribution or under the GPD are still relatively accurate, even when the wrong distribution is used to compute the surprisal values.
 #| fig-height: 4
 
 tar_read(fig_expt1)
