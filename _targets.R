@@ -35,6 +35,14 @@ list(
     create_fig_expt2(expt2_prob)
   ),
   tar_target(
+    expt2_threshold,
+    get_expt2_threshold()
+  ),
+  tar_target(
+    tab_expt2_threshold,
+    create_tab_expt2_threshold(expt2_threshold)
+  ),
+  tar_target(
     gpd_shape_estimates,
     get_gpd_shape()
   ),

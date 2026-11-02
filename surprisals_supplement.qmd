@@ -1,6 +1,6 @@
 ---
 title: "Supplementary material for: Anomaly detection using surprisals"
-subtitle: "Extreme value diagnostics for the GPD approximation"
+subtitle: "Threshold choice and extreme value diagnostics for the GPD approximation"
 author:
   - name: Rob J Hyndman
     affiliation:
@@ -19,7 +19,7 @@ affiliations:
     country: Australia
     postal-code: 3800
 abstract: |
-  This supplement gives standard peaks-over-threshold diagnostics for the GPD approximation used in the three applications in the paper: mean residual life plots, parameter stability plots over a range of thresholds, and quantile plots of the fitted GPD. For the French mortality data, where the GPD is fitted to the surprisals pooled across 172 series, we also show how the anomalies depend on the threshold.
+  This supplement gives standard peaks-over-threshold diagnostics for the GPD approximation used in the three applications in the paper: mean residual life plots, parameter stability plots over a range of thresholds, and quantile plots of the fitted GPD. For the French mortality data, where the GPD is fitted to the surprisals pooled across 172 series, we also show how the anomalies depend on the threshold. We also show how the false anomaly rate in the bivariate Gamma simulation of the paper depends on the threshold.
 bibliography: refs.bib
 format:
   jasa-pdf:
@@ -53,7 +53,8 @@ tar_load(c(
   fr_anomalies,
   fr_anomalies_emp,
   cricket_surprisal_values,
-  of_surprisal_values
+  of_surprisal_values,
+  tab_expt2_threshold
 ))
 
 cr_fit <- fit_surprisal_gpd(cricket_surprisal_values)
@@ -142,6 +143,34 @@ fr_sens |>
     `Same as $\\beta = 0.1$` = if_else(same, "Yes", "No")
   ) |>
   knitr::kable(escape = FALSE, align = "rrrc", booktabs = TRUE)
+```
+
+# Threshold choice in the simulations
+
+In all the simulations in the paper the GPD is fitted to the largest 10% of the surprisals ($\beta = 0.1$). To see how much this choice matters, we repeated the bivariate Gamma experiment (Section 5.2 of the paper) with $\beta = 0.05$, $0.1$ and $0.2$, for $n = 200$, $1000$ and $5000$, and the same four assumed distributions, with 500 replicates of each. @tbl-expt2-threshold gives the average false anomaly rate at $\alpha = 0.01$ and $\alpha = 0.001$.
+
+```{r}
+thr <- tab_expt2_threshold
+rate_cols <- grep("beta", names(thr), value = TRUE)
+r01 <- unlist(thr[thr$alpha == 0.01, rate_cols])
+norm_big <- thr[thr$alpha == 0.001 & thr$n == 5000 & thr$Density == "Normal", rate_cols]
+fmt4 <- function(x) sprintf("%.4f", x)
+fmt5 <- function(x) sprintf("%.5f", x)
+```
+
+At $\alpha = 0.01$ the threshold makes little difference: the false anomaly rates lie between `r fmt4(min(r01))` and `r fmt4(max(r01))` for all values of $\beta$, $n$ and assumed distribution. At $\alpha = 0.001$, which requires extrapolation further into the tail, a low threshold can be harmful. With the light-tailed Normal assumed distribution and $n = 5000$, the false anomaly rate is `r fmt5(norm_big[[3]])` with $\beta = 0.2$, compared with `r fmt5(norm_big[[2]])` with $\beta = 0.1$ and `r fmt5(norm_big[[1]])` with $\beta = 0.05$. For the other assumed distributions, all three thresholds give rates close to 0.001 once $n \ge 1000$. With $n = 200$, there are too few observations in the tail to estimate a rate of 0.001 well for any $\beta$, and smaller $\beta$ leads to more false anomalies. So $\beta = 0.1$ is a reasonable default, with smaller values preferable when $n$ is large and very small tail probabilities are needed, especially if the assumed distribution may be lighter-tailed than the data.
+
+```{r}
+#| label: tbl-expt2-threshold
+#| tbl-cap: "Average false anomaly rate of the GPD approximation in the bivariate Gamma experiment, for different thresholds $\\beta$, over 500 replicates."
+thr |>
+  mutate(
+    n = if_else(duplicated(paste(alpha, n)), "", as.character(n)),
+    alpha = if_else(duplicated(alpha), "", as.character(alpha)),
+    across(all_of(rate_cols), \(x) sprintf("%.5f", x))
+  ) |>
+  rename(`$\\alpha$` = alpha, `$n$` = n, `Assumed distribution` = Density) |>
+  knitr::kable(escape = FALSE, align = "rrlrrr", booktabs = TRUE)
 ```
 
 # References {.unnumbered}

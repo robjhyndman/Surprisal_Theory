@@ -249,7 +249,7 @@ For the cricket data, the estimated shape parameter is stable, between 0.16 and 
 
 For the French mortality data, the estimated shape is not stable across thresholds, and the fitted GPD overstates the tail probabilities of the most extreme surprisals, which is conservative for anomaly detection. The supplement shows that the anomalies are nevertheless insensitive to the threshold: the same sex--year combinations are found for all $\beta$ from 0.03 to 0.1, and with the empirical approximation.
 
-Justification of the threshold choice in the simulations: \textbf{TBA}.
+To justify the threshold used in the simulations, the supplement now repeats the bivariate Gamma experiment with $\beta=0.05$, $0.1$ and $0.2$. At $\alpha=0.01$ the false anomaly rates are almost the same for all three thresholds. At $\alpha=0.001$, $\beta=0.2$ gives too few anomalies when the assumed distribution is lighter-tailed than the data, while $\beta=0.05$ and $\beta=0.1$ are close to the nominal rate for $n\ge1000$. The Discussion now uses these results and the diagnostics to give practical guidance on choosing $\beta$.
 
 \begin{refcomment}
   (6.1) As noted by the Reviewer, the finite second-moment assumption is both questionable and largely unnecessary. Heavy-tailed distributions with infinite variance may still yield surprisal distributions belonging to a standard domain of attraction, while the existence of a finite second moment alone does not guarantee the validity of a GPD approximation.
