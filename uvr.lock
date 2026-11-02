@@ -1,4 +1,4 @@
-manifest_fingerprint = "sha256:8112181291453b113081518990426bbe78cf503aac177d90c621404a77341173"
+manifest_fingerprint = "sha256:4df87bc0f395b8a1c3733f1e0d4c5975fc4b9864c0eb20b121a82fa77e15d7d9"
 
 [r]
 version = "4.6.2"
@@ -529,6 +529,15 @@ requires = [
 ]
 
 [[package]]
+name = "ggokabeito"
+version = "0.1.0"
+source = "cran"
+raw_version = "0.1.0"
+url = "https://cran.r-project.org/src/contrib/ggokabeito_0.1.0.tar.gz"
+checksum = "md5:c1b67dfd055b86f902e58fadd1882d6f"
+requires = ["ggplot2"]
+
+[[package]]
 name = "ggplot2"
 version = "4.0.3"
 source = "cran"
@@ -629,6 +638,37 @@ source = "cran"
 raw_version = "0.7-5.1"
 url = "https://cran.r-project.org/src/contrib/gmp_0.7-5.1.tar.gz"
 checksum = "md5:aefd8c2359c75cf1076be6439e5ad9fc"
+
+[[package]]
+name = "gratia"
+version = "0.11.2"
+source = "cran"
+raw_version = "0.11.2"
+url = "https://cran.r-project.org/src/contrib/gratia_0.11.2.tar.gz"
+checksum = "md5:f29b1755f67d9bc91eda19b784a22cbc"
+requires = [
+    "mgcv",
+    "ggplot2",
+    "tibble",
+    "dplyr",
+    "tidyr",
+    "rlang",
+    "patchwork",
+    "vctrs",
+    "mvnfast",
+    "purrr",
+    "stringr",
+    "tidyselect",
+    "lifecycle",
+    "pillar",
+    "cli",
+    "nlme",
+    "ggokabeito",
+    "withr",
+    "scales",
+    "mirai",
+    "tweedie",
+]
 
 [[package]]
 name = "gtable"
@@ -894,6 +934,15 @@ url = "https://cran.r-project.org/src/contrib/mime_0.13.tar.gz"
 checksum = "md5:45c3868fb2f5a7f3817d54d1c75799f9"
 
 [[package]]
+name = "mirai"
+version = "2.7.3"
+source = "cran"
+raw_version = "2.7.3"
+url = "https://cran.r-project.org/src/contrib/mirai_2.7.3.tar.gz"
+checksum = "md5:84bfa1981bf129efeecfd973c264e146"
+requires = ["nanonext"]
+
+[[package]]
 name = "mixtime"
 version = "0.4.0"
 source = "cran"
@@ -940,12 +989,34 @@ requires = [
 ]
 
 [[package]]
+name = "mvnfast"
+version = "0.2.8"
+source = "cran"
+raw_version = "0.2.8"
+url = "https://cran.r-project.org/src/contrib/mvnfast_0.2.8.tar.gz"
+checksum = "md5:7f86b01f428f34145a2fd143b441e9bf"
+requires = [
+    "Rcpp",
+    "Rcpp",
+    "RcppArmadillo",
+    "BH",
+]
+
+[[package]]
 name = "mvtnorm"
 version = "1.4.2"
 source = "cran"
 raw_version = "1.4-2"
 url = "https://cran.r-project.org/src/contrib/mvtnorm_1.4-2.tar.gz"
 checksum = "md5:41dff32c7de1b000c61e59595ac6752d"
+
+[[package]]
+name = "nanonext"
+version = "1.10.4"
+source = "cran"
+raw_version = "1.10.4"
+url = "https://cran.r-project.org/src/contrib/nanonext_1.10.4.tar.gz"
+checksum = "md5:081a8532027684b30693037a9d641abe"
 
 [[package]]
 name = "nlme"
@@ -1254,6 +1325,14 @@ requires = [
 ]
 
 [[package]]
+name = "statmod"
+version = "1.5.2"
+source = "cran"
+raw_version = "1.5.2"
+url = "https://cran.r-project.org/src/contrib/statmod_1.5.2.tar.gz"
+checksum = "md5:7cb72ca8992c058178756d623139eb80"
+
+[[package]]
 name = "stray"
 version = "0.1.1"
 source = "cran"
@@ -1436,6 +1515,18 @@ requires = [
     "tibble",
     "tidyselect",
     "vctrs",
+]
+
+[[package]]
+name = "tweedie"
+version = "3.1.0"
+source = "cran"
+raw_version = "3.1.0"
+url = "https://cran.r-project.org/src/contrib/tweedie_3.1.0.tar.gz"
+checksum = "md5:b2140bfb78949323b6f5aed5ad909f01"
+requires = [
+    "lifecycle",
+    "statmod",
 ]
 
 [[package]]

@@ -157,12 +157,12 @@
 \floatname{codelisting}{Listing}
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \usepackage{amsthm}
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
 \newtheorem{definition}{Assumption}[section]
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Proof}}
 \newtheorem*{remark}{Remark}
@@ -1144,6 +1144,28 @@ in an innings, \[
 \] and \(g_1()\) and \(g_2()\) are smooth functions estimated
 nonparametrically using penalized regression splines in the mgcv package
 \citep{mgcv}.
+
+\begin{figure}[!htb]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-notouts-gam-1.pdf}}
+
+}
+
+\caption{\label{fig-notouts-gam}Estimated smooth functions \(g_1\) and
+\(g_2\) in the model for not outs, with 95\% confidence intervals.}
+
+\end{figure}%
+
+Figure~\ref{fig-notouts-gam} shows the estimated functions. The
+probability of a not out decreases as RPI increases to about 30, and
+then increases again for the very best batters, although the confidence
+interval is very wide above about 50 as there are few batters with RPI
+that high. The probability also increases with the year of debut until
+about 1975, and then decreases. This is likely due to the introduction
+of limited-overs cricket in the 1970s, after which batters in Test
+cricket became more aggressive.
 
 Now we can use the fitted model to compute the surprisals from the
 Binomial distribution, and find the most anomalous batters. While the

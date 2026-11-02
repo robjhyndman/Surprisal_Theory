@@ -416,6 +416,18 @@ $$
 $$
 and $g_1()$ and $g_2()$ are smooth functions estimated nonparametrically using penalized regression splines in the mgcv package [@mgcv].
 
+```{r}
+#| label: fig-notouts-gam
+#| fig-pos: "!htb"
+#| fig-height: 3.35
+#| fig-cap: >-
+#|   Estimated smooth functions $g_1$ and $g_2$ in the model for not outs, with 95% confidence intervals.
+
+tar_read(notouts_gam_plot)
+```
+
+@fig-notouts-gam shows the estimated functions. The probability of a not out decreases as RPI increases to about 30, and then increases again for the very best batters, although the confidence interval is very wide above about 50 as there are few batters with RPI that high. The probability also increases with the year of debut until about 1975, and then decreases. This is likely due to the introduction of limited-overs cricket in the 1970s, after which batters in Test cricket became more aggressive.
+
 Now we can use the fitted model to compute the surprisals from the Binomial distribution, and find the most anomalous batters. While the Binomial distribution is probably a good first approximation, it does assume that the probability of a batter being dismissed does not change over their career, which is an unlikely assumption as it does not allow for the development of skill, the value of experience, or the effect of aging. So we will use the GPD approximation to compute the surprisal probabilities. With $\alpha = 0.01$, `r sum(notouts_aug$p < 0.01)` of the `r NROW(notouts_aug)` batters are flagged as anomalies; we discuss the two most anomalous.
 
 ```{r}

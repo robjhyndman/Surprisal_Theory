@@ -25,3 +25,8 @@ create_notouts_plot <- function(not_outs) {
     labs(y = "Proportion of not outs", x = "Runs per innings") +
     guides(alpha = "none")
 }
+
+# Estimated smooth terms g_1(RPI) and g_2(Start) with 95% confidence intervals
+create_notouts_gam_plot <- function(fit) {
+  gratia::draw(fit)
+}

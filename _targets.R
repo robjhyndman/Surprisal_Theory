@@ -115,6 +115,10 @@ list(
     not_outs_plot,
     create_notouts_plot(not_outs)
   ),
+  tar_target(
+    notouts_gam_plot,
+    create_notouts_gam_plot(fit_no)
+  ),
   # Old Faithful
   tar_target(
     of_gmm,
