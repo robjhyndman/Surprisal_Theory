@@ -154,17 +154,17 @@ Under approach (2) above, we estimate $p_i=\Pr(S \ge s_i)$ as the proportion of 
 
 Let $F(\cdot)$ denote the true distribution function of $\bm{Y}$, and suppose we use $\widehat{F}$ to model $\bm{Y}$. The corresponding generalized density functions will be denoted by $f(\cdot)$ and $\widehat{f}(\cdot)$ respectively. For the empirical approach to be accurate, the ordering of large surprisal values under the fitted model must match that under the true distribution. This is equivalent to requiring that the true and fitted surprisals are related by a strictly increasing transformation on the upper tail.
 
-Recall that the surprisal under the true distribution is defined as $S=-\log f(\bm{Y})$, and recall that $G(s)=\Pr(S\le s)$ denotes the CDF of $S$ at $s\in\mathbb{S}\subseteq\mathbb{R}$, where $\mathbb{S}$ denotes the support of the surprisals. Likewise, let $\widehat{S}=-\log \widehat{f}(\bm{Y})$ denote the surprisal under the fitted distribution, and for $\widehat{\mathbb{P}}_n(s):=n^{-1}\sum_{i=1}^{n}1[\widehat{S}_i\le s]$ the empirical CDF of the fitted sample $\widehat{S}_1,\dots,\widehat{S}_n$ let $\widehat{\mathbb{F}}_n(s)=1-\widehat{\mathbb{P}}_n(s)$ denote the empirical survial function. For the empirical estimator $\widehat{\mathbb{P}}_n(s)$ to provide an accurate estimate of the upper tail of $Pr(S> s)=1-G(s)$ in any given sample, we impose the following condition.
+Recall that the surprisal under the true distribution is defined as $S=-\log f(\bm{Y})$, and recall that $G(s)=\Pr(S\le s)$ denotes the CDF of $S$ at $s\in\mathbb{S}\subseteq\mathbb{R}$, where $\mathbb{S}$ denotes the support of the surprisals. Likewise, let $\widehat{S}=-\log \widehat{f}(\bm{Y})$ denote the surprisal under the fitted distribution, and let $\widehat{\mathbb{P}}_n(s):=n^{-1}\sum_{i=1}^{n}1[\widehat{S}_i\le s]$ denote the empirical CDF of the fitted sample $\widehat{S}_1,\dots,\widehat{S}_n$. For the empirical estimator $\widehat{\mathbb{P}}_n(s)$ to provide an accurate estimate of the upper tail of $G(s)$ in any given sample, the following condition turns out to be both necessary and sufficient.
 
 ::: {#def-empirical_pis}
 
-There exists an $s_\star$ and a function $h(\cdot)$ that is strictly increasing on $[s_\star, \infty)$, such that $S=h(\widehat{S})$ almost surely for all $S,\widehat{S} \ge s_\star$.
+There exists an $s_\star$ and a function $h(\cdot)$ that is strictly increasing on $[s_\star, \infty)$, such that $S=h(\widehat{S})$ almost surely for all $\widehat{S} \ge s_\star$.
 
 :::
 
 ::: {#lem-confident}
 
-Let $S_1,\dots, S_n$ be iid with distribution function $G$. Then, for any $\alpha \in(0,1)$, and $\epsilon = \sqrt{\log(2/\alpha)/(2n)}$, we have for all $s > s_\star$, $\widehat{\mathbb{P}}_n(s)-\epsilon \leq 1-G(s) \leq \widehat{\mathbb{P}}_n(s)+\epsilon$ with probability at least $1-\alpha$ if and only if @def-empirical_pis is satisfied.
+Let $S_1,\dots, S_n$ be iid with distribution function $G$. Then, for any $\alpha \in(0,1)$, and $\epsilon = \sqrt{\log(2/\alpha)/(2n)}$, we have for all $s \ge s_\star$, $\widehat{\mathbb{P}}_n(s)-\epsilon \leq G(s) \leq \widehat{\mathbb{P}}_n+\epsilon$ with probability at least $1-\alpha$ if and only if @def-empirical_pis is satisfied.
 
 :::
 
