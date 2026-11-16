@@ -35,7 +35,7 @@ format:
     cover: false
     linestretch: 1.5
     include-in-header:
-      # bm must not reserve math groups: the wp template's mathdesign fonts need them
+    # bm must not reserve math groups: the wp template's mathdesign fonts need them
       - text: \newcommand{\bmmax}{0}\input{preamble.tex}
   jasa-pdf:
     output-file: surprisals_R1_jcgs.pdf
@@ -160,7 +160,7 @@ In @sec-empirical, we develop the necessary theory to support the use of empiric
 
 Under the empirical approximation, we estimate $p_i$ in ([-@eq-pi]) by $\hat{p}_i$, the proportion of observed surprisals $\tilde{s}_1,\dots,\tilde{s}_n$ at least as large as $\tilde{s}_i$. The anomaly boundary for a threshold of $\alpha$ corresponds to the $100(1 - \alpha)$\% highest density region computed using the quantile density approach of @HDR96.
 
-Let $F(\cdot)$ denote the true distribution function of $\bm{Y}$, and suppose we use $\widetilde{F}$ to model $\bm{Y}$. [DTF: The following sentence can be removed as both of these have already been defined]{style="color: red;"} The corresponding generalized density functions will be denoted by $f(\cdot)$ and $\tilde{f}(\cdot)$ respectively. For the empirical approximation to be accurate, the ordering of large surprisal values under the fitted model, $\widetilde{F}$, should match that under the true distribution, $F$. Thus, a sufficient condition is that the true and fitted surprisals are related by a strictly increasing transformation on the upper tail.
+Let $F(\cdot)$ denote the true distribution function of $\bm{Y}$, and suppose we use $\widetilde{F}$ to model $\bm{Y}$. For the empirical approximation to be accurate, the ordering of large surprisal values under the fitted model, $\widetilde{F}$, should match that under the true distribution, $F$. Thus, a sufficient condition is that the true and fitted surprisals are related by a strictly increasing transformation on the upper tail.
 
 Recall that the surprisal under the true distribution is defined as $S = -\log f(\bm{Y})$, and recall that $G(s) = \Pr(S \le s)$ denotes the CDF of $S$ at $s \in \mathbb{S} \subseteq \mathbb{R}$, where $\mathbb{S}$ denotes the support of the surprisals. Likewise, let $\widetilde{S} = -\log \tilde{f}(\bm{Y})$ denote the surprisal under the fitted distribution, and let $\widehat{\mathbb{P}}_n(s) := n^{-1}\sum_{i=1}^{n}1[\widetilde{S}_i \le s]$ denote the empirical CDF of the fitted sample $\widetilde{S}_1,\dots,\widetilde{S}_n$. @def-empirical_pis gives a sufficient condition for the empirical estimator $\widehat{\mathbb{P}}_n(s)$ to provide an accurate estimate of the upper tail of $G(s)$ in any given sample.
 
