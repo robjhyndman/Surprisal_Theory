@@ -18,3 +18,4 @@ monash2.png
 *_cache/*
 /.uvr/library/
 /.uvr/activate*
+.DS_Store
