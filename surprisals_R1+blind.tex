@@ -158,9 +158,9 @@
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \usepackage{amsthm}
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
-\theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
 \newtheorem{definition}{Assumption}[section]
 \theoremstyle{remark}
@@ -225,7 +225,7 @@ Anomaly detection methods are widely used but often rely on ad hoc rules
 or strong assumptions, and they often focus on tail events, missing
 ``inlier'' anomalies that occur in low-density gaps between modes. We
 propose a unified framework that defines an anomaly as an observation
-with unusually low probability under a (possibly misspecified) model.
+with unusually low probability under a (possibly mis-specified) model.
 For each observation we compute its surprisal (the negative log
 generalized density) and define an anomaly score as the probability of a
 surprisal at least as large as that observed. This reduces anomaly
@@ -240,7 +240,7 @@ guarantees via the Dvoretzky--Kiefer--Wolfowitz inequality. For the GPD
 approximation we establish broad tail conditions ensuring classical
 extreme-value behavior. Simulations and applications to French
 mortality, Test-cricket and Old Faithful geyser data show the approach
-remains effective under substantial model misspecification.
+remains effective under substantial model mis-specification.
 \end{abstract}
 
 \noindent%
@@ -430,13 +430,12 @@ The anomaly boundary for a threshold of \(\alpha\) corresponds to the
 density approach of \citet{HDR96}.
 
 Let \(F(\cdot)\) denote the true distribution function of \(\bm{Y}\),
-and suppose we use \(\widetilde{F}\) to model \(\bm{Y}\). The
-corresponding generalized density functions will be denoted by
-\(f(\cdot)\) and \(\tilde{f}(\cdot)\) respectively. For the empirical
-approximation to be accurate, the ordering of large surprisal values
-under the fitted model should match that under the true distribution.
-Thus, a sufficient condition is that the true and fitted surprisals are
-related by a strictly increasing transformation on the upper tail.
+and suppose we use \(\widetilde{F}\) to model \(\bm{Y}\). For the
+empirical approximation to be accurate, the ordering of large surprisal
+values under the fitted model, \(\widetilde{F}\), should match that
+under the true distribution, \(F\). Thus, a sufficient condition is that
+the true and fitted surprisals are related by a strictly increasing
+transformation on the upper tail.
 
 Recall that the surprisal under the true distribution is defined as
 \(S = -\log f(\bm{Y})\), and recall that \(G(s) = \Pr(S \le s)\) denotes
@@ -446,10 +445,10 @@ the CDF of \(S\) at \(s \in \mathbb{S} \subseteq \mathbb{R}\), where
 the fitted distribution, and let
 \(\widehat{\mathbb{P}}_n(s) := n^{-1}\sum_{i=1}^{n}1[\widetilde{S}_i \le s]\)
 denote the empirical CDF of the fitted sample
-\(\widetilde{S}_1,\dots,\widetilde{S}_n\). Lemma~\ref{lem-confident}
-gives a sufficient condition for the empirical estimator
-\(\widehat{\mathbb{P}}_n(s)\) to provide an accurate estimate of the
-upper tail of \(G(s)\) in any given sample.
+\(\widetilde{S}_1,\dots,\widetilde{S}_n\).
+Assumption~\ref{def-empirical_pis} gives a sufficient condition for the
+empirical estimator \(\widehat{\mathbb{P}}_n(s)\) to provide an accurate
+estimate of the upper tail of \(G(s)\) in any given sample.
 
 \begin{definition}[]\protect\hypertarget{def-empirical_pis}{}\label{def-empirical_pis}
 
@@ -473,7 +472,7 @@ with probability at least \(1 - \delta\), for every
 
 \end{lemma}
 
-Lemma~\ref{lem-confident} implies that if the fitted distribution has
+Lemma~\ref{lem-confident} implies that when the fitted distribution has
 tails that are similarly located to the actual data distribution, then
 the fitted empirical surprisal probabilities are accurate measures of
 the true surprisal probability, \(G(s)\). The tails of the fitted
@@ -493,22 +492,25 @@ In other cases Assumption~\ref{def-empirical_pis} holds exactly. If the
 true and fitted densities are both decreasing functions of the same
 distance from the same centre, the two sets of surprisals are monotone
 functions of that distance, so \(h\) exists with \(s_\star\) equal to
-the smallest surprisal. For example, this is true when a \(N(0,1)\)
-distribution is fitted to \(t(k)\) data, as in
-Section~\ref{sec-experiments}, or when a multivariate normal
-distribution is fitted to data from an elliptical distribution with the
-same location and the same scatter matrix up to scale. Because
-\(\hat{p}_i\) depends only on the ranks of the surprisals, two fitted
-models that rank the largest surprisals in the same order give identical
-empirical probabilities. This gives a simple practical check: compute
-the surprisals under two or more plausible models (for example, a
-parametric model and a kernel density estimate) and compare the
-observations with the largest surprisals. If they largely agree, the
-ordering is unlikely to depend on the choice of model.
+the smallest surprisal. For example, this is true when a Student's \(t\)
+distribution with \(k\) degrees of freedom, denoted \(t(k)\), is fitted
+to \(N(0,1)\) data, as in Section~\ref{sec-experiments}, or when a
+multivariate normal distribution is fitted to data from an elliptical
+distribution with the same location and the same scatter matrix up to
+scale. Because \(\hat{p}_i\) depends only on the ranks of the
+surprisals, two fitted models that rank the largest surprisals in the
+same order give identical empirical probabilities. This gives a simple
+practical check: compute the surprisals under two or more plausible
+models (for example, a parametric model and a kernel density estimate)
+and compare the observations with the largest surprisals. If they
+largely agree, the ordering is unlikely to depend on the choice of
+model.
 
-Lemma~\ref{lem-confident} also shows how large \(n\) must be. The bound
-\(\epsilon\) shrinks at rate \(n^{-1/2}\) and does not depend on the
-tail probability, so it is informative only when \(\epsilon\) is small
+Lemma~\ref{lem-confident} also shows how large \(n\) must be to obtain a
+given level of accuracy. For fixed \(\delta\), the half-width
+\(\epsilon\) of the band shrinks to zero like \(n^{-1/2}\) and does not
+depend on the tail probability of the true distribution. Hence,
+Lemma~\ref{lem-confident} is informative only when \(\epsilon\) is small
 compared with the tail probabilities of interest. With \(n = 1000\), the
 95\% bound gives \(\epsilon \approx 0.043\), which is larger than a
 threshold of \(0.01\). A pointwise argument is less conservative: at a
@@ -520,7 +522,7 @@ expected number of observations beyond the threshold, rather than by
 \(n\) alone. As a rough guide, we suggest \(n\alpha \ge 10\) (a relative
 standard error of about 30\%) for the empirical approximation. When
 \(n\alpha\) is smaller, the GPD approximation of Section~\ref{sec-gpd}
-is preferable, because it uses the largest \(100\beta\%\) of the
+is preferable, because it uses the largest \(100 \times \beta\%\) of the
 surprisals rather than only those beyond the threshold.
 
 \section{Extreme value theory for the surprisal
@@ -621,7 +623,7 @@ Define the GPD distribution function
 
 \begin{theorem}[]\protect\hypertarget{thm-gpd}{}\label{thm-gpd}
 
-Let \(\bm{y}_1,\dots,\bm{y}_n\) be an iid sequence from \(F\), and let
+Let \(\bm{Y}_1,\dots,\bm{Y}_n\) be an iid sequence from \(F\), and let
 \(\widetilde{S} = -\log \tilde{f}(\bm{Y})\), where \(\bm{Y} \sim F\),
 with \(\mu = \E[\widetilde{S}]\). Let the regularity conditions in
 Assumption~\ref{def-regular} be satisfied with \(S = \widetilde{S}\).
@@ -634,9 +636,9 @@ Then, there exists a scale function \(\omega(u) > 0\) such that \[
 
 Theorem~\ref{thm-gpd} shows that the conditional excess distribution
 function of the surprisal converges to the GPD where the value of
-\(\xi\) is constrained by the number of finite moments which
-\(\widetilde{S}\) exhibits. If the surprisal distribution has at least
-an exponential tail and full support, then the conditional excess
+\(\xi\) is constrained by the number of finite moments that
+\(\widetilde{S}\) possesses. If the surprisal distribution has at least
+an exponential moment and full support, then the conditional excess
 distribution function of the surprisal behaves like a shifted
 exponential distribution; if instead the surprisal only has a polynomial
 moment, when \(\xi \ne 0\) the conditional excess distribution function
@@ -653,30 +655,32 @@ value theory. For simplicity, let us assume that range of
 \(\widetilde{S}\) is \(\mathbb{R}\). Under technical conditions,
 Assumption~\ref{def-bounded} then implies that the distribution of
 \(\widetilde{S}\), denoted by \(\widetilde{G}\) herein, is in the Gumbel
-domain of attraction, i.e., \(H_0\). In contrast, under
-Assumption~\ref{def-poly}, \(\widetilde{G}\) can be in either the Gumbel
-or Fréchet domain of attraction: where \(q\) denotes the number of
-assumed moments, we only have that \(0 \le \xi \le 1/q\) and so cannot
-exclude the Gumbel domain of attraction; if, however, we know that the
-\((q + 1)\)-th moment of \((\widetilde{S} - \mu)_{+}\) is infinite, then
-under Assumption~\ref{def-poly} we have that \(\widetilde{G}\) is in the
-Fréchet domain of attraction and \(0 < 1/(1 + q) \le \xi \le 1/q\).
+domain of attraction, i.e., \(H_0\) in Equation~\ref{eq-gpd}. In
+contrast, under Assumption~\ref{def-poly}, \(\widetilde{G}\) can be in
+either the Gumbel or Fréchet domain of attraction: where \(q\) denotes
+the number of assumed moments, we only have that \(0 \le \xi \le 1/q\)
+and so cannot exclude the Gumbel domain of attraction; if, however, we
+know that the \((q + 1)\)-th moment of \((\widetilde{S} - \mu)_{+}\) is
+infinite, then under Assumption~\ref{def-poly} we have that
+\(\widetilde{G}\) is in the Fréchet domain of attraction and
+\(0 < 1/(1 + q) \le \xi \le 1/q\).
 
-Assumptions \ref{def-bounded} and \ref{def-poly} are sufficient but not
-necessary for the GPD approximation. The GPD limit for threshold
-excesses holds whenever \(\widetilde{G}\) is in the domain of attraction
-of an extreme value distribution \citep[Theorem
-4.1]{coles2001introduction}, and this requires no moments. Because
-Assumption~\ref{def-poly} needs \(q > 1\), Theorem~\ref{thm-gpd} only
-allows \(\xi < 1\), and so excludes surprisal distributions without a
-finite mean. These can still be handled by the GPD approximation. For
-example, if the surprisals are computed from a Gaussian density but
-\(Y \sim t(1)\), then \(\widetilde{S} = c + Y^2/2\) has no finite mean,
-but \(\Pr(\widetilde{S} - c > s) = \Pr(|Y| > \sqrt{2s})\) is
-proportional to \(s^{-1/2}\) for large \(s\), so \(\widetilde{G}\) is in
-the Fréchet domain of attraction with \(\xi = 2\). The cost of such
-heavy tails is statistical rather than theoretical: \(\xi\) is harder to
-estimate, and extrapolation beyond the data is less reliable.
+Assumptions \ref{def-bounded} and \ref{def-poly} are convenient
+sufficient conditions, but they are not necessary for the GPD
+approximation. The GPD limit for threshold excesses holds whenever
+\(\widetilde{G}\) is in the domain of attraction of an extreme value
+distribution \citep[Theorem 4.1]{coles2001introduction}, and this
+requires no moments. Because Assumption~\ref{def-poly} needs \(q > 1\),
+Theorem~\ref{thm-gpd} only allows \(\xi < 1\), and so excludes surprisal
+distributions without a finite mean. These can still be handled by the
+GPD approximation. For example, if the surprisals are computed from a
+Gaussian density but \(Y \sim t(1)\), then \(\widetilde{S} = c + Y^2/2\)
+has no finite mean, but
+\(\Pr(\widetilde{S} - c > s) = \Pr(|Y| > \sqrt{2s})\) is proportional to
+\(s^{-1/2}\) for large \(s\), so \(\widetilde{G}\) is in the Fréchet
+domain of attraction with \(\xi = 2\). The cost of such heavy tails is
+statistical rather than theoretical: \(\xi\) is harder to estimate, and
+extrapolation beyond the data is less reliable.
 
 \section{Applicability for conditional
 distributions}\label{sec-conditional}
@@ -1267,14 +1271,14 @@ The two approximations agree on the most anomalous eruptions.
 
 The surprisal of an observation measures how unusual it is under a
 specified distributional model, and our tail approximations remain
-accurate even when that model is misspecified. Methods that compute
+accurate even when that model is mis-specified. Methods that compute
 anomaly scores directly from the assumed distribution do not have this
 property, as Figure~\ref{fig-expt1} shows. Converting a multivariate (or
 otherwise complex) problem into estimating the upper tail of a
 univariate surprisal distribution lets us use standard empirical and
 extreme-value methods.
 
-Our theoretical results make clear what kind of misspecification can be
+Our theoretical results make clear what kind of mis-specification can be
 tolerated. Anomalies are defined relative to regions of low density of
 \(F\), but are identified using an assumed distribution
 \(\widetilde{F}\). For the empirical approximation to be reliable, the
@@ -1343,8 +1347,8 @@ exhibits discreteness, spikes, or other non-smooth features that one may
 not wish to smooth away with a parametric tail model, the empirical
 approximation may be preferable. Often it is worth computing both, as a
 check on each other. While both approaches can be expected to perform
-well under moderate model misspecification, neither approach is
-guaranteed if the misspecification is severe enough that the tail
+well under moderate model mis-specification, neither approach is
+guaranteed if the mis-specification is severe enough that the tail
 orderings of the true and fitted distributions differ substantially.
 
 Surprisals are defined in the same way for discrete, continuous and
