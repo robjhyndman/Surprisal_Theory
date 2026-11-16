@@ -117,7 +117,7 @@ Let $G(s) = \Pr\{S \le s\}$ be the distribution function of the surprisal values
 $$
   p_i = \Pr(S \ge s_i) = 1 - G(s_i^-),
 $$ {#eq-pi}
-where $s_i$ is given by ([-@eq-surprisal]). We define anomalies as observations with $p_i < \alpha$, giving a false positive rate of $\alpha$ if all observations are from $F$. This is preferable to directly computing the probabilities from the tail of $F$, as it allows for anomalies to occur anywhere in the distribution of $F$, not just in its tails. For example, anomalies may lie between modes in a multimodal distribution, or in otherwise low-density regions of the distribution $F$.
+where $s_i$ is given by ([-@eq-surprisal]). We define anomalies as observations with $p_i \le \alpha$, giving a false positive rate of $\alpha$ if all observations are from $F$. This is preferable to directly computing the probabilities from the tail of $F$, as it allows for anomalies to occur anywhere in the distribution of $F$, not just in its tails. For example, anomalies may lie between modes in a multimodal distribution, or in otherwise low-density regions of the distribution $F$.
 
 Distance-based approaches [e.g., @hdoutliers] instead flag observations that are far from a centre, using a distance such as $|y_i - \hat\mu|/\hat\sigma$ or a Mahalanobis distance, ideally with robust estimates of location and scale. When the density is unimodal and elliptically symmetric, the surprisal is a monotone function of the Mahalanobis distance, so the two approaches flag the same observations. They differ when the distribution is skewed or multimodal, as low density then no longer corresponds to large distance from a centre.
 
@@ -125,9 +125,9 @@ The surprisal approach converts the problem of working with $F$, a potentially m
 $$
   G(s) = \Pr\{-\log f(\bm{Y}) \le s\} = \Pr\{ f(\bm{Y}) \ge e^{-s}\}.
 $$
-This makes clear that the surprisal probability is related to the highest density regions of the distribution [@HDR96]. In fact, every observation with $p_i < \alpha$ lies outside the $100(1 - \alpha)$% highest density region of $F$.
+This makes clear that the surprisal probability is related to the highest density regions of the distribution [@HDR96]. In fact, every observation with $p_i \le \alpha$ lies outside the $100(1 - \alpha)$% highest density region of $F$.
 
-If $F = N(\mu, \sigma^2)$, then $p_i = 2[1 - \Phi(|y_i - \mu|/\sigma)]$, where $\Phi$ is the standard Normal distribution function. In this case, identifying anomalies as observations with $p_i < \alpha$ is equivalent to a z-score test with the threshold set to $\Phi^{-1}(1 - \alpha/2)$. Hence, our approach can be seen as a generalization of anomaly detection methods based on z-scores including Grubbs' test [@Grubbs1950].
+If $F = N(\mu, \sigma^2)$, then $p_i = 2[1 - \Phi(|y_i - \mu|/\sigma)]$, where $\Phi$ is the standard Normal distribution function. In this case, identifying anomalies as observations with $p_i \le \alpha$ is equivalent to a z-score test with the threshold set to $\Phi^{-1}(1 - \alpha/2)$. Hence, our approach can be seen as a generalization of anomaly detection methods based on z-scores including Grubbs' test [@Grubbs1950].
 
 It can also be seen as a generalization of other anomaly detection methods. For example, the Hampel identifier [@Hampel1986, p. 65] flags an observation as an anomaly if $|y_i - m|/a > \tau$, where $m$ is the median and $a$ is the median absolute deviation (MAD) of the data. The threshold $\tau$ is often set under the assumption of a Normal distribution. When we take a surprisal perspective, this is equivalent to setting
 $$
@@ -429,7 +429,7 @@ tar_read(notouts_gam_plot)
 
 @fig-notouts-gam shows the estimated functions. The probability of a not out decreases as RPI increases to about 30, and then increases again for the very best batters, although the confidence interval is very wide above about 50 as there are few batters with RPI that high. The probability also increases with the year of debut until about 1975, and then decreases. This is likely due to the introduction of limited-overs cricket in the 1970s, after which batters in Test cricket became more aggressive.
 
-Now we can use the fitted model to compute the surprisals from the Binomial distribution, and find the most anomalous batters. While the Binomial distribution is probably a good first approximation, it does assume that the probability of a batter being dismissed does not change over their career, which is an unlikely assumption as it does not allow for the development of skill, the value of experience, or the effect of aging. So we will use the GPD approximation to compute the surprisal probabilities. With $\alpha = 0.01$, `r sum(notouts_aug$p < 0.01)` of the `r NROW(notouts_aug)` batters are flagged as anomalies; we discuss the two most anomalous.
+Now we can use the fitted model to compute the surprisals from the Binomial distribution, and find the most anomalous batters. While the Binomial distribution is probably a good first approximation, it does assume that the probability of a batter being dismissed does not change over their career, which is an unlikely assumption as it does not allow for the development of skill, the value of experience, or the effect of aging. So we will use the GPD approximation to compute the surprisal probabilities. With $\alpha = 0.01$, `r sum(notouts_aug$p <= 0.01)` of the `r NROW(notouts_aug)` batters are flagged as anomalies; we discuss the two most anomalous.
 
 ```{r}
 pollock <- as.list(notouts_aug[1, ])

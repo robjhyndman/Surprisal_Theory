@@ -63,7 +63,7 @@ find_fr_anomalies <- function(
         threshold_probability = beta
       )
     ) |>
-    filter(p < alpha) |>
+    filter(p <= alpha) |>
     arrange(Year, Age)
   yrs <- fr_anomalies |>
     dplyr::count(Year, Sex) |>
