@@ -1,0 +1,11 @@
+Dear Editor,
+
+Please find attached our manuscript, "Anomaly detection using surprisals" by Rob J Hyndman and David T Frazier. It is a revision of manuscript JCGS-26-211. While that paper was rejected, the Editor (Rebecca Killick) allowed a resubmission. Hence we have also included a response to the previous comments.
+
+We hope the revised manuscript is now suitable for publication in the Journal of Computational and Graphical Statistics.
+
+Best wishes,
+
+Rob J Hyndman 
+(on behalf of both authors)
+
