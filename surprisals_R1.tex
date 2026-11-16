@@ -159,10 +159,10 @@
 \usepackage{amsthm}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
-\theoremstyle{definition}
-\newtheorem{definition}{Assumption}[section]
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Assumption}[section]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Proof}}
 \newtheorem*{remark}{Remark}
@@ -903,7 +903,7 @@ observations, of which 990 are drawn from the bimodal mixture
 anomalies drawn from \(N(0,0.5^2)\), which lie in the gap between the
 two modes.
 
-We compare five methods. In each case the anomaly probability is
+We compare six methods. In each case the anomaly probability is
 estimated and an observation is flagged as an anomaly if the probability
 is at most \(\alpha = 0.01\). The first four use surprisals, computed
 from either the true mixture density or a two-component Gaussian mixture
@@ -916,7 +916,9 @@ standard density-based method that compares the local density around
 each observation to that of its neighbours. We use \(k = 50\) nearest
 neighbours (5\% of \(n\)), and flag the 1\% of observations with the
 largest LOF scores, so that it can be compared with the other methods at
-the same level.
+the same level. The sixth is the Hampel identifier, a robust
+distance-based method, with \(p_i\) computed from the Normal
+distribution in (\ref{eq-hampel}) using the median and MAD of the data.
 
 \begin{figure}[!htb]
 
@@ -933,46 +935,54 @@ method. Points are jittered vertically to reduce overplotting.}
 
 \end{figure}%
 
-\begin{longtable}[]{@{}lrr@{}}
+\begin{table}[!htb]
 
 \caption{\label{tbl-expt3}Average detection rate of the 10 inlying
 anomalies, and average false anomaly rate among the 990 observations
 from the mixture, over 500 simulated data sets with \(\alpha=0.01\).}
 
-\tabularnewline
+\centering{
 
-\toprule\noalign{}
-Method & Detection rate & False anomaly rate \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Empirical (fitted mixture) & 0.874 & 0.001 \\
-Empirical (true mixture) & 0.881 & 0.001 \\
-GPD (fitted mixture) & 0.959 & 0.003 \\
-GPD (true mixture) & 0.964 & 0.003 \\
-LOF & 0.514 & 0.005 \\
+\begin{tabular}{lrr}
+\toprule
+Method & Detection rate & False anomaly rate\\
+\midrule
+Empirical (fitted mixture) & 0.874 & 0.001\\
+Empirical (true mixture) & 0.881 & 0.001\\
+GPD (fitted mixture) & 0.959 & 0.003\\
+GPD (true mixture) & 0.964 & 0.003\\
+Hampel identifier & 0.000 & 0.000\\
+LOF & 0.514 & 0.005\\
+\bottomrule
+\end{tabular}
 
-\end{longtable}
+}
+
+\end{table}%
 
 Figure~\ref{fig-expt3} shows one simulated data set, and
 Table~\ref{tbl-expt3} summarizes 500 repetitions. LOF finds only about
 half of the inlying anomalies. It is also sensitive to \(k\): with small
 \(k\) the 10 anomalies are each other's nearest neighbours, so they look
 like a small cluster rather than anomalies, and in a preliminary run
-with \(k = 5\) and \(k = 10\) almost none were found. In contrast, all
-four surprisal-based methods identify most of the inlying anomalies,
-because the density is very low in the gap between the modes, and they
-do not depend on a neighbourhood size. The few anomalies that are missed
-are those furthest from zero, which lie closer to the modes and so are
-not truly unusual under the mixture. The empirical approximation is
-limited by \(n\alpha = 10\): at most about 10 observations can be
-flagged, and some of these are taken up by extreme observations in the
-tails of the modes. The GPD approximation detects more of the inlying
-anomalies at the cost of a slightly higher false anomaly rate, which
-remains well below \(\alpha\). The results using the fitted mixture are
-almost identical to those using the true mixture, so the density need
-not be known.
+with \(k = 5\) and \(k = 10\) almost none were found. The Hampel
+identifier finds none of the inlying anomalies, and flags no
+observations at all. The inlying anomalies lie near the median, where
+the distance is smallest, and the MAD of the bimodal data (about 6) is
+so large that even observations in the outer tails of the modes are not
+far enough from the median to be flagged. In contrast, all four
+surprisal-based methods identify most of the inlying anomalies, because
+the density is very low in the gap between the modes, and they do not
+depend on a neighbourhood size. The few anomalies that are missed are
+those furthest from zero, which lie closer to the modes and so are not
+truly unusual under the mixture. The empirical approximation is limited
+by \(n\alpha = 10\): at most about 10 observations can be flagged, and
+some of these are taken up by extreme observations in the tails of the
+modes. The GPD approximation detects more of the inlying anomalies at
+the cost of a slightly higher false anomaly rate, which remains well
+below \(\alpha\). The results using the fitted mixture are almost
+identical to those using the true mixture, so the density need not be
+known.
 
 \section{Applications}\label{sec-applications}
 
@@ -1361,7 +1371,8 @@ from a centre, the framework finds inlying anomalies between the modes
 of a multimodal distribution as well as outlying anomalies in the tails.
 In the bimodal simulation in Section~\ref{sec-experiments}, the
 surprisal-based methods find most of the inlying anomalies while the
-local outlier factor, a standard density-based method, finds about half.
+local outlier factor, a standard density-based method, finds about half,
+and the Hampel identifier, a robust distance-based method, finds none.
 In the Old Faithful application, several eruptions are flagged because
 their combination of duration and waiting time falls between the two
 clusters, although neither value is extreme on its own. In both cases

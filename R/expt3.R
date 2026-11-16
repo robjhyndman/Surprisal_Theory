@@ -34,6 +34,13 @@ lof_prob <- function(y) {
   rank(-score, ties.method = "min") / length(y)
 }
 
+# Hampel identifier: robust distance |y - median| / MAD, calibrated to a
+# Normal distribution as in equation (3). R's mad() already includes the
+# factor 1/qnorm(0.75), so this is the Normal tail probability of the distance.
+hampel_prob <- function(y) {
+  2 * (1 - pnorm(abs(y - median(y)) / mad(y)))
+}
+
 expt3_data <- function(n = 1000, n_anom = 10) {
   k <- sample(1:2, n - n_anom, replace = TRUE)
   tibble(
@@ -67,7 +74,8 @@ expt3_probs <- function(y) {
       distribution = d_fit,
       approximation = "gpd"
     ),
-    `LOF` = lof_prob(y)
+    `LOF` = lof_prob(y),
+    `Hampel identifier` = hampel_prob(y)
   )
 }
 
@@ -138,5 +146,6 @@ create_tab_expt3 <- function(sim) {
     ) |>
     mutate(Method = factor(Method, levels = unique(sim$Method))) |>
     arrange(Method) |>
-    knitr::kable(digits = 3, booktabs = TRUE, linesep = "")
+    # LaTeX tabular so Quarto places it in a float, not a page-breaking longtable
+    knitr::kable(format = "latex", digits = 3, booktabs = TRUE, linesep = "")
 }
