@@ -504,6 +504,10 @@ All results presented here can be reproduced using the data and code available a
 
 Both authors are funded by the Australian Research Council through Discovery Project DP250100702. Rob Hyndman is a member of the Australian Research Council Industrial Transformation Training Centre in Optimisation Technologies, Integrated Methodologies, and Applications (OPTIMA), Project ID IC200100009.
 
+## Generative AI statement {.unnumbered}
+
+The authors used Claude Code (Anthropic), with the Claude Opus 5.5 model, for copyediting to improve the clarity of the text, and for coding assistance to speed up writing the R code. The authors checked and revised all AI-assisted text and code, and take full responsibility for the content.
+
 ## References {.unnumbered}
 
 ::: {#refs}
