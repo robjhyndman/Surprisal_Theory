@@ -308,7 +308,7 @@ assigning an anomaly score to each observation \(\bm{y}_i\):
 \begin{equation}\protect\phantomsection\label{eq-pi}{
   p_i = \Pr(S \ge s_i) = 1 - G(s_i^-),
 }\end{equation} where \(s_i\) is given by (\ref{eq-surprisal}). We
-define anomalies as observations with \(p_i < \alpha\), giving a false
+define anomalies as observations with \(p_i \le \alpha\), giving a false
 positive rate of \(\alpha\) if all observations are from \(F\). This is
 preferable to directly computing the probabilities from the tail of
 \(F\), as it allows for anomalies to occur anywhere in the distribution
@@ -332,13 +332,13 @@ defined on \(\mathbb{R}\). We can write \[
   G(s) = \Pr\{-\log f(\bm{Y}) \le s\} = \Pr\{ f(\bm{Y}) \ge e^{-s}\}.
 \] This makes clear that the surprisal probability is related to the
 highest density regions of the distribution \citep{HDR96}. In fact,
-every observation with \(p_i < \alpha\) lies outside the
+every observation with \(p_i \le \alpha\) lies outside the
 \(100(1 - \alpha)\)\% highest density region of \(F\).
 
 If \(F = N(\mu, \sigma^2)\), then
 \(p_i = 2[1 - \Phi(|y_i - \mu|/\sigma)]\), where \(\Phi\) is the
 standard Normal distribution function. In this case, identifying
-anomalies as observations with \(p_i < \alpha\) is equivalent to a
+anomalies as observations with \(p_i \le \alpha\) is equivalent to a
 z-score test with the threshold set to \(\Phi^{-1}(1 - \alpha/2)\).
 Hence, our approach can be seen as a generalization of anomaly detection
 methods based on z-scores including Grubbs' test \citep{Grubbs1950}.
