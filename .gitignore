@@ -19,3 +19,4 @@ monash2.png
 /.uvr/library/
 /.uvr/activate*
 .DS_Store
+tasks/
