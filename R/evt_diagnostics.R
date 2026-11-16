@@ -166,12 +166,16 @@ of_surprisals <- function(oldfaithful, gmm) {
     weird::surprisals(distribution = gmm)
 }
 
-evt_diagnostic_figure <- function(s, beta = 0.1) {
+evt_diagnostic_figure <- function(
+  s,
+  beta = 0.1,
+  betas = seq(0.05, 0.3, by = 0.01)
+) {
   fit <- fit_surprisal_gpd(s, beta)
   patchwork::wrap_plots(
     plot_mrl(s, beta),
     plot_gpd_qq(fit),
-    plot_stability(s, beta = beta),
+    plot_stability(s, betas = betas, beta = beta),
     design = "AB\nCC"
   )
 }

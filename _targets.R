@@ -135,7 +135,10 @@ list(
   # EVT diagnostics (supplementary material)
   tar_target(
     fig_fr_evt,
-    evt_diagnostic_figure(fr_surprisal_values$s)
+    evt_diagnostic_figure(
+      fr_surprisal_values$s,
+      betas = seq(0.01, 0.3, by = 0.01)
+    )
   ),
   tar_target(
     cricket_surprisal_values,
