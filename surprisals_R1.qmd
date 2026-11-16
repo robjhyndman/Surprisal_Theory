@@ -224,7 +224,7 @@ $$
 $$ {#eq-gpd}
 
 ::: {#thm-gpd}
-Let $\bm{Y}_1,\dots,\bm{Y}_n$ be an iid sequence from $F$, and let $\widetilde{S} = -\log \tilde{f}(\bm{Y})$, with $\mu = \E[\widetilde{S}]$. Let the regularity conditions in @def-regular be satisfied with $S = \widetilde{S}$. Then, there exists a scale function $\omega(u) > 0$ such that
+Let $\bm{Y}_1,\dots,\bm{Y}_n$ be an iid sequence from $F$, and let $\widetilde{S} = -\log \tilde{f}(\bm{Y})$, where $\bm{Y} \sim F$, with $\mu = \E[\widetilde{S}]$. Let the regularity conditions in @def-regular be satisfied with $S = \widetilde{S}$. Then, there exists a scale function $\omega(u) > 0$ such that
 $$
   \lim_{u \uparrow \infty}\sup_{y \ge 0} \left| \Pr\left( \frac{(\widetilde{S} - \mu) - u}{\omega(u)} \le y\,\Big|\,(\widetilde{S} - \mu) > u \right) - H_\xi(y) \right| = 0,
 $$
