@@ -16,7 +16,6 @@ MBSportrait.jpg
 monash2.png
 *_files/*
 *_cache/*
-/.uvr/library/
-/.uvr/activate*
 .DS_Store
 tasks/
+.rvenv
