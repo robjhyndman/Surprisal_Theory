@@ -1,0 +1,2273 @@
+% Options for packages loaded elsewhere
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL old3.tex   Sun Dec  6 09:12:37 2026
+%DIF ADD new3.tex   Sun Dec  6 09:12:37 2026
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[]{natbib}
+\bibliographystyle{agsm}
+
+
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-1in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{1.7in}%
+\addtolength{\topmargin}{-1in}%
+\usepackage[no-weekday]{eukdate}
+\usepackage{mathpazo,mathtools,todonotes,bm, dsfont}
+\usepackage{caption}
+\captionsetup{labelfont=bf,textfont=it}
+
+\mathtoolsset{mathic=true}
+
+\newcommand{\E}{\mathbb{E}}
+
+\AtBeginDocument{\urlstyle{tt}\ifdefined\harvardurl\renewcommand{\harvardurl}[1]{\textbf{URL:} \url{#1}}\fi}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Assumption}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\AtBeginDocument{\renewcommand*{\proofname}{Proof}}
+\newtheorem*{remark}{Remark}
+\newtheorem*{solution}{Solution}
+\newtheorem{refremark}{Remark}[section]
+\newtheorem{refsolution}{Solution}[section]
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Anomaly detection using surprisals},
+  pdfauthor={Rob J Hyndman; David T Frazier},
+  pdfkeywords={\xmpquote{Extreme value theory}, \xmpquote{Generalized
+Pareto Distribution}, \xmpquote{Outlier detection}, \xmpquote{Tail
+bounds}},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}[1][]{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}[1][]{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+\lstset{extendedchars=\true,inputencoding=utf8}
+
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+
+
+\def\spacingset#1{\renewcommand{\baselinestretch}%
+{#1}\small\normalsize} \spacingset{1}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{\bf Anomaly detection using surprisals}
+\author{
+Rob J Hyndman\\
+Department of Econometrics \& Business Statistics, Monash University\\
+and\\David T Frazier\\
+Department of Econometrics \& Business Statistics, Monash University\\
+}
+\maketitle
+
+\bigskip
+\bigskip
+\begin{abstract}
+Anomaly detection methods are widely used but often rely on ad hoc rules
+or strong assumptions, and they often focus on tail events, missing
+``inlier'' anomalies that occur in low-density gaps between modes. We
+propose a unified framework that defines an anomaly as an observation
+with unusually low probability under a (possibly mis\DIFaddbegin \DIFadd{-}\DIFaddend specified ) model.
+For each observation we compute its surprisal (the negative log
+generalized density) and define an anomaly score as the probability of a
+surprisal at least as large as that observed. This reduces anomaly
+detection for complex univariate or multivariate data to estimating the
+upper tail of a univariate surprisal distribution. We develop two
+model-robust \DIFdelbegin \DIFdel{estimators of }\DIFdelend \DIFaddbegin \DIFadd{approximations to }\DIFaddend these tail probabilities: an empirical
+\DIFdelbegin \DIFdel{estimator }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend based on the observed surprisal distribution and \DIFdelbegin \DIFdel{an
+extreme-value estimator }\DIFdelend \DIFaddbegin \DIFadd{a GPD
+approximation }\DIFaddend that fits a Generalized Pareto Distribution above a high
+threshold. For the empirical \DIFdelbegin \DIFdel{method }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend we give conditions under
+which tail ordering is preserved and derive finite-sample confidence
+guarantees via the Dvoretzky--Kiefer--Wolfowitz inequality. For the GPD
+\DIFdelbegin \DIFdel{method }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend we establish broad tail conditions ensuring classical
+extreme-value behavior. Simulations and applications to French
+mortality\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Test-cricket \DIFaddbegin \DIFadd{and Old Faithful geyser }\DIFaddend data show the approach
+remains effective under substantial model mis\DIFaddbegin \DIFadd{-}\DIFaddend specification .
+\end{abstract}
+
+\noindent%
+{\it Keywords:} Extreme value theory, Generalized Pareto
+Distribution, Outlier detection, Tail bounds
+\vfill
+
+\newpage
+\spacingset{1.9} % DON'T change the spacing!
+
+
+\section{Introduction}\label{introduction}
+
+Anomaly detection methods are often rather ad hoc and lack a solid
+theoretical foundation, or they make strong distributional assumptions
+that may not hold in practice. We aim to address this by defining
+anomalies as observations of low probability under a specified model,
+and proposing a general framework for anomaly detection that estimates
+the probability mass associated with observations of equal or lower
+density (thus more anomalous). \DIFdelbegin \DIFdel{Our approach allows for a unified
+treatment of anomaly detection that can be applied }\DIFdelend \DIFaddbegin \DIFadd{The approach applies }\DIFaddend to any anomaly
+detection problem \DIFdelbegin \DIFdel{, provided }\DIFdelend \DIFaddbegin \DIFadd{for which }\DIFaddend a probability distribution can be defined on
+the space of observations\DIFdelbegin \DIFdel{. It allows for }\DIFdelend \DIFaddbegin \DIFadd{, including }\DIFaddend univariate and multivariate \DIFdelbegin \DIFdel{settings,
+and can be applied to both }\DIFdelend \DIFaddbegin \DIFadd{data,
+and }\DIFaddend unconditional and conditional distributions. Although it requires a
+specified probability distribution, it is robust to substantial
+mis-specification of that distribution.
+
+The basic idea is to calculate the surprisal (equal to the negative log
+density) of each observation, and then estimate the tail probability
+from the surprisal distribution. This \DIFdelbegin \DIFdel{allows us to estimate }\DIFdelend \DIFaddbegin \DIFadd{gives }\DIFaddend the probability of obtaining
+a surprisal at least as large as that of the observation, \DIFdelbegin \DIFdel{which can then be used to flag anomalies. The surprisal
+approach to anomaly detection provides a
+principled way to control }\DIFdelend \DIFaddbegin \DIFadd{and a
+threshold on these probabilities controls }\DIFaddend the false positive rate when
+flagging anomalies\DIFdelbegin \DIFdel{, by setting a threshold on
+the estimated tail probabilities}\DIFdelend .
+
+Let \(\bm{y}_1,\dots,\bm{y}_n\) be iid observations from a probability
+distribution \(F\) defined on an appropriate sample space, and let \(f\)
+be the generalized probability density function of \(F\). That is, \(f\)
+is defined using Dirac delta functions at jump points of \(F\), so that
+it represents the density function if \(F\) is continuous, the
+probability mass function if \(F\) is discrete, and a combination of
+both if \(F\) is a mixture of continuous and discrete components.
+
+The \emph{surprisal} of observation \(\bm{y}_i\) is defined as
+\citep{Stone2022}
+\DIFdelbegin \[\DIFdel{s_i=-\log f(\bm{y}_i).}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{equation}\DIFadd{\protect\phantomsection\label{eq-surprisal}{s_i=-\log f(\bm{y}_i).}}\end{equation}\DIFaddend  While these are better known as ``log scores'' in
+statistics \citep{Good1952-zw}, in this context we prefer the term
+``surprisal'' \citep[coined by][]{Tribus61}, as it captures the idea
+that observations with low density are more ``surprising'' (and
+therefore potentially anomalous) than those with high density. A large
+value of \(s_i\) indicates that \(\bm{y}_i\) is an unlikely value, and
+so is a potential anomaly. On the other hand, typical values will have
+low surprisals. In information theory, the average surprisal is known as
+the entropy of a random variable \citep{Cover2006, Stone2022} and
+provides a measure of uncertainty. If \(f\) is obtained from a
+parametric model, then the sum of the surprisals is equal to minus the
+log likelihood of the data.
+
+Let \(G(s)=\Pr\{S\le s\}\) be the distribution function of the
+surprisal values, where \(S=-\log f(\bm{Y})\) and \(\bm{Y}\sim F\).
+Then the probability of observing a value with surprisal at least as
+large as \(s\) is given by \(\Pr(S\ge s)=1-G(s^-)\), where
+\(G(s^-)=\lim_{t\uparrow s}G(t)\). This leads to a natural way of
+assigning an anomaly score to each observation \(\bm{y}_i\):
+\DIFdelbegin \[\DIFdel{p_i=\Pr(S\ge s_i)=1-G(s_i^-),}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{equation}\DIFadd{\protect\phantomsection\label{eq-pi}{p_i=\Pr(S\ge s_i)=1-G(s_i^-),}}\end{equation}\DIFaddend  where \DIFdelbegin \DIFdel{\(s_i=-\log f(\bm{y}_i)\)}\DIFdelend \DIFaddbegin \DIFadd{\(s_i\) is given by (\ref{eq-surprisal})}\DIFaddend . We
+define anomalies as observations with \DIFdelbegin \DIFdel{\(p_i<\alpha\)}\DIFdelend \DIFaddbegin \DIFadd{\(p_i\le\alpha\)}\DIFaddend , giving a false
+positive rate of \(\alpha\) if all observations are from \(F\). This is
+preferable to directly computing the probabilities from the tail of
+\(F\), as it allows for anomalies to occur anywhere in the distribution
+of \(F\), not just in its tails. For example, anomalies may lie between
+modes in a multimodal distribution, or in otherwise low-density regions
+of the distribution \(F\).
+\DIFdelbegin \DIFdel{It is also preferable to a distance-based approach
+to anomaly detection \mbox{%DIFAUXCMD
+\citep[e.g.,][]{hdoutliers} }\hskip0pt%DIFAUXCMD
+, as it naturally
+handles skewed and heavy-tailed distributions. }\DIFdelend 
+
+\DIFaddbegin \DIFadd{Distance-based approaches \mbox{%DIFAUXCMD
+\citep[e.g.,][]{hdoutliers} }\hskip0pt%DIFAUXCMD
+instead flag
+observations that are far from a centre, using a distance such as
+\(|y_i-\hat\mu|/\hat\sigma\) or a Mahalanobis distance, ideally with
+robust estimates of location and scale. When the density is unimodal and
+elliptically symmetric, the surprisal is a monotone function of the
+Mahalanobis distance, so the two approaches flag the same observations.
+They differ when the distribution is skewed or multimodal, as low
+density then no longer corresponds to large distance from a centre.
+}
+
+\DIFaddend The surprisal approach converts the problem of working with \(F\), a
+potentially multivariate distribution (or even one on a manifold or some
+non-Euclidean space), to working with a univariate distribution \(G\)
+defined on \(\mathbb{R}\). We can write \[G(s)=\Pr\{-\log f(\bm{Y})\le s\}=\Pr\{f(\bm{Y})\ge e^{-s}\}.\] This makes clear that the surprisal probability is related to the
+highest density regions of the distribution \citep{HDR96}. In fact,
+every observation with \DIFdelbegin \DIFdel{\(p_i<\alpha\) }\DIFdelend \DIFaddbegin \DIFadd{\(p_i\le\alpha\) }\DIFaddend lies outside the
+\(100(1-\alpha)\)\% highest density region of \(F\).
+
+If \(F=N(\mu,\sigma^2)\), then
+\(p_i=2[1-\Phi(|y_i-\mu|/\sigma)]\), where \(\Phi\) is the
+standard Normal distribution function. In this case, identifying
+anomalies as observations with \DIFdelbegin \DIFdel{\(p_i<\alpha\) }\DIFdelend \DIFaddbegin \DIFadd{\(p_i\le\alpha\) }\DIFaddend is equivalent to a
+z-score test with the threshold set to \(\Phi^{-1}(1-\alpha/2)\).
+Hence, our approach can be seen as a generalization of anomaly detection
+methods based on z-scores including Grubbs' test \citep{Grubbs1950}.
+
+It can also be seen as a generalization of other anomaly detection
+methods. For example, the Hampel identifier \DIFdelbegin \DIFdel{, due to a proposal of Frank
+Hampel \mbox{%DIFAUXCMD
+\citep{Davies1993}}\hskip0pt%DIFAUXCMD
+, is designed to identify anomalies in a time
+series based on whether an observation is very different from the
+neighboring observations. It denotes an observation }\DIFdelend \DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
+\citep[p.~65]{Hampel1986}
+}\hskip0pt%DIFAUXCMD
+flags an observation }\DIFaddend as an anomaly if \DIFdelbegin \DIFdel{\(|y_t-m_t|/a_t>\tau\), where
+}\begin{align*}\DIFdel{m_t}&\DIFdel{=\text{median}(y_{t-h},\dots,y_{t+h}),}\\\DIFdel{\text{and}\qquad a_t}&\DIFdel{=\text{median}(|y_{t-h}-m_t|,\dots,|y_{t+h}-m_t|).}\end{align*}%DIFAUXCMD
+%DIFDELCMD <  %%%
+\DIFdelend \DIFaddbegin \DIFadd{\(|y_i-m|/a>\tau\), where
+\(m\) is the median and \(a\) is the median absolute deviation (MAD) of
+the data. }\DIFaddend The threshold \(\tau\) is often set under the assumption of a
+Normal distribution. When we take a surprisal perspective, this is
+equivalent to setting
+\DIFdelbegin \begin{displaymath}\DIFdel{\protect\phantomsection%DIFDELCMD < \label{eq-hampel}%%%
+{F=N(m_t,a^2_t/\Phi^{-2}(0.75)).}}\end{displaymath}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{equation}\DIFadd{\protect\phantomsection\label{eq-hampel}{F=N(m,a^2/\Phi^{-2}(0.75)).}}\end{equation}\DIFaddend  The false anomaly rate is
+\DIFdelbegin \DIFdel{\(\alpha=2[1-\Phi(\tau/\Phi^{-1}(0.75))]\). }\DIFdelend \DIFaddbegin \DIFadd{\(\alpha=2[1-\Phi(\tau\,\Phi^{-1}(0.75))]\). The Hampel identifier
+is often applied to time series using a moving window
+\mbox{%DIFAUXCMD
+\citep{Davies1993}}\hskip0pt%DIFAUXCMD
+, so that each observation is compared with its
+neighbours. Then \(m\) and \(a\) in (\ref{eq-hampel}) are replaced by
+}\begin{align*}\DIFadd{m_t}&\DIFadd{=\text{median}(y_{t-h},\dots,y_{t+h}),}\\\DIFadd{\text{and}\qquad a_t}&\DIFadd{=\text{median}(|y_{t-h}-m_t|,\dots,|y_{t+h}-m_t|),}\end{align*} \DIFadd{giving a different distribution at each time \(t\).
+}\DIFaddend 
+
+We will usually not know \(F\), and so we need to estimate it from data
+or from theory. Such estimates are particularly fragile or uncertain in
+areas of low density, which is precisely where we are looking for
+anomalies. Further, we are seeking a method that does not make strong
+distributional assumptions.
+
+Our approach begins with an assumed \DIFdelbegin \DIFdel{\(F\), }\DIFdelend \DIFaddbegin \DIFadd{distribution \(\widetilde{F}\), with
+generalized density \(\tilde{f}\), }\DIFaddend which may be estimated from data, or
+obtained from theory. This distribution is used to compute the surprisal
+values \DIFdelbegin \DIFdel{\(\{s_1,\dots,s_n\}\). Then, we estimate the tail
+probabilities \(\{p_1,\dots,p_n\}\) from the surprisal values, using one
+of three approaches}\DIFdelend \DIFaddbegin \DIFadd{\(\tilde{s}_i=-\log\tilde{f}(\bm{y}_i)\), \(i=1,\dots,n\)}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{enumerate}
+%DIFDELCMD < \def\labelenumi{(\arabic{enumi})}
+%DIFDELCMD < \tightlist
+%DIFDELCMD < \item
+%DIFDELCMD <   %%%
+\DIFdel{Using }\DIFdelend \DIFaddbegin \DIFadd{If we also use }\DIFaddend the assumed distribution \DIFdelbegin \DIFdel{\(F\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{F}\) }\DIFaddend to compute the
+tail probabilities, \DIFdelbegin \DIFdel{i.e.,
+\(p_i=\int I\{f(\bm{y})\le e^{-s_i}\}d\bm{y}\), where \(I\) }\DIFdelend \DIFaddbegin \DIFadd{we obtain
+\(\hat{p}_i=\int\mathds{1}\{\tilde{f}(\bm{y})\le e^{-\tilde{s}_i}\}d\widetilde{F}(\bm{y})\),
+where \(\mathds{1}\) }\DIFaddend is the indicator function\DIFdelbegin \DIFdel{;
+}\DIFdelend \DIFaddbegin \DIFadd{. However, this makes the
+strong assumption that \(\widetilde{F}\) is an accurate representation
+of the data, and in practice it may be poorly estimated or
+mis-specified.
+}
+
+\DIFadd{So, instead, we estimate \(p_i\) using one of the following two
+approximations:
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\DIFaddend \item
+  \DIFdelbegin \DIFdel{Using }\DIFdelend \DIFaddbegin \emph{\DIFadd{Empirical approximation}}\DIFadd{: Use }\DIFaddend the empirical distribution
+  function of the observed surprisals
+  \DIFdelbegin \DIFdel{\(\{s_1,\dots,s_n\}\)}\DIFdelend \DIFaddbegin \DIFadd{\(\{\tilde{s}_1,\dots,\tilde{s}_n\}\)}\DIFaddend , so that \DIFdelbegin \DIFdel{\(p_i\) }\DIFdelend \DIFaddbegin \DIFadd{\(\hat{p}_i\) }\DIFaddend is the
+  proportion of surprisals at least as large as \DIFdelbegin \DIFdel{\(s_i\)}\DIFdelend \DIFaddbegin \DIFadd{\(\tilde{s}_i\)}\DIFaddend ;
+\item
+  \DIFdelbegin \DIFdel{Fitting }\DIFdelend \DIFaddbegin \emph{\DIFadd{GPD approximation}}\DIFadd{: Fit }\DIFaddend a Generalized Pareto Distribution (GPD)
+  to the largest surprisal values, and \DIFdelbegin \DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{use }\DIFaddend this to estimate the tail
+  probabilities \DIFaddbegin \DIFadd{\(\hat{p}_i\)}\DIFaddend .
+\end{enumerate}
+
+\DIFdelbegin \DIFdel{Obviously approach (1) makes the strong assumption that \(F\) is an
+accurate representation of the data. Approaches (2) and (3) }\DIFdelend \DIFaddbegin \DIFadd{Both approximations }\DIFaddend allow for considerable mis-specification of the
+distribution used to compute the surprisals. \DIFdelbegin \DIFdel{Approach (2) }\DIFdelend \DIFaddbegin \DIFadd{The empirical approximation
+}\DIFaddend requires only that the ordering of the surprisals in the tail is similar
+to what would have been obtained under the true distribution, while \DIFdelbegin \DIFdel{approach (3) }\DIFdelend \DIFaddbegin \DIFadd{the
+GPD approximation also }\DIFaddend requires that extreme value theory applies to the
+surprisal distribution.
+
+In Section~\ref{sec-empirical}, we develop the necessary theory to
+support the use of empirical surprisal probabilities, and identify the
+conditions under which this will give a good estimate of the true
+surprisal probabilities. Similarly, Section~\ref{sec-gpd} provides the
+theoretical results needed to use a Generalized Pareto Distribution to
+approximate the tail of the surprisal distribution. While we present the
+main results in terms of iid data, Section~\ref{sec-conditional} shows
+that the methods can be applied to conditional distributions as well. We
+demonstrate the methods with several simulation experiments in
+Section~\ref{sec-experiments}, and in \DIFdelbegin \DIFdel{two }\DIFdelend \DIFaddbegin \DIFadd{three }\DIFaddend applications in
+Section~\ref{sec-applications}. A discussion follows in
+Section~\ref{sec-discussion}. The appendix contains the proofs needed
+for the results in Sections \ref{sec-empirical} and \ref{sec-gpd}.
+
+\section{Empirical surprisal probabilities}\label{sec-empirical}
+
+Under \DIFdelbegin \DIFdel{approach (2) above}\DIFdelend \DIFaddbegin \DIFadd{the empirical approximation}\DIFaddend , we estimate \DIFdelbegin \DIFdel{\(p_i=\Pr(S\ge s_i)\) as }\DIFdelend \DIFaddbegin \DIFadd{\(p_i\) in (\ref{eq-pi})
+by \(\hat{p}_i\), }\DIFaddend the proportion of observed surprisals
+\DIFaddbegin \DIFadd{\(\tilde{s}_1,\dots,\tilde{s}_n\) }\DIFaddend at least as large as \DIFdelbegin \DIFdel{\(s_i\).
+Using
+this approach, the }\DIFdelend \DIFaddbegin \DIFadd{\(\tilde{s}_i\).
+The }\DIFaddend anomaly boundary for a threshold of \(\alpha\) corresponds to the
+\(100(1-\alpha)\)\% highest density region computed using the quantile
+density approach of \citet{HDR96}.
+
+Let \(F(\cdot)\) denote the true distribution function of \(\bm{Y}\),
+and suppose we use \DIFdelbegin \DIFdel{\(\widehat{F}\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{F}\) }\DIFaddend to model \(\bm{Y}\). \DIFdelbegin \DIFdel{The
+corresponding generalized density functions will be denoted by
+\(f(\cdot)\) and \(\widehat{f}(\cdot)\) respectively. }\DIFdelend For the
+empirical \DIFdelbegin \DIFdel{approach }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend to be accurate, the ordering of large surprisal
+values under the fitted model\DIFdelbegin \DIFdel{must }\DIFdelend \DIFaddbegin \DIFadd{, \(\widetilde{F}\), should }\DIFaddend match that
+under the true distribution\DIFdelbegin \DIFdel{. This is equivalent to requiring }\DIFdelend \DIFaddbegin \DIFadd{, \(F\). Thus, a sufficient condition is }\DIFaddend that
+the true and fitted surprisals are related by a strictly increasing
+transformation on the upper tail.
+
+Recall that the surprisal under the true distribution is defined as
+\(S=-\log f(\bm{Y})\), and recall that \(G(s)=\Pr(S\le s)\) denotes
+the CDF of \(S\) at \(s\in\mathbb{S}\subseteq\mathbb{R}\), where
+\(\mathbb{S}\) denotes the support of the surprisals. Likewise, let
+\DIFdelbegin \DIFdel{\(\widehat{S}=-\log\widehat{f}(\bm{Y})\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}=-\log\tilde{f}(\bm{Y})\) }\DIFaddend denote the surprisal under
+the fitted distribution, and let
+\DIFdelbegin \DIFdel{\(\widehat{\mathbb{P}}_n(s):=n^{-1}\sum_{i=1}^{n}1[\widehat{S}_i\le s]\)
+}\DIFdelend \DIFaddbegin \DIFadd{\(\widehat{\mathbb{P}}_n(s):=n^{-1}\sum_{i=1}^{n}1[\widetilde{S}_i\le s]\)
+}\DIFaddend denote the empirical CDF of the fitted sample
+\DIFdelbegin \DIFdel{\(\widehat{S}_1,\dots,\widehat{S}_n\).
+For }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}_1,\dots,\widetilde{S}_n\).
+Assumption~\ref{def-empirical_pis} gives a sufficient condition for }\DIFaddend the
+empirical estimator \(\widehat{\mathbb{P}}_n(s)\) to provide an accurate
+estimate of the upper tail of \(G(s)\) in any given sample\DIFdelbegin \DIFdel{, the following condition
+turns out to be both necessary and sufficient}\DIFdelend .
+
+\begin{definition}[]\protect\hypertarget{def-empirical_pis}{}\label{def-empirical_pis}
+
+There exists an \DIFdelbegin \DIFdel{\(s_\star\) }\DIFdelend \DIFaddbegin \DIFadd{\(s_\star\in\mathbb{R}\) }\DIFaddend and a function \(h(\cdot)\)\DIFdelbegin \DIFdel{that is }\DIFdelend \DIFaddbegin \DIFadd{,
+}\DIFaddend strictly increasing on \([s_\star,\infty)\), such that
+\DIFdelbegin \DIFdel{\(S=h(\widehat{S})\)
+}\DIFdelend \DIFaddbegin \DIFadd{\(S=h(\widetilde{S})\) }\DIFaddend almost surely for all
+\DIFdelbegin \DIFdel{\(\widehat{S}\ge s_\star\)}\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}\ge s_\star\), and \(S\le h(s_\star)\) for
+\(\widetilde{S}<s_\star\)}\DIFaddend .
+
+\end{definition}
+
+\begin{lemma}[]\protect\hypertarget{lem-confident}{}\label{lem-confident}
+
+Let \(S_1,\dots,S_n\) be iid with distribution function \(G\). \DIFdelbegin \DIFdel{Then, for any \(\alpha\in(0,1)\), and \(\epsilon=\sqrt{\log(2/\alpha)/(2n)}\),
+we have for all
+\(s\ge s_\star\),
+\(\widehat{\mathbb{P}}_n(s)-\epsilon\leq G(s)\leq\widehat{\mathbb{P}}_n+\epsilon\)
+}\DIFdelend \DIFaddbegin \DIFadd{If
+Assumption~\ref{def-empirical_pis} is satisfied, then, for any
+\(\delta\in(0,1)\), and \(\epsilon=\sqrt{\log(2/\delta)/(2n)}\),
+}\DIFaddend with probability at least \DIFdelbegin \DIFdel{\(1-\alpha\) if and only if
+Assumption~\ref{def-empirical_pis} is satisfied.
+}\DIFdelend \DIFaddbegin \DIFadd{\(1-\delta\), for every
+\(\widetilde{S}_i\ge s_\star\) }\[\DIFadd{\widehat{\mathbb{P}}_n(\widetilde{S}_i)-\epsilon\le G(S_i)\le\widehat{\mathbb{P}}_n(\widetilde{S}_i)+\epsilon.}\]
+\DIFaddend 
+
+\end{lemma}
+
+Lemma~\ref{lem-confident} implies that \DIFdelbegin \DIFdel{if }\DIFdelend \DIFaddbegin \DIFadd{when }\DIFaddend the fitted distribution has
+tails that are similarly located to the actual data distribution, then
+the fitted empirical surprisal probabilities are \DIFdelbegin \DIFdel{very }\DIFdelend accurate measures of
+the true surprisal probability, \(G(s)\). \DIFdelbegin \DIFdel{Critically, this does not
+require that the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend tails of the fitted
+distribution \DIFdelbegin \DIFdel{are }\DIFdelend \DIFaddbegin \DIFadd{need not be }\DIFaddend the same as \DIFdelbegin \DIFdel{the
+actual data distribution, and only requires that -- }\DIFdelend \DIFaddbegin \DIFadd{those of the data distribution;
+}\DIFaddend beyond a threshold value \(s_\star\)\DIFdelbegin \DIFdel{-- the two are }\DIFdelend \DIFaddbegin \DIFadd{, the two need only be }\DIFaddend related
+through a monotone transformation. \DIFdelbegin \DIFdel{That is, for this approach to be accurate, we must be
+confident that }\DIFdelend \DIFaddbegin \DIFadd{So }\DIFaddend the fitted distribution \DIFdelbegin \DIFdel{has }\DIFdelend \DIFaddbegin \DIFadd{must have
+its }\DIFaddend regions of low density in the same locations as the true data
+distribution.
+
+\DIFdelbegin \DIFdel{Importantly, }\DIFdelend Assumption~\ref{def-empirical_pis} is not satisfied by all pairs of
+distributions: if the true data has skewness but the fitted model
+assumes symmetry, or if there is bimodality in the observed data that is
+not modeled, then Assumption~\ref{def-empirical_pis} m\DIFaddbegin \DIFadd{a}\DIFaddend y not be
+satisfied.
+
+\DIFaddbegin \DIFadd{In other cases Assumption~\ref{def-empirical_pis} holds exactly. If the
+true and fitted densities are both decreasing functions of the same
+distance from the same centre, the two sets of surprisals are monotone
+functions of that distance, so \(h\) exists with \(s_\star\) equal to
+the smallest surprisal. For example, this is true when a Student's \(t\)
+distribution with \(k\) degrees of freedom, denoted \(t(k)\), is fitted
+to \(N(0,1)\) data, as in Section~\ref{sec-experiments}, or when a
+multivariate normal distribution is fitted to data from an elliptical
+distribution with the same location and the same scatter matrix up to
+scale. Because \(\hat{p}_i\) depends only on the ranks of the
+surprisals, two fitted models that rank the largest surprisals in the
+same order give identical empirical probabilities. This gives a simple
+practical check: compute the surprisals under two or more plausible
+models (for example, a parametric model and a kernel density estimate)
+and compare the observations with the largest surprisals. If they
+largely agree, the ordering is unlikely to depend on the choice of
+model.
+}
+
+\DIFadd{Lemma~\ref{lem-confident} also shows how large \(n\) must be to obtain a
+given level of accuracy. For fixed \(\delta\), the half-width
+\(\epsilon\) of the band shrinks to zero like \(n^{-1/2}\) and does not
+depend on the tail probability of the true distribution. Hence,
+Lemma~\ref{lem-confident} is informative only when \(\epsilon\) is small
+compared with the tail probabilities of interest. With \(n=1000\), the
+95\% bound gives \(\epsilon\approx 0.043\), which is larger than a
+threshold of \(0.01\). A pointwise argument is less conservative: at a
+true tail probability of \(\alpha\), \(\hat{p}_i\) is a binomial
+proportion with relative standard error
+\(\sqrt{(1-\alpha)/(n\alpha)}\approx(n\alpha)^{-1/2}\). So the
+accuracy of the empirical approximation is governed by \(n\alpha\), the
+expected number of observations beyond the threshold, rather than by
+\(n\) alone. As a rough guide, we suggest \(n\alpha\ge 10\) (a relative
+standard error of about 30\%) for the empirical approximation. When
+\(n\alpha\) is smaller, the GPD approximation of Section~\ref{sec-gpd}
+is preferable, because it uses the largest \(100\times\beta\%\) of the
+surprisals rather than only those beyond the threshold.
+}
+
+\DIFaddend \section{Extreme value theory for the surprisal
+distribution}\label{sec-gpd}
+
+\DIFdelbegin \DIFdel{Our third approach }\DIFdelend \DIFaddbegin \DIFadd{The GPD approximation }\DIFaddend uses extreme value theory applied to the
+(univariate) surprisal values. We will show that under weak conditions
+on the tail of the surprisal distribution, the \DIFdelbegin \DIFdel{maximum surprisal
+converges to one of
+the three types of extreme value distributions}\DIFdelend \DIFaddbegin \DIFadd{excesses of the surprisal
+over a high threshold converge to a GPD, with the surprisal distribution
+in either the Gumbel or Fréchet domain of attraction}\DIFaddend . This justifies
+fitting a Generalized Pareto Distribution (GPD) to the largest surprisal
+values, and using it to estimate tail probabilities.
+
+An important precursor to this work is \citet{lookout} who proposed
+estimating \(F\) by a leave-one-out kernel density estimate, and then
+fitting a Generalized Pareto Distribution (GPD) to the most extreme
+surprisal values. The underlying idea is that even if \(F\) is not
+particularly well-estimated, the tail of the surprisal distribution
+should still be well-approximated by a GPD. \citet{lookout2} provide\DIFdelbegin \DIFdel{s}\DIFdelend  some theoretical justification for this approach in the context of
+kernel density estimation.
+
+Here we extend that idea to allow \(F\) to be any \DIFaddbegin \DIFadd{continuous
+}\DIFaddend distribution, including conditional distributions\DIFdelbegin \DIFdel{, that admits at least a finite
+second moment}\DIFdelend \DIFaddbegin \DIFadd{; certain discrete
+distributions can be handled at the cost of additional technicalities,
+while others would not deliver surprisals with a continuous GPD limit}\DIFaddend .
+Specifically, we \DIFaddbegin \DIFadd{set the threshold \(u\) to be the \(100(1-\beta)\)\%
+sample quantile of \(\{\tilde{s}_i\}_{i=1}^n\), and }\DIFaddend fit a GPD to the
+\DIFdelbegin \DIFdel{largest \(\beta\) of \(\{s_i\}_{i=1}^n\)}\DIFdelend \DIFaddbegin \DIFadd{excesses \(\tilde{s}_i-u\) of the surprisals above \(u\)}\DIFaddend , obtaining
+estimates \DIFdelbegin \DIFdel{of the location, }\DIFdelend \DIFaddbegin \DIFadd{\(\hat\omega\) and \(\hat\xi\) of the }\DIFaddend scale and shape
+parameters\DIFdelbegin \DIFdel{, \((\mu,\sigma,\xi)\). We calculate }\DIFdelend \DIFaddbegin \DIFadd{. We then estimate }\DIFaddend the probability of a surprisal at least as
+large as that of each observation \DIFdelbegin \DIFdel{,
+\(p_i=\beta\left[1-P(s_i\mid\hat\mu,\hat\sigma,\hat\xi)\right]\),
+where \(P\) is the distribution function of the GPD. Observations not
+contained in the largest \(\beta\) of \(\{s_i\}_{i=1}^n\) are assigned
+\(p_i=\beta\).
+}\DIFdelend \DIFaddbegin \DIFadd{by
+}\begin{equation}\DIFadd{\protect\phantomsection\label{eq-gpdprob}{\hat{p}_i=\beta\left[1-H_{\hat\xi}\{(\tilde{s}_i-u)/\hat\omega\}\right],}}\end{equation} \DIFadd{where \(H_\xi\) is the GPD distribution function given
+in (\ref{eq-gpd}). Observations with \(\tilde{s}_i\le u\) are assigned
+\(\hat{p}_i=\beta\).
+}
+
+\DIFaddend To justify this approach, \DIFaddbegin \DIFadd{specifically to ensure a Pickands--Balkema--de
+Haan theorem is satisfied, }\DIFaddend we seek conditions on the \DIFdelbegin \DIFdel{surprisal distribution of \(S=-\log f(\bm{Y})\)}\DIFdelend \DIFaddbegin \DIFadd{distribution of the
+surprisal \(\widetilde{S}:=-\log\tilde{f}(\bm{Y})\)}\DIFaddend , where
+\(\bm{Y}\sim F\), and \DIFdelbegin \DIFdel{\(f\) is the corresponding generalized }\DIFdelend \DIFaddbegin \DIFadd{\(\tilde{f}\) is the assumed or estimated }\DIFaddend density
+function, \DIFdelbegin \DIFdel{similar to the Fisher-Tippett-Gnedenko (FTG) theorem
+\mbox{%DIFAUXCMD
+\citep{coles2001introduction}}\hskip0pt%DIFAUXCMD
+. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We consider three possible conditionson the surprisal distribution of \(S=-\log f(\bm{Y})\), describing increasingly heavy tails:
+}\DIFdelend \DIFaddbegin \DIFadd{which may be distinct from \(f\). We formulate our results
+using moments of \(\widetilde{S}\), as well as additional regularity
+conditions. We believe this formulation is helpful as the moment
+behavior of \(\widetilde{S}\) can often be directly discerned at a
+glance and so does not require that the practitioner have previous
+knowledge of EVT or any knowledge of the domain of attraction to which
+\(\widetilde{S}\) belongs. For instance, if we know that
+\(Y\sim N(0,1)\) and \(\tilde{f}=f\), then it is immediately obvious
+that \(\widetilde{S}\) is a shifted and scaled chi-squared random
+variable, and it is taught in undergraduate statistics classes that
+chi-squared random variables have an exponential moment.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{enumerate}
+\begin{enumerate}%DIFAUXCMD
+%DIFDELCMD < \def\labelenumi{\arabic{enumi}.}
+%DIFDELCMD < \tightlist
+%DIFDELCMD < \item
+\item%DIFAUXCMD
+%DIFDELCMD <   %%%
+\DIFdel{where \(S\) is sub-Gaussian (e.g., when \(f\) is bounded above and below);
+}%DIFDELCMD < \item
+\item%DIFAUXCMD
+%DIFDELCMD <   %%%
+\DIFdel{where \(S\) is sub-exponential (e.g., when \(f\) is Gaussian); and
+}%DIFDELCMD < \item
+\item%DIFAUXCMD
+%DIFDELCMD <   %%%
+\DIFdel{where \(S\) has a polynomial moment (e.g., when \(f\) is Student-t).
+}
+\end{enumerate}%DIFAUXCMD
+%DIFDELCMD < \end{enumerate}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{To state our results, we thus maintain the following conditions. They
+are stated for a generic random variable \(S\), and we will apply them
+with \(S=\widetilde{S}\).
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{We state these as three alternative assumptions. }%DIFDELCMD < 
+
+%DIFDELCMD < \begin{definition}[Sub-Gaussian]%%%
+\DIFdelend \DIFaddbegin \begin{definition}[Exponential Moment
+Existence]\DIFaddend \protect\hypertarget{def-bounded}{}\label{def-bounded}
+
+\DIFdelbegin \DIFdel{The random variable \(S=-\log f(\bm{Y})\in\mathbb{R}\), and satisfies,
+for all \(\lambda\in\mathbb{R}\), and some \(\nu>0\), }\[\DIFdel{\E\exp\{\lambda(S-\E[S])\}\le\exp\{\lambda^2\nu^2/2\}.}\]%DIFAUXCMD
+%DIFDELCMD < 
+
+%DIFDELCMD < \end{definition}
+%DIFDELCMD < 
+
+%DIFDELCMD < \begin{definition}[Sub-exponential]\protect\hypertarget{def-subbounded}{}\label{def-subbounded}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend The random variable \DIFdelbegin \DIFdel{\(S\) admits an exponential moment in a neighborhood
+of zero; i.e., for parameters \(\nu\) and \(b\), }\[\DIFdel{\E\exp\{\lambda(S-\E[S])\}\leq\exp\{\lambda^2\nu^2/2\}\quad\text{ for all }\quad|\lambda|<1/b.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{\(S\in\mathbb{R}\) is such that \(\mu=\E[S]\)
+exists. For some parameters \(\nu>0\) and \(\sigma^2>0\), and any
+\(\lambda\in\mathbb{R}\) such that \(|\lambda|\le 1/\nu\),
+\(\E[e^{\lambda(S-\mu)}]\le e^{\lambda^2\sigma^2/2}.\)
+}\DIFaddend 
+
+\end{definition}
+
+\DIFdelbegin %DIFDELCMD < \begin{definition}[Polynomial]\protect\hypertarget{def-polybounded}{}\label{def-polybounded}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \begin{definition}[Polynomial Moment
+Existence]\protect\hypertarget{def-poly}{}\label{def-poly}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{The random variable \(|S|\) admits a polynomial moments of order
+\(\alpha\ge 1\); i.e., \(\E[|S|^p]\le C^p\) for some \(C>0\) such that
+\(C^p-1>0\)}\DIFdelend \DIFaddbegin \DIFadd{For some \(q>1\), \(\E[|S-\mu|^{q}]<\infty\)}\DIFaddend .
+
+\end{definition}
+
+Assumption~\ref{def-bounded} \DIFdelbegin \DIFdel{will be satisfied in cases where the
+density \(f\) is bounded both above and below over the support of \(f\),
+such as with mass functions on a finite set. However, it may not be
+satisfied if the log density has no lower bound over the support of
+\(f\)}\DIFdelend \DIFaddbegin \DIFadd{ensures that \(S\) is a sub-exponential
+random variable, and is easy to check for many distributions. For
+example, if \(Y\sim t(k)\), \(k\ge 1\), then \(S=-\log f(Y)\) has a
+moment generating function, on a certain domain, which implies
+Assumption~\ref{def-bounded} is satisfied: the quantities
+\(\mu,\sigma^2\) and \(\nu\) can be directly calculated from the MGF and
+are functions of the degrees of freedom parameter \(k\)}\DIFaddend .
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Assumption~\ref{def-subbounded} will be satisfiedwhen \(f\) has full
+support on \(\mathbb{R}^d\) and the log density is unbounded below, such
+as with a Gaussian distribution.
+}\DIFdelend 
+
+Assumption~\DIFdelbegin \DIFdel{\ref{def-polybounded} }\DIFdelend \DIFaddbegin \DIFadd{\ref{def-poly} }\DIFaddend will be satisfied \DIFdelbegin \DIFdel{when \(f\) has
+polynomial tails, such as with a Student-t distribution. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Under each of Assumptions \ref{def-bounded}--\ref{def-polybounded}, we
+seek a result on the limiting distribution of the maximum of the
+surprisals
+\(M_n=\max\{s_1,\dots,s_n\}\). This is provided in Theorem~\ref{thm-three_types}, with the proof given in the Appendix}\DIFdelend \DIFaddbegin \DIFadd{in cases where \(S\) only
+admits a polynomial moment. For instance, if we compute the surprisals
+using a standard Gaussian density \(\tilde{f}\), so that
+\(\widetilde{S}=c+Y^2/2\), but in fact \(Y\sim t(k)\), then
+\(\widetilde{S}\) will satisfy Assumption~\ref{def-poly} so long as
+\(k>2\); i.e., provided the observed data have a finite variance}\DIFaddend .
+
+\DIFaddbegin \DIFadd{Define the GPD distribution function
+}\begin{equation}\DIFadd{\protect\phantomsection\label{eq-gpd}{H_{\xi}(y)=\left\{\begin{array}{lll}1-(1+\xi y)^{-1/\xi},&\xi\neq 0,&1+\xi y>0\\1-e^{-y},&\xi=0.&\end{array}\right.}}\end{equation}
+
+\DIFaddend \begin{theorem}[]\DIFdelbegin %DIFDELCMD < \protect\hypertarget{thm-three_types}{}\label{thm-three_types}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \protect\hypertarget{thm-gpd}{}\label{thm-gpd}
+\DIFaddend 
+
+Let \DIFdelbegin \DIFdel{\(\bm{y}_1,\dots,\bm{y}_n\) }\DIFdelend \DIFaddbegin \DIFadd{\(\bm{Y}_1,\dots,\bm{Y}_n\) }\DIFaddend be an iid sequence from \(F\), and let
+\DIFdelbegin \DIFdel{\(S=-\log f(\bm{Y})\)}\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}=-\log\tilde{f}(\bm{Y})\)}\DIFaddend , where \(\bm{Y}\sim F\)\DIFdelbegin \DIFdel{. Further,
+let
+\(M_n=\max\{s_1,\dots,s_n\}\), where \(s_i=-\log f(y_i)\). }%DIFDELCMD < 
+
+%DIFDELCMD < \begin{enumerate}
+%DIFDELCMD < \def\labelenumi{\arabic{enumi}.}
+%DIFDELCMD < \tightlist
+%DIFDELCMD < \item
+%DIFDELCMD <   %%%
+\DIFdel{If the surprisal satisfies Assumption~\ref{def-bounded}, then }\[\DIFdel{\sup_{s:s>0}\left|\Pr\left\{\big|M_n-\E[S]\big|\ge\sqrt{2\nu^2s}+\sqrt{2\nu^2\log(2n)}\right\}-e^{-s}\right|=o(1).}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{,
+with \(\mu=\E[\widetilde{S}]\). Let the regularity conditions in
+Assumption~\ref{def-regular} be satisfied with \(S=\widetilde{S}\).
+Then, there exists a scale function \(\omega(u)>0\) such that }\[\DIFadd{\lim_{u\uparrow\infty}\sup_{y\ge 0}\left|\Pr\left(\frac{(\widetilde{S}-\mu)-u}{\omega(u)}\le y\,\Big|\,(\widetilde{S}-\mu)>u\right)-H_\xi(y)\right|=0,}\]\DIFaddend  \DIFdelbegin %DIFDELCMD < \item
+%DIFDELCMD <   %%%
+\DIFdel{If the surprisal satisfies Assumption~\ref{def-subbounded}, then }\[\DIFdel{\sup_{s:s>1/b}\left|\Pr\Big\{\big|M_n-\E[S]\big|\ge(2b)s+(2b)\log(2n)\Big\}-e^{-e^{-s}}\right|=o(1).}\]%DIFAUXCMD
+%DIFDELCMD < \item
+%DIFDELCMD <   %%%
+\DIFdel{If the surprisal satisfies Assumption~\ref{def-polybounded}, then }\[\DIFdel{\sup_{s:s>C}\left|\Pr\Big\{\big|M_n-\E[S]\big|\ge(Csn^{1/p})\Big\}-e^{-s^{-p}}\right|=o(1).}\]%DIFAUXCMD
+%DIFDELCMD < \end{enumerate}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{with \(\xi=0\) under Assumption~\ref{def-bounded} or
+\(0\le\xi\le 1/q\) under Assumption~\ref{def-poly}.
+}\DIFaddend 
+
+\end{theorem}
+
+Theorem~\DIFdelbegin \DIFdel{\ref{thm-three_types} }\DIFdelend \DIFaddbegin \DIFadd{\ref{thm-gpd} }\DIFaddend shows that the \DIFdelbegin \DIFdel{limiting distribution
+of
+\(M_n\) falls within the class of extreme value distributions, for each
+of
+}\DIFdelend \DIFaddbegin \DIFadd{conditional excess distribution
+function of }\DIFaddend the \DIFdelbegin \DIFdel{three assumptions}\DIFdelend \DIFaddbegin \DIFadd{surprisal converges to the GPD where the value of
+\(\xi\) is constrained by the number of finite moments that
+\(\widetilde{S}\) possesses}\DIFaddend . If the surprisal \DIFdelbegin \DIFdel{has Gaussian like tails, then
+the maximum surprisal is a reversed Weibull; if it only has }\DIFdelend \DIFaddbegin \DIFadd{distribution has at least
+}\DIFaddend an exponential moment \DIFaddbegin \DIFadd{and full support}\DIFaddend , then the \DIFdelbegin \DIFdel{maximum surprisal will be Gumbel; if the
+maximum }\DIFdelend \DIFaddbegin \DIFadd{conditional excess
+distribution function of the surprisal behaves like a shifted
+exponential distribution; if instead the }\DIFaddend surprisal only has a polynomial
+moment, \DIFdelbegin \DIFdel{then it is Fréchet. As
+each of these distributions is a member of the generalized extreme value
+family, then the upper tail of the
+distribution can be approximated by a
+}\DIFdelend \DIFaddbegin \DIFadd{when \(\xi\ne 0\) the conditional excess distribution function
+converges to the Pareto distribution. Theorem~\ref{thm-gpd} therefore
+justifies the peaks-over-threshold approach: the fitted GPD should give
+an accurate approximation to the true surprisal probability in large
+samples, provided we can accurately estimate the parameters of the
+}\DIFaddend Generalized Pareto Distribution \citep[Theorem
+4.1]{coles2001introduction}.
+
+\DIFdelbegin \DIFdel{In particular, even if the assumed distribution \(F\) is not correct,
+provided the tail of the surprisal distribution satisfies one of the
+three assumptions, we can still fit a GPD to the largest surprisal
+values, and use this to estimate the tail probabilities. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Theorem~\ref{thm-three_types} also helps clarify the consequences of
+mis-specifying the distribution used to compute surprisal values. If the
+data are modeled as light-tailed (i.e., sub-Gaussian) but in fact have a
+heavy tail (sub-exponential or polynomial), then the maximal surprisal
+follows a }\DIFdelend \DIFaddbegin \DIFadd{It is possible to link Assumptions \ref{def-bounded} and \ref{def-poly}
+to the domain of attraction conditions usually considered in extreme
+value theory. For simplicity, let us assume that range of
+\(\widetilde{S}\) is \(\mathbb{R}\). Under technical conditions,
+Assumption~\ref{def-bounded} then implies that the distribution of
+\(\widetilde{S}\), denoted by \(\widetilde{G}\) herein, is in the Gumbel
+domain of attraction, i.e., \(H_0\) in Equation~\ref{eq-gpd}. In
+contrast, under Assumption~\ref{def-poly}, \(\widetilde{G}\) can be in
+either the Gumbel or }\DIFaddend Fréchet \DIFdelbegin \DIFdel{distribution. The converse, }\DIFdelend \DIFaddbegin \DIFadd{domain of attraction: where \(q\) denotes
+the number of assumed moments, we only have that \(0\le\xi\le 1/q\)
+and so cannot exclude the Gumbel domain of attraction; if, }\DIFaddend however, \DIFdelbegin \DIFdel{does not hold: if
+one assumes a heavy-tailed model (e.g., sub-exponential or polynomial)
+when the data are actually light-tailed (e.g., sub-Gaussian), the
+resulting distribution of the maximal surprisal remains consistent with
+the lighter tail (i.e., it is sub-Gaussian). As the tail of the
+surprisal distribution becomes heavier, convergence slows, and more data
+is required to reliably detect surprisals. In effect,
+underestimating
+tail heaviness incurs a substantial penalty --- manifested as slow
+convergence of the
+GDP and, consequently, inaccurate anomaly detection
+--- whereas overestimating tail heaviness costs relatively little. This
+suggests that, in practice, it is safer to
+err on the side of assuming
+heavier tails }\DIFdelend \DIFaddbegin \DIFadd{we
+know that the \((q+1)\)-th moment of \((\widetilde{S}-\mu)_{+}\) is
+infinite, then under Assumption~\ref{def-poly} we have that
+\(\widetilde{G}\) is in the Fréchet domain of attraction and
+\(0<1/(1+q)\le\xi\le 1/q\)}\DIFaddend .
+
+\DIFaddbegin \DIFadd{Assumptions \ref{def-bounded} and \ref{def-poly} are convenient
+sufficient conditions, but they are not necessary for the GPD
+approximation. The GPD limit for threshold excesses holds whenever
+\(\widetilde{G}\) is in the domain of attraction of an extreme value
+distribution \mbox{%DIFAUXCMD
+\citep[Theorem 4.1]{coles2001introduction}}\hskip0pt%DIFAUXCMD
+, and this
+requires no moments. Because Assumption~\ref{def-poly} needs \(q>1\),
+Theorem~\ref{thm-gpd} only allows \(\xi<1\), and so excludes surprisal
+distributions without a finite mean. These can still be handled by the
+GPD approximation. For example, if the surprisals are computed from a
+Gaussian density but \(Y\sim t(1)\), then \(\widetilde{S}=c+Y^2/2\)
+has no finite mean, but
+\(\Pr(\widetilde{S}-c>s)=\Pr(|Y|>\sqrt{2s})\) is proportional to
+\(s^{-1/2}\) for large \(s\), so \(\widetilde{G}\) is in the Fréchet
+domain of attraction with \(\xi=2\). The cost of such heavy tails is
+statistical rather than theoretical: \(\xi\) is harder to estimate, and
+extrapolation beyond the data is less reliable.
+}
+
+\DIFaddend \section{Applicability for conditional
+distributions}\label{sec-conditional}
+
+The theoretical results in Lemma~\ref{lem-confident} and
+Theorem~\DIFdelbegin \DIFdel{\ref{thm-three_types} }\DIFdelend \DIFaddbegin \DIFadd{\ref{thm-gpd} }\DIFaddend assume that the surprisal is based on iid data
+\(\bm{Y}\) generated from some unknown distribution. In this way, these
+results are agnostic \DIFdelbegin \DIFdel{as }\DIFdelend to the dimension of \(\bm{Y}\); the resulting
+surprisal \DIFdelbegin \DIFdel{\(S_i=-\log f(\bm{Y})\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}_i=-\log\tilde{f}(\bm{Y}_i)\) }\DIFaddend is always
+univariate, and remains iid since any function of \(\bm{Y}\) is also
+iid.
+
+However, there are many modeling situations, such as regression
+settings, where we are not necessarily interested in measuring the
+surprisal that results from the joint distribution of the data, but
+along a fixed vector of conditioning variables (e.g., age, or gender).
+In such cases, we can think of our observed data being the variables
+\(\bm{Y}=(Z,\bm{X})\) where \(Z\) is some outcome of interest and
+\(\bm{X}\) are variables that are used to predict or explain \(Z\). In
+such cases, we can directly apply the surprisal approach with a
+conditional model of the form \DIFdelbegin \DIFdel{\(f_Z(z\mid\bm{X}=\bm{x})\)}\DIFdelend \DIFaddbegin \DIFadd{\(\tilde{f}_Z(z\mid\bm{X}=\bm{x})\)}\DIFaddend ,
+and the surprisal
+\DIFdelbegin \DIFdel{\(S=-\log f_Z(Z\mid\bm{X}=\bm{x})\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}=-\log\tilde{f}_Z(Z\mid\bm{X}=\bm{x})\) }\DIFaddend can be
+thought of as being computed ``conditional on a given
+\(\bm{X}=\bm{x}\)''.
+
+For a fixed vector of the conditioning variables, it is not hard to see
+why our theoretical results will remain valid: by fixing
+\(\bm{X}=\bm{x}\), since we observe iid \(\bm{Y}=(Z_i,\bm{X}_i)\),
+the distribution of \(Z\mid\bm{X}=\bm{x}\) is also iid conditional
+on \(\bm{X}=\bm{x}\), and the resulting theory applies. That is, for
+example, if we wish to calculate surprisals at a fixed value of the
+covariates \(\bm{x}\), then Lemma~\ref{lem-confident} and
+Theorem~\DIFdelbegin \DIFdel{\ref{thm-three_types} }\DIFdelend \DIFaddbegin \DIFadd{\ref{thm-gpd} }\DIFaddend can be applied conditional on this fixed set of
+covariates.
+
+However, \DIFdelbegin \DIFdel{it is important to realize that }\DIFdelend if we wish to calculate surprisals across both the outcomes and
+covariates (i.e., when allowing both \(Z\) and \(\bm{X}\) to vary), then
+what is a surprisal may change from instance to instance. To see why,
+consider the simple example where we wish to detect surprisals using a
+simple Gaussian regression model for \(Z\mid X\), so that \DIFdelbegin \[\DIFdel{S_i=-\log f_Z(Z_i\mid X_i)\propto(Z_i-\beta_0-\beta_1X_i)^2.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \[\DIFadd{\widetilde{S}_i=-\log\tilde{f}_Z(Z_i\mid X_i)=c+(Z_i-\beta_0-\beta_1X_i)^2/(2\sigma_Z^2).}\]\DIFaddend  Now, \DIFdelbegin \DIFdel{\(S_i\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}_i\) }\DIFaddend can be large for two distinct and
+interrelated reasons: either because \(Z\) itself is large, relative to
+the observed values of \(\beta_0+\beta_1X\), or because \(X\) is
+atypical\DIFaddbegin \DIFadd{, where the assumed regression may be a poor approximation, }\DIFaddend so
+that \(Z-\beta_0-\beta_1X\) is large.
+
+That is, in the general case, where we are searching for surprisals over
+the conditional model without \(\bm{X}\) being fixed, the behavior of
+\DIFdelbegin \DIFdel{\(S_i\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}_i\) }\DIFaddend is determined by that of the joint distribution: \DIFdelbegin \[\DIFdel{\Pr(S_i>s)=\int\mathds{1}(-\log f_Z(z\mid\bm{x})>s)f_Z(z\mid\bm{x})f_X(\bm{x})\,dz\,d\bm{x}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \[\DIFadd{\Pr(\widetilde{S}_i>s)=\int\mathds{1}(-\log\tilde{f}_Z(z\mid\bm{x})>s)f_Z(z\mid\bm{x})f_{\bm{X}}(\bm{x})\,dz\,d\bm{x},}\]\DIFaddend  \DIFaddbegin \DIFadd{where \(f_Z\) and \(f_{\bm{X}}\) denote the true conditional and
+marginal densities. }\DIFaddend This clarifies that extreme behavior in
+\DIFdelbegin \DIFdel{\(S_i\) }\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{S}_i\) }\DIFaddend can result from extreme values of \(Z\), \(\bm{X}\),
+or simply values of \(Z\) and \(\bm{X}\) where
+\DIFdelbegin \DIFdel{\(f_Z(Z\mid\bm{X})\) }\DIFdelend \DIFaddbegin \DIFadd{\(\tilde{f}_Z(Z\mid\bm{X})\) }\DIFaddend is very small. \DIFdelbegin \DIFdel{Critically, the
+}\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend latter can occur even
+when \(Z\) and \(\bm{X}\) take on values that are typical for their
+marginal distribution, but which are not well-captured by the assumed
+conditional model.
+
+\DIFaddbegin \DIFadd{This determines which tail probability is estimated. When surprisals are
+pooled over observations with different covariate values, as in the
+French mortality and cricket applications, the empirical and GPD
+approximations estimate the marginal tail probability
+\(\Pr(\widetilde{S}\ge\tilde{s}_i)\) given above, where
+\((Z,\bm{X})\) varies over its joint distribution. This is an average
+over \(\bm{x}\) of the conditional tail probabilities
+\(\Pr(\widetilde{S}\ge\tilde{s}_i\mid\bm{X}=\bm{x})\). The two
+coincide when the conditional distribution of \(\widetilde{S}\) given
+\(\bm{X}=\bm{x}\) does not depend on \(\bm{x}\). This holds when the
+surprisal depends on the data only through a standardized residual whose
+distribution does not depend on \(\bm{x}\). Examples are the Gaussian
+regression above when the model is correct, where
+\(2(\widetilde{S}_i-c)\) has a \(\chi^2_1\) distribution at every
+\(\bm{x}\), and the French mortality application in
+Section~\ref{sec-applications}, where the surprisal is computed from the
+standardized residual of each series. When the conditional distribution
+of \(\widetilde{S}\) depends on \(\bm{x}\), as in the Binomial model for
+the cricket data where the number of innings differs between batters, an
+observation is flagged when its surprisal is unusual relative to all
+observations, not only those with the same covariate values. Estimating
+the conditional tail at a fixed \(\bm{x}\) requires many observations at
+(or near) that value of \(\bm{x}\), or else computing the tail
+probability directly from the conditional model, which relies on that
+model being correct.
+}
+
+\DIFaddend \section{Experiments}\label{sec-experiments}
+
+\subsection{Standard univariate normal
+values}\label{standard-univariate-normal-values}
+
+Although we need to assume some density function \(f\) when computing
+surprisals, we want the resulting tail probabilities to be robust to a
+mis-specified distribution. Suppose we generate 1000 observations from a
+\(N(0,1)\) distribution \DIFaddbegin \DIFadd{\(f\)}\DIFaddend , but use a \(t(4)\) distribution
+\DIFaddbegin \DIFadd{\(\widetilde{f}\) }\DIFaddend to compute the surprisal values. The empirical tail
+probabilities, and those obtained using the GPD \DIFdelbegin \DIFdel{approach}\DIFdelend \DIFaddbegin \DIFadd{approximation}\DIFaddend , should
+still give reasonable estimates of the tail probabilities, despite the
+incorrect distribution being used to compute the surprisals.
+
+To study the effect of the assumed distribution, we \DIFaddbegin \DIFadd{generate 1000
+observations from each of the \(N(0,1)\), \(t(4)\) and \(t(1)\)
+distributions, and }\DIFaddend compute the surprisal values using both \DIFdelbegin \DIFdel{the correct }\DIFdelend \DIFaddbegin \DIFadd{a standard
+}\DIFaddend Normal density and \DIFdelbegin \DIFdel{an incorrect
+}\DIFdelend \DIFaddbegin \DIFadd{a }\DIFaddend \(t(4)\) density. Then, for each set of surprisal
+values, we estimate the surprisal tail probabilities in three ways: (a)
+using the same distribution used to compute the surprisal values; (b)
+using \DIFdelbegin \DIFdel{empirical
+tail probabilities}\DIFdelend \DIFaddbegin \DIFadd{the empirical approximation}\DIFaddend ; and (c) using \DIFdelbegin \DIFdel{a GPD }\DIFdelend \DIFaddbegin \DIFadd{the GPD approximation
+}\DIFaddend fitted to the largest 100 surprisal values.
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{figure}[!htb]
+\DIFaddendFL 
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-expt1-1.pdf}}
+
+}
+
+\caption{\label{fig-expt1}Left: Observations are \DIFdelbeginFL \DIFdelFL{computed }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{generated }\DIFaddendFL from a
+\(N(0,1)\) distribution. \DIFdelbeginFL \DIFdelFL{Right}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Middle}\DIFaddendFL : Observations are \DIFdelbeginFL \DIFdelFL{computed }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{generated }\DIFaddendFL from a
+\(t(4)\) distribution. \DIFdelbeginFL \DIFdelFL{Distribution }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Right: Observations are generated from a \(t(1)\)
+distribution. Assumed distribution \(\widetilde{f}\) }\DIFaddendFL indicates which
+distribution was used to compute the surprisal values. \DIFdelbeginFL \DIFdelFL{Estimate }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Surprisal
+probability \(\hat{p}\) }\DIFaddendFL shows how the tail probabilities were computed.
+This demonstrates that the surprisal probabilities computed using the
+empirical distribution or under the GPD are still relatively accurate,
+even when the wrong distribution is used to compute the surprisal
+values.}
+
+\end{figure}%
+
+\DIFdelbegin \DIFdel{The various estimates are displayed in the left panel of
+}\DIFdelend Figure~\ref{fig-expt1} \DIFaddbegin \DIFadd{shows the estimates }\DIFaddend for observations greater than
+2.5\DIFdelbegin \DIFdel{, showing how
+both empirical tail probabilities and the GPD estimates are still
+accurate, regardless of which distribution was used to compute the surprisals. The solid lines show the results for surprisals computed using the true }\DIFdelend \DIFaddbegin \DIFadd{. In the left panel (}\DIFaddend \(N(0,1)\) \DIFdelbegin \DIFdel{distribution, while the dashed line shows the results for surprisals computed using the mis-specified }\DIFdelend \DIFaddbegin \DIFadd{data), the probabilities computed
+directly from the incorrect }\DIFaddend \(t(4)\) \DIFdelbegin \DIFdel{distribution. The estimates computed directly from }\DIFdelend \DIFaddbegin \DIFadd{density are far too large, but the
+empirical and GPD approximations are close to the truth under both
+assumed densities. The middle panel (}\DIFaddend \(t(4)\) \DIFdelbegin \DIFdel{(``Assumed
+distribution'') are very inaccurate, but all other estimates lie }\DIFdelend \DIFaddbegin \DIFadd{data) shows the converse:
+the probabilities computed directly from the incorrect Normal density
+are far too small, but the empirical and GPD approximations remain
+relatively accurate. In the right panel (\(t(1)\) data), neither assumed
+density is correct. Gaussian surprisals do not have a finite mean in
+this case, so Theorem~\ref{thm-gpd} does not apply, but, as noted in
+Section~\ref{sec-gpd}, they are in the Fréchet domain of attraction with
+\(\xi=2\), so the GPD approximation is still justified. The \(t(4)\)
+surprisals satisfy Assumption~\ref{def-bounded}. Nevertheless, the
+empirical and GPD approximations are again }\DIFaddend close to the truth \DIFaddbegin \DIFadd{under both
+assumed densities, while the probabilities computed directly from either
+density are far too small}\DIFaddend .
+
+\DIFdelbegin \DIFdel{In summary, }\DIFdelend \DIFaddbegin \DIFadd{So }\DIFaddend even when we don't know the distribution of the data, we can use \DIFdelbegin \DIFdel{some }\DIFdelend \DIFaddbegin \DIFadd{an
+}\DIFaddend incorrect assumed distribution to compute the surprisals, and then apply
+either \DIFdelbegin \DIFdel{a }\DIFdelend \DIFaddbegin \DIFadd{the }\DIFaddend GPD or the empirical \DIFdelbegin \DIFdel{distribution }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend to obtain good estimates
+of the surprisal probabilities.
+
+\DIFdelbegin \DIFdel{The converse situation is shown in the right panel of
+Figure~\ref{fig-expt1}, where the data are generated from a \(t(4)\)
+distribution, and the surprisal values are computed using both the
+correct \(t(4)\) density and an incorrect \(N(0,1)\) density. Again, the
+empirical tail probabilities, and the GPD estimates, are relatively
+accurate, even when the wrong distribution is used to compute the
+surprisal values.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \subsection{Bivariate gamma values}\label{bivariate-gamma-values}
+
+The quality of the approximation used depends on the amount of data
+available, so in this next experiment we compare the tail probabilities
+of the different approaches across sample sizes. Let
+\(\bm{Y}=(Y_{i,1},Y_{i,2})'\) where \(Y_{i,j}\) are independent
+Gamma(2,2) random variables. We generate \(n\) observations from this
+bivariate distribution, and explore the quality of the probability
+estimates as \(n\) increases from \(100\) to \(10,000\). The surprisal
+values are computed using the correct distribution, as well as \DIFdelbegin \DIFdel{the
+incorrect }\DIFdelend \DIFaddbegin \DIFadd{three
+incorrect distributions, each with independent components: a }\DIFaddend bivariate
+normal distribution with mean \((1,1)'\) and covariance matrix
+\(0.5\bm{I}\)\DIFaddbegin \DIFadd{; noncentral \(t(4)\) components with mean 1; and
+Exponential(1) components (i.e., Gamma(1,1))}\DIFaddend . For each set of surprisal
+values, we estimate the tail probabilities in two ways: (a) using \DIFdelbegin \DIFdel{empirical tail
+probabilities}\DIFdelend \DIFaddbegin \DIFadd{the
+empirical approximation}\DIFaddend ; and (b) using \DIFdelbegin \DIFdel{a GPD }\DIFdelend \DIFaddbegin \DIFadd{the GPD approximation }\DIFaddend fitted to
+the largest 10\% of surprisal values. We repeat this experiment 1000
+times for each sample size. The anomaly rate shown is a loess smooth of
+the proportion of anomalies detected when \(\alpha=0.01\) for
+different sample sizes, along with 95\% confidence intervals. The false
+anomaly rate under the true distribution is, of course, 0.01. \DIFaddbegin \DIFadd{The
+supplementary material repeats the experiment with the GPD fitted to the
+largest 5\% and 20\% of surprisal values; at \(\alpha=0.01\) the
+results are almost unchanged.
+}\DIFaddend 
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-expt2-1.pdf}}
+
+}
+
+\caption{\label{fig-expt2}Estimated false anomaly rate under different
+approximations when \(\alpha=0.01\).}
+
+\end{figure}%
+
+\DIFdelbegin \DIFdel{Note that the empirical tail probabilities are identical under both the correct Gamma and incorrect Normal distributions, because the ranking of
+the surprisals }\DIFdelend \DIFaddbegin \DIFadd{The empirical approximation always flags exactly
+\(\lfloor n\alpha\rfloor\) observations, whatever distribution is used
+to compute the surprisals, so its false anomaly rate is
+\(\lfloor n\alpha\rfloor/n\) under all four assumed distributions.
+This falls below \(\alpha\) whenever \(n\alpha\) is not an integer,
+which, rather than estimation error, explains its shortfall at small
+\(n\). The false anomaly rate does not show whether the same
+observations are flagged. The Gamma and Normal surprisals are not
+monotonically related, even }\DIFaddend in the tail\DIFdelbegin \DIFdel{are unchanged. Clearly, all methods have some
+small-sample bias, with the GPD converging more quickly than the empirical approximation }\DIFdelend \DIFaddbegin \DIFadd{, because the Gamma surprisal is
+unbounded as either component approaches zero while the Normal surprisal
+is not. The GPD approximation flags slightly too many anomalies in small
+samples, but this bias disappears as \(n\) increases}\DIFaddend . Among the GPD
+fits, using a Student-t reference distribution performs nearly as well
+as using the true model, whereas using a Normal reference distribution
+is noticeably worse even at large sample sizes. The reason is tail
+mismatch: the Normal distribution is lighter-tailed than the true Gamma
+distribution, while the Student-t is heavier-tailed. This \DIFdelbegin \DIFdel{is consistent with our previous comments, }\DIFdelend \DIFaddbegin \DIFadd{suggests }\DIFaddend that
+it is safer to err on the side of assuming heavier tails, as
+underestimating tail heaviness leads to slow convergence, while
+overestimating tail heaviness incurs relatively little cost.
+
+\DIFaddbegin \subsection{\DIFadd{Inlying anomalies in bimodal
+data}}\label{inlying-anomalies-in-bimodal-data}
+
+\DIFadd{The previous experiments only involve anomalies in the tails of the
+distribution. The surprisal approach also finds inlying anomalies, such
+as observations in the low-density gap between the modes of a multimodal
+distribution. To demonstrate this, we generate \(n=1000\)
+observations, of which 990 are drawn from the bimodal mixture
+\(\tfrac12N(-4,1)+\tfrac12N(4,1)\), and the remaining 10 are inlying
+anomalies drawn from \(N(0,0.5^2)\), which lie in the gap between the
+two modes.
+}
+
+\DIFadd{We compare six methods. In each case the anomaly probability is
+estimated and an observation is flagged as an anomaly if the probability
+is at most \(\alpha=0.01\). The first four use surprisals, computed
+from either the true mixture density or a two-component Gaussian mixture
+fitted to the data by maximum likelihood (the fit includes the
+anomalies, so it is itself slightly mis-specified), with tail
+probabilities estimated using either the empirical approximation or the
+GPD approximation fitted to the largest 10\% of surprisal values. The
+fifth is the local outlier factor (LOF) of \mbox{%DIFAUXCMD
+\citet{Breunig2000}}\hskip0pt%DIFAUXCMD
+, a
+standard density-based method that compares the local density around
+each observation to that of its neighbours. We use \(k=50\) nearest
+neighbours (5\% of \(n\)), and flag the 1\% of observations with the
+largest LOF scores, so that it can be compared with the other methods at
+the same level. The sixth is the Hampel identifier, a robust
+distance-based method, with \(p_i\) computed from the Normal
+distribution in (\ref{eq-hampel}) using the median and MAD of the data.
+}
+
+\begin{figure}[!htb]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-expt3-1.pdf}}
+
+}
+
+\caption{\label{fig-expt3}\DIFaddFL{One simulated data set from the bimodal
+experiment, with 10 inlying anomalies between the modes. Each panel
+shows the observations flagged as anomalies at \(\alpha=0.01\) by one
+method. Points are jittered vertically to reduce overplotting.}}
+
+\end{figure}%DIF > 
+
+\begin{table}[!htb]
+
+\caption{\label{tbl-expt3}\DIFaddFL{Average detection rate of the 10 inlying
+anomalies, and average false anomaly rate among the 990 observations
+from the mixture, over 500 simulated data sets with \(\alpha=0.01\).}}
+
+\centering{
+
+\begin{tabular}{lrr}
+\toprule
+Method & Detection rate & False anomaly rate\\
+\midrule
+Empirical (fitted mixture) & 0.874 & 0.001\\
+Empirical (true mixture) & 0.881 & 0.001\\
+GPD (fitted mixture) & 0.959 & 0.003\\
+GPD (true mixture) & 0.964 & 0.003\\
+Hampel identifier & 0.000 & 0.000\\
+LOF & 0.514 & 0.005\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%DIF > 
+
+\DIFadd{Figure~\ref{fig-expt3} shows one simulated data set, and
+Table~\ref{tbl-expt3} summarizes 500 repetitions. LOF finds only about
+half of the inlying anomalies. It is also sensitive to \(k\): with small
+\(k\) the 10 anomalies are each other's nearest neighbours, so they look
+like a small cluster rather than anomalies, and in a preliminary run
+with \(k=5\) and \(k=10\) almost none were found. The Hampel
+identifier finds none of the inlying anomalies, and flags no
+observations at all. The inlying anomalies lie near the median, where
+the distance is smallest, and the MAD of the bimodal data (about 6) is
+so large that even observations in the outer tails of the modes are not
+far enough from the median to be flagged. In contrast, all four
+surprisal-based methods identify most of the inlying anomalies, because
+the density is very low in the gap between the modes, and they do not
+depend on a neighbourhood size. The few anomalies that are missed are
+those furthest from zero, which lie closer to the modes and so are not
+truly unusual under the mixture. The empirical approximation is limited
+by \(n\alpha=10\): at most about 10 observations can be flagged, and
+some of these are taken up by extreme observations in the tails of the
+modes. The GPD approximation detects more of the inlying anomalies at
+the cost of a slightly higher false anomaly rate, which remains well
+below \(\alpha\). The results using the fitted mixture are almost
+identical to those using the true mixture, so the density need not be
+known.
+}
+
+\DIFaddend \section{Applications}\label{sec-applications}
+
+\subsection{French mortality rates}\label{french-mortality-rates}
+
+French mortality rates, disaggregated by age (single years) and sex, are
+available from the \citet{HMD}. We will consider male and female data
+from 1816 to 1999 over ages 0 to 85, giving 172 separate time series,
+each of length 184.
+
+Figure~\ref{fig-fr_mortality_plot} shows the data for both sexes and all
+ages. The mortality rates have improved over time for all ages,
+especially since 1950. Infant mortality (age 0\DIFaddbegin \DIFadd{, shown as the top purple
+line}\DIFaddend ) is much higher than the rest of childhood, with mortality rates at
+a minimum at about age 10 in all years. The highest mortality rates are
+for the oldest age groups. The effect\DIFaddbegin \DIFadd{s}\DIFaddend  of the two wars are particularly
+evident in the male mortality rates.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-fr_mortality_plot-1.pdf}}
+
+}
+
+\caption{\label{fig-fr_mortality_plot}French mortality rates by sex and
+age from 1816 to 1999. We use a log scale because the rates are vastly
+different for different age groups.}
+
+\end{figure}%
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{figure}[!htb]
+\DIFaddendFL 
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-hampel_fr-1.pdf}}
+
+}
+
+\caption{\label{fig-hampel_fr}Anomalies identified in the French
+mortality data by year and age. \DIFdelbeginFL \DIFdelFL{Wars }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{They coincide with wars }\DIFaddendFL and epidemics in
+French history\DIFdelbeginFL \DIFdelFL{are
+revealed}\DIFdelendFL .}
+
+\end{figure}%
+
+We \DIFdelbegin \DIFdel{compute the surprisals using the conditional distribution}\DIFdelend \DIFaddbegin \DIFadd{treat each age--sex series as a separate univariate time series, and
+use the moving-window version of the Hampel model (\ref{eq-hampel}) with
+\(h=7\), so the running median \(m_t\) and MAD \(a_t\) are computed
+over a 15-year window. The first and last 7 years of each series are not
+tested, as the window is incomplete. Because each MAD is computed from
+only 15 observations, the standardised residuals \((y_t-m_t)/a_t\)
+have much heavier tails than a Normal distribution. Following the advice
+in Section~\ref{sec-experiments} to err on the side of heavier tails, we
+replace the Normal distribution in }\DIFaddend (\ref{eq-hampel}) \DIFdelbegin \DIFdel{, and }\DIFdelend \DIFaddbegin \DIFadd{by a \(t(4)\)
+distribution with the same median and MAD, and compute the surprisal of
+each standardised residual under this distribution.
+}
+
+\DIFadd{Under the model, the standardised residuals have the same distribution
+in every series, and so do their surprisals. So rather than estimating
+the surprisal tail probabilities separately within each series, from
+only 170 values, we pool the surprisals from all series, giving
+\(n=29{,}240\). We }\DIFaddend then compute the surprisal probabilities \DIFdelbegin \DIFdel{under a
+GPD }\DIFdelend \DIFaddbegin \DIFadd{using the
+GPD approximation fitted to the largest 10\% of the surprisals, so
+\(n\beta\approx 2{,}924\), }\DIFaddend with \(\alpha=0.01\). With so many
+observations, there is a high likelihood of many false positives \DIFaddbegin \DIFadd{(about
+292 are expected)}\DIFaddend , so we only retain anomalies when at least three age
+groups are anomalous in the same year, and for the same sex. This
+results in \DIFdelbegin \DIFdel{289 }\DIFdelend \DIFaddbegin \DIFadd{309 }\DIFaddend anomalies out of 31648 observations.
+Figure~\ref{fig-hampel_fr} shows these anomalies, which coincide with
+various wars and epidemics that have occurred over French history
+\DIFaddbegin \DIFadd{\mbox{%DIFAUXCMD
+\citep{Bourdelais1987, french_mortality}}\hskip0pt%DIFAUXCMD
+}\DIFaddend :
+
+\begin{itemize}
+\tightlist
+\item
+  1832, 1849: Cholera outbreaks
+\item
+  \DIFaddbegin \DIFadd{1855: Crimean War (males aged 20--25)
+}\item
+  \DIFaddend 1870: Franco--Prussian war
+\item
+  1871: Repression of the `Commune de Paris'
+\item
+  1914-\DIFaddbegin \DIFadd{-}\DIFaddend 1918 : World War I
+\item
+  1918\DIFaddbegin \DIFadd{--1919}\DIFaddend  : Spanish flu outbreak
+\item
+  1940\DIFaddbegin \DIFadd{, 1944}\DIFaddend : World War II
+\end{itemize}
+
+\DIFdelbegin \DIFdel{In addition, there appears to have been unusually high infant mortality
+in 1834, }\DIFdelend \DIFaddbegin \DIFadd{The empirical approximation gives almost the same result. With
+\(n\alpha\approx 292\), it is well within the guideline of
+Section~\ref{sec-empirical}. Using it instead of the GPD approximation,
+the same filtering rule gives 287 anomalies rather than 309, all of
+which are also found by the GPD approximation, and exactly the same
+years are identified. Supplementary material gives extreme value
+diagnostics for the GPD fit, and shows that the anomalous years are the
+same for thresholds between \(\beta=0.03\) }\DIFaddend and \DIFdelbegin \DIFdel{unusually high elderly mortality in
+1837. The causes of
+these is unknown. }\DIFdelend \DIFaddbegin \DIFadd{\(\beta=0.1\).
+}\DIFaddend 
+
+\DIFaddbegin \DIFadd{The theory in Sections \ref{sec-empirical} and \ref{sec-gpd} assumes
+independent observations, but these surprisals are dependent. Within
+each series, the median lag-one autocorrelation of the surprisals is
+0.21, and a surprisal above the 90\% quantile is followed by another in
+the next year with probability 0.25, rather than 0.1. The surprisals are
+also correlated across ages in the same year, most strongly in years of
+war and epidemic. This dependence does not change what is being
+estimated: \(p_i\) is a marginal tail probability, and for an
+approximately stationary sequence with weak serial dependence, the
+empirical distribution of the surprisals still estimates the marginal
+distribution consistently, and the threshold excesses still have an
+approximate GPD marginal distribution \mbox{%DIFAUXCMD
+\citep[Ch.
+5]{coles2001introduction}}\hskip0pt%DIFAUXCMD
+. It does reduce the precision. The effective
+sample size is smaller than \(n\), so the bound in
+Lemma~\ref{lem-confident} is optimistic, and the GPD fit treats the
+exceedances as independent and so understates the uncertainty of its
+parameters. Declustering or estimating the extremal index would be
+needed to model the clusters themselves, for example to estimate the
+probability of an anomalous year, but not to estimate \(p_i\). The
+filtering rule above makes use of the dependence across ages: a war or
+epidemic produces anomalies in many age groups in the same year, whereas
+false positives are scattered.
+}
+
+\DIFaddend \subsection{Test cricket not outs}\label{test-cricket-not-outs}
+
+Career batting data for all men \DIFdelbegin \DIFdel{and women }\DIFdelend to have played \DIFdelbegin \DIFdel{test cricket between 1834 }\DIFdelend \DIFaddbegin \DIFadd{Test cricket between 1877
+}\DIFaddend and 6 October 2025 were obtained from \citet{Rweird}. We will
+investigate if there are some batters who have an unusually high
+proportion of innings where they have not been dismissed, known as a
+``not out''. The data set contains results from \DIFdelbegin \DIFdel{97649 }\DIFdelend \DIFaddbegin \DIFadd{92646 }\DIFaddend innings, of which
+\DIFdelbegin \DIFdel{12695 }\DIFdelend \DIFaddbegin \DIFadd{11943 }\DIFaddend were not outs. So the overall proportion of not outs is
+\DIFdelbegin \DIFdel{\(12695/97649=0.130\)}\DIFdelend \DIFaddbegin \DIFadd{\(11943/92646=0.129\)}\DIFaddend .
+
+\DIFaddbegin \DIFadd{Batters who bat early in the batting order are more likely to be
+dismissed than those who bat last, but the data do not record batting
+position. However, the best batters tend to bat early, leaving the least
+skilled batters (usually specialist bowlers) to bat last. A measure of
+batting skill is the number of runs scored per innings (RPI), the
+uncensored batting average. (Unlike the conventional batting average,
+RPI is not directly affected by the number of not outs.)
+}\DIFaddend Figure~\ref{fig-notouts} shows the proportion of not outs for each
+batter \DIFdelbegin \DIFdel{as a function of the number of innings they played. The unusual
+patterns on the left of each plot }\DIFdelend \DIFaddbegin \DIFadd{against their RPI. The relationship is slightly U-shaped: weaker
+batters are disproportionately likely to be the ``last man standing'',
+while the very best batters are harder to dismiss. The horizontal
+patterns in the grey points }\DIFaddend are due to the discrete nature of the data\DIFdelbegin \DIFdel{--- both the number of not outs and the number of innings must be
+integers. There is some overplotting that occurs due to batters having
+the same numbers of not-outs and innings,
+which results in the higher
+color density of the corresponding plotted points. Batters who have
+played only a few innings tend to have a higher proportion of not outs
+on average, and a higher variance, than those who have played many
+innings}\DIFdelend \DIFaddbegin \DIFadd{,
+as batters with few innings can only have a small number of possible
+proportions}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{figure}[!htb]
+\DIFaddendFL 
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-notouts-1.pdf}}
+
+}
+
+\caption{\label{fig-notouts}Proportion of not outs for each batter as a
+function of \DIFdelbeginFL \DIFdelFL{the number of }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{their runs per }\DIFaddendFL innings\DIFdelbeginFL \DIFdelFL{they played}\DIFdelendFL . \DIFdelbeginFL \DIFdelFL{The blue line and
+associated 95\% confidence interval shows the probability of a batter
+not being dismissed as a function of the number of }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Batters with fewer than 20 }\DIFaddendFL innings
+\DIFdelbeginFL \DIFdelFL{they have
+played}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{are shown in grey}\DIFaddendFL .}
+
+\end{figure}%
+
+\DIFdelbegin \DIFdel{This suggests that we can }\DIFdelend \DIFaddbegin \DIFadd{The style of play and playing conditions have also changed considerably
+over almost 150 years of Test cricket. To account for these changes, and
+for the variation in batter skills, we }\DIFaddend construct a generalized additive
+model \citep{Wood2017gam} for the number of not outs \DIFdelbegin \DIFdel{for each batter }\DIFdelend as a function of
+\DIFdelbegin \DIFdel{the number of innings they played}\DIFdelend \DIFaddbegin \DIFadd{RPI and the year in which the batter started playing}\DIFaddend . It is natural to
+use a Binomial distribution with a logit link function: \DIFdelbegin \[\DIFdel{\text{NotOuts}\mid\text{Innings}\sim\text{Binomial}(n=\text{Innings},~p),}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \[\DIFadd{\text{NotOuts}\mid\text{RPI},\text{Start}\sim\text{Binomial}(n=\text{Innings},~q),}\]\DIFaddend  where \DIFdelbegin \DIFdel{\(p\) }\DIFdelend \DIFaddbegin \DIFadd{\(q\) }\DIFaddend denotes the probability of a batter not being dismissed
+in an innings, \DIFdelbegin \[\DIFdel{\log(p/(1-p))=g(\text{Innings}),}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \[\DIFadd{\log(q/(1-q))=g_1(\text{RPI})+g_2(\text{Start}),}\]\DIFaddend  and \DIFdelbegin \DIFdel{\(g()\) is a smooth function to be estimated
+nonparametrically }\DIFdelend \DIFaddbegin \DIFadd{\(g_1()\) and \(g_2()\) are smooth functions estimated
+nonparametrically using penalized regression splines in the mgcv package
+\mbox{%DIFAUXCMD
+\citep{mgcv}}\hskip0pt%DIFAUXCMD
+.
+}
+
+\begin{figure}[!htb]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-notouts-gam-1.pdf}}
+
+}
+
+\caption{\label{fig-notouts-gam}\DIFaddFL{Estimated smooth functions \(g_1\) and
+\(g_2\) in the model for not outs, with 95\% confidence intervals.}}
+
+\end{figure}%DIF > 
+
+\DIFadd{Figure~\ref{fig-notouts-gam} shows the estimated functions. The
+probability of a not out decreases as RPI increases to about 30, and
+then increases again for the very best batters, although the confidence
+interval is very wide above about 50 as there are few batters with RPI
+that high. The probability also increases with the year of debut until
+about 1975, and then decreases. This is likely due to the introduction
+of limited-overs cricket in the 1970s, after which batters in Test
+cricket became more aggressive}\DIFaddend .
+\DIFdelbegin \DIFdel{The resulting estimate, obtained from the mgcv package with penalized
+regression splines \mbox{%DIFAUXCMD
+\citep{mgcv}}\hskip0pt%DIFAUXCMD
+, is shown in blue in Figure~\ref{fig-notouts}.
+}\DIFdelend 
+
+Now we can use the fitted model to compute the surprisals from the
+Binomial distribution, and find the most anomalous batters. While the
+Binomial distribution is probably a good first approximation, it does
+assume that the probability of a batter being dismissed does not change
+over their career, which is an unlikely assumption as it does not allow
+for the development of skill, the value of experience, or the effect of
+aging. So we will use the GPD approximation to compute the surprisal
+probabilities. \DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The most anomalous batters are all ``tail-enders'' (i.e., not skilled
+batters ) who played for a long time (so they have many innings). Because
+they batted last, or nearly last, they are
+more likely to be not out at
+the end of the team's innings}\DIFdelend \DIFaddbegin \DIFadd{With \(\alpha=0.01\), 33 of the 3214 batters are
+flagged as anomalies; we discuss the two most anomalous}\DIFaddend .
+
+The largest surprisal is for \DIFdelbegin \DIFdel{English batter Jimmy Anderson, who has had 114 }\DIFdelend \DIFaddbegin \DIFadd{South African Shaun Pollock, who had 39 }\DIFaddend not
+outs in \DIFdelbegin \DIFdel{265 }\DIFdelend \DIFaddbegin \DIFadd{156 }\DIFaddend innings, which is much higher than the expected number of
+not outs of \DIFdelbegin \DIFdel{\(265\times 0.148=39.3\). This anomaly is also
+seen in Figure~\ref{fig-notouts}, as being somewhat unusual for that
+part of the data. Although Jimmy Anderson was not a great batter, he was
+good at defense, and was able to bat for a long time without being
+dismissed, leaving the other batter time to score runs}\DIFdelend \DIFaddbegin \DIFadd{\(156\times 0.091=14.1\). Pollock was a bowling
+all-rounder and a capable lower-order batter, who often built
+partnerships with the weakest batters}\DIFaddend .
+
+\DIFdelbegin \DIFdel{We have identified an anomaly that is not anomalous in the proportion of
+not-outs, or in the
+number of innings, and the difference between the
+actual proportion and the predicted proportion is not anomalous either
+compared to some of the other values. However, because }\DIFdelend \DIFaddbegin \DIFadd{The next most anomalous batter is New Zealander Trent Boult, a
+specialist bowler who batted last and showed an unusual flair for
+entertaining batting. He had 46 not outs in 94 innings, compared to the
+expected number of \(94\times 0.234=22.0\).
+}
+
+\DIFadd{Neither batter's proportion of not outs is exceptional by itself (16
+batters with at least 20 innings have a higher proportion than Boult),
+but they become anomalous once their RPI and year of debut are taken
+into account. Because }\DIFaddend we have used a statistical model, we have been
+able to account for the particular features of this data set, such as
+the discrete nature of the data, and the changing variance, to identify
+\DIFdelbegin \DIFdel{an observation that is }\DIFdelend \DIFaddbegin \DIFadd{observations that are }\DIFaddend anomalous in the context of the model.
+
+\DIFaddbegin \DIFadd{Here the choice of approximation makes almost no difference. With 3214
+batters, the empirical approximation gives the same ten most anomalous
+batters in the same order, and the probabilities for Pollock and Boult
+are 0.0003 and 0.0006, compared with 0.0003 and 0.0004 from the GPD
+approximation. The sample is large enough that \(n\alpha\) is not small,
+so the empirical approximation is already accurate.
+}
+
+\subsection{\DIFadd{Old Faithful eruptions}}\label{old-faithful-eruptions}
+
+\DIFadd{Our third application is to the Old Faithful geyser in Yellowstone
+National Park. The }\texttt{\DIFadd{oldfaithful}} \DIFadd{data set in the }\textbf{\DIFadd{weird}}
+\DIFadd{package \mbox{%DIFAUXCMD
+\citep{Rweird} }\hskip0pt%DIFAUXCMD
+contains the duration of each of 2097 eruptions
+between 2017 and 2023, along with the waiting time until the following
+eruption, both in seconds, compiled from observations recorded at
+GeyserTimes (}\url{https://geysertimes.org}\DIFadd{). The joint distribution of
+duration and waiting time is bimodal: there is a cluster of short
+eruptions followed by short waits, and a larger cluster of long
+eruptions followed by long waits, with a sparsely populated region
+between them. Observations in that region are inlying anomalies, and
+none of them would be found by a method that only looks for extreme
+values of each variable, or one that assumes a unimodal elliptical
+distribution.
+}
+
+\DIFadd{We model the density with a Gaussian mixture model fitted using the
+}\textbf{\DIFadd{mclust}} \DIFadd{package \mbox{%DIFAUXCMD
+\citep{mclust}}\hskip0pt%DIFAUXCMD
+, which selects the number of
+components by BIC, and use it to compute the surprisal of each eruption.
+We then estimate the surprisal probabilities using both the empirical
+and the GPD approximations (the latter fitted to the largest 10\% of
+surprisals), and flag eruptions with probability at most
+\(\alpha=0.01\). The fitted model is itself only an approximation to
+the data-generating process, and is estimated from data that include the
+anomalies, which is the situation the tail approximations are meant to
+handle.
+}
+
+\begin{figure}[!htb]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{surprisals_R1_files/figure-pdf/fig-oldfaithful-1.pdf}}
+
+}
+
+\caption{\label{fig-oldfaithful}\DIFaddFL{Old Faithful eruption durations and
+waiting times. Grey contours show the 50\%, 90\% and 99\% highest
+density regions of the fitted Gaussian mixture model. Eruptions with
+surprisal probability at most 0.01 are highlighted, according to whether
+they were flagged using the GPD approximation, the empirical
+approximation, or both.}}
+
+\end{figure}%DIF > 
+
+\DIFadd{Figure~\ref{fig-oldfaithful} shows the results. The GPD approximation
+flags 12 eruptions and the empirical approximation flags 20; all 12 of
+the former are also flagged by the latter. Some of the anomalies are
+extreme in at least one variable, such as the eruption apparently
+lasting one second, but several lie in the sparse region between the two
+clusters, and away from both of them. For example, the three eruptions
+of 170 to 180 seconds that were followed by waits of about an hour are
+not extreme in either variable on their own, but their combination falls
+in a region of very low density. The empirical approximation flags more
+observations, probably because its probabilities near the threshold are
+noisy, with only about 21 observations below \(\alpha=0.01\), whereas
+the GPD approximation smooths the tail of the surprisal distribution.
+The two approximations agree on the most anomalous eruptions.
+}
+
+\DIFaddend \section{Discussion}\label{sec-discussion}
+
+\DIFdelbegin \DIFdel{The surprisal-based framework provides a flexible and principled way to
+quantify how unusual an observation is under any specified
+distributional model . A key feature of
+our approach is that it remains
+effective even when the
+assumed distribution is misspecified.
+This
+stands in contrast to many traditional anomaly detection methods, where
+model misspecification in the tails can lead to severe distortions in anomaly scores. By converting the }\DIFdelend \DIFaddbegin \DIFadd{The surprisal of an observation measures how unusual it is under a
+specified distributional model, and our tail approximations remain
+accurate even when that model is mis-specified. Methods that compute
+anomaly scores directly from the assumed distribution do not have this
+property, as Figure~\ref{fig-expt1} shows. Converting a }\DIFaddend multivariate (or
+otherwise complex) \DIFdelbegin \DIFdel{modeling problem into the univariate problem of estimating the tail of
+the surprisal distribution , we simplify the problem to a domain where
+empirical and
+extreme‑value techniques can be easily applied}\DIFdelend \DIFaddbegin \DIFadd{problem into estimating the upper tail of a
+univariate surprisal distribution lets us use standard empirical and
+extreme-value methods}\DIFaddend .
+
+Our theoretical results make clear what kind of mis\DIFaddbegin \DIFadd{-}\DIFaddend specification can be
+tolerated. Anomalies are defined relative to regions of low density \DIFdelbegin \DIFdel{under }\DIFdelend \DIFaddbegin \DIFadd{of
+\(F\), but are identified using }\DIFaddend an assumed distribution
+\DIFdelbegin \DIFdel{\(F\)}\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{F}\)}\DIFaddend . For the empirical \DIFdelbegin \DIFdel{tail-probability
+estimator }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend to be reliable, the
+assumed model must correctly identify the \emph{locations} of these
+low-density regions, even if it does not accurately capture the
+\emph{shape} of the tail. Assumption~\ref{def-empirical_pis} formalizes
+this requirement: the true and fitted surprisals need only agree up to a
+strictly increasing transformation on the extreme tail. When this
+condition holds, Lemma~\ref{lem-confident} guarantees that the empirical
+surprisal probabilities form a valid uniform confidence band for the
+true tail probabilities on the upper tail. \DIFdelbegin \DIFdel{Remarkably, this }\DIFdelend \DIFaddbegin \DIFadd{This }\DIFaddend does not require
+\DIFdelbegin \DIFdel{\(F\)
+}\DIFdelend \DIFaddbegin \DIFadd{\(\widetilde{F}\) }\DIFaddend to have the correct tail behavior or even the correct
+distributional form, only the correct tail \emph{ordering}. When the
+condition fails, such as when the assumed model imposes symmetry where
+the data are skewed, or unimodality where the data are multimodal, the
+empirical \DIFdelbegin \DIFdel{estimator }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend no longer provides uniform guarantees. In
+practice, such gross mis-specifications should be identifiable through
+exploratory data analysis.
+
+The GPD \DIFdelbegin \DIFdel{approach }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend offers a complementary route to estimating
+surprisal tail probabilities. Our extreme-value results show that under
+broad \DIFdelbegin \DIFdel{conditions (sub‑Gaussian, sub‑exponential , or polynomial surprisal
+tails), the maximum surprisal converges to a
+distribution in the
+generalized extreme‑value family}\DIFdelend \DIFaddbegin \DIFadd{moment conditions on the surprisal (an exponential moment, or only
+a polynomial moment), together with mild regularity conditions, the
+excesses of the surprisal over a high threshold converge to a
+Generalized Pareto Distribution}\DIFaddend . These conditions encompass almost all
+common statistical models. Thus, the GPD approximation can be expected
+to \DIFdelbegin \DIFdel{provide robust tail estimates }\DIFdelend \DIFaddbegin \DIFadd{estimate the tail of the distribution of \(\widetilde{S}\) well }\DIFaddend even
+when the assumed distribution is only loosely connected to the true one.
+\DIFdelbegin \DIFdel{That is, }\DIFdelend \DIFaddbegin \DIFadd{As with the empirical approximation, these are also accurate estimates
+of the true tail probabilities \(p_i\) }\DIFaddend provided the \DIFdelbegin \DIFdel{chosen
+threshold is far enough into the tail that the tail orderings from the
+assumed distribution and the true
+distribution are the same beyond that
+point, the GPD approach should yield accurate tail probabilities.
+The
+situation is slightly different from that for the empirical approach, as
+the GPD is motivated by the asymptotic behavior of the surprisals, which
+means that if }\DIFdelend \DIFaddbegin \DIFadd{assumed and true
+distributions order the surprisals in the same way above the threshold.
+This depends on the assumed distribution rather than on the sample size.
+}
+
+\DIFadd{The GPD approximation also requires a threshold. We have used
+\(\beta=0.1\) throughout. In the bivariate Gamma experiment, the false
+anomaly rate at \(\alpha=0.01\) was almost the same for \(\beta\)
+between 0.05 and 0.2, but at \(\alpha=0.001\) a threshold as low as
+\(\beta=0.2\) led to too few anomalies when the assumed distribution
+was lighter-tailed than the data (see the supplementary material). So we
+suggest \(\beta=0.1\) as a default, with smaller values when }\DIFaddend \(n\) is
+large \DIFdelbegin \DIFdel{enough for this approximation to be
+accurate, then the tail ordering should also be correct above the
+threshold. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Threshold selection for the GPD remains an open methodological question;
+established techniques from the extreme‑value literature (such as stability plots or nearest‑order‑statistic heuristics) can be adapted to
+surprisal data, but a systematic study in this context }\DIFdelend \DIFaddbegin \DIFadd{and very small tail probabilities are of interest. The choice can
+be checked with standard peaks-over-threshold diagnostics such as mean
+residual life and parameter stability plots \mbox{%DIFAUXCMD
+\citep[Ch.
+4]{coles2001introduction}}\hskip0pt%DIFAUXCMD
+, which the supplementary material gives for
+each of our applications. A systematic study of threshold selection for
+surprisal data }\DIFaddend is a topic for future work.
+
+In practice, the choice between the empirical and GPD \DIFdelbegin \DIFdel{approaches }\DIFdelend \DIFaddbegin \DIFadd{approximations
+}\DIFaddend depends on the sample size, \(n\), and the desired level of
+significance, \(\alpha\). The empirical \DIFdelbegin \DIFdel{estimator }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend requires no tuning
+or model estimation, and provides finite-sample uniform error control,
+but it can be noisy when \(n\alpha\) is small\DIFaddbegin \DIFadd{; as discussed in
+Section~\ref{sec-empirical}, we suggest \(n\alpha\ge 10\) as a rough
+minimum}\DIFaddend . The GPD \DIFdelbegin \DIFdel{estimator }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend is most useful when \(n\alpha\) is small,
+as it can reduce variance and allow extrapolation beyond the observed
+maximum, but it requires choosing a threshold and fitting a parametric
+model to the tail, which introduces additional complexity and potential
+for mis-specification. \DIFaddbegin \DIFadd{For the GPD approximation, what matters is the
+number of exceedances, \(n\beta\), rather than \(n\alpha\). In the
+bivariate Gamma experiment, the false anomaly rate of the GPD
+approximation at \(\alpha=0.01\) was 0.013 with \(n\beta=10\)
+exceedances, but within 0.001 of the nominal rate once \(n\beta\ge 50\)
+(that is, \(n\ge 500\) with \(\beta=0.1\)), so we suggest
+\(n\beta\ge 50\) as a rough minimum. }\DIFaddend When the surprisal distribution
+exhibits discreteness, spikes, or other non-smooth features that one may
+not wish to smooth away with a parametric tail model, the empirical
+\DIFdelbegin \DIFdel{approach }\DIFdelend \DIFaddbegin \DIFadd{approximation }\DIFaddend may be preferable. \DIFdelbegin \DIFdel{In many
+cases, it may be advisable to use bothapproaches in tandem as a
+robustness check }\DIFdelend \DIFaddbegin \DIFadd{Often it is worth computing both, as a
+check on each other}\DIFaddend . While both approaches can be expected to perform
+well under moderate model mis\DIFaddbegin \DIFadd{-}\DIFaddend specification , neither approach is
+guaranteed if the mis\DIFaddbegin \DIFadd{-}\DIFaddend specification is severe enough that the tail
+orderings of the true and fitted distributions differ substantially.
+
+\DIFdelbegin \DIFdel{The surprisal framework also brings interpretability and scalability
+benefits. Surprisals provide a single, model-based measure of
+unlikeliness that applies equally to }\DIFdelend \DIFaddbegin \DIFadd{Surprisals are defined in the same way for }\DIFaddend discrete, continuous \DIFdelbegin \DIFdel{, }\DIFdelend and
+mixed distributions\DIFdelbegin \DIFdel{. This avoids the difficulties inherent in distance-based
+methods, especially in high-dimensional or highly skewedsettings.
+Computationally, the method is efficient}\DIFdelend \DIFaddbegin \DIFadd{, and need no notion of distance or centre, which is
+hard to define for skewed, multi-modal, or high-dimensional data. The
+method is also cheap to compute}\DIFaddend : surprisal computation is linear in the
+sample size, empirical tail estimation requires only sorting, and GPD
+fitting is fast even for very large datasets.
+
+\DIFdelbegin \DIFdel{In summary, the surprisal framework yields a robust, interpretable, and
+theoretically grounded approach to anomaly detection.
+By separating the specification of a working model from the estimation of }\DIFdelend \DIFaddbegin \DIFadd{Because anomalies are defined by low density rather than by distance
+from a centre, the framework finds inlying anomalies between the modes
+of a multimodal distribution as well as outlying anomalies in the tails.
+In the bimodal simulation in Section~\ref{sec-experiments}, the
+surprisal-based methods find most of the inlying anomalies while the
+local outlier factor, a standard density-based method, finds about half,
+and the Hampel identifier, a robust distance-based method, finds none.
+In the Old Faithful application, several eruptions are flagged because
+their combination of duration and waiting time falls between the two
+clusters, although neither value is extreme on its own. In both cases
+the Gaussian mixture was fitted to data that included the anomalies, and
+the empirical and GPD approximations still worked.
+}
+
+\DIFadd{Our theory assumes independent observations. With serially dependent
+data, such as the French mortality series, both approximations still
+estimate the marginal }\DIFaddend tail probabilities, \DIFaddbegin \DIFadd{but with less precision than
+the same number of independent observations would give, and anomalies
+tend to occur in clusters. Extending the finite-sample guarantee of
+Lemma~\ref{lem-confident} to dependent data, and using the extremal
+index to describe clusters of anomalies, are topics for future work.
+}
+
+\DIFadd{The surprisals depend on how the assumed distribution is estimated. If
+the data contain anomalies, a non-robust estimate can be distorted by
+them, inflating the density near the anomalies and so masking them.
+Robust estimation methods should therefore be used where possible, and
+the surprisal framework allows any estimate of \(\widetilde{F}\),
+including a robust one. For example, the French mortality application
+uses a running median and MAD to define the conditional distribution for
+this reason.
+}
+
+\DIFadd{The surprisal framework rests on a clear definition of an anomaly as an
+observation of low probability, and gives both finite-sample }\DIFaddend and
+\DIFdelbegin \DIFdel{by leveraging both empirical and extreme‑value
+methods , we achieve a flexible system that performs well even under
+substantial model misspecification. The applications demonstrate how
+these ideas can be used to detect meaningful anomalies in complex
+real-world data, while the theoretical results clarify when and
+why the approach succeeds}\DIFdelend \DIFaddbegin \DIFadd{extreme-value guarantees for the resulting anomaly scores, without
+requiring the model to be correct. The working model is used only to
+compute the surprisals; the tail probabilities are then estimated from
+the surprisals themselves, using either their empirical distribution or
+a fitted GPD. So the model must rank the observations correctly in the
+tail, but need not get their probabilities right. In the simulations and
+in all three applications this was enough. Using models that were at
+best approximations, the approach found the wars and epidemics in two
+centuries of French mortality data, the batters with unusually many not
+outs once their skill and era were taken into account, and the Old
+Faithful eruptions whose duration and waiting time are each unremarkable
+but rare in combination}\DIFaddend .
+
+Our methods are implemented in the \texttt{weird} R package
+\citep{Rweird}, which \DIFdelbegin \DIFdel{provides a user-friendly interface for computing
+surprisals and estimating }\DIFdelend \DIFaddbegin \DIFadd{computes surprisals and estimates their }\DIFaddend tail
+probabilities using both \DIFaddbegin \DIFadd{the }\DIFaddend empirical and GPD \DIFdelbegin \DIFdel{approaches}\DIFdelend \DIFaddbegin \DIFadd{approximations}\DIFaddend .
+
+\subsection*{Software and
+reproducibility}\label{software-and-reproducibility}
+\addcontentsline{toc}{subsection}{Software and reproducibility}
+
+All results presented here can be reproduced using the data and code
+available at \url{https://github.com/robjhyndman/Surprisal_Theory}. The
+analysis was conducted using R version \DIFdelbegin \DIFdel{4.5.2 }\DIFdelend \DIFaddbegin \DIFadd{4.6.1 }\DIFaddend \citep{R}, with the
+following R packages: weird \citep{Rweird}, tsibble \citep{Rtsibble},
+targets \citep{targets, targetspaper}, ggplot2
+\citep{ggplot2, ggplotbook}, and other tidyverse \citep{tidyverse}
+packages.
+
+\subsection*{Funding}\label{funding}
+\addcontentsline{toc}{subsection}{Funding}
+
+Both authors are funded by the Australian Research Council through
+Discovery Project DP250100702. Rob Hyndman is a member of the Australian
+Research Council Industrial Transformation Training Centre in
+Optimisation Technologies, Integrated Methodologies, and Applications
+(OPTIMA), Project ID IC200100009.
+
+\DIFaddbegin \subsection*{\DIFadd{Generative AI statement}}\label{generative-ai-statement}
+\addcontentsline{toc}{subsection}{\DIFadd{Generative AI statement}}
+
+\DIFadd{The authors used Claude Code (Anthropic), with the Claude Opus 5.5
+model, for copyediting to improve the clarity of the text, and for
+coding assistance to speed up writing the R code. The authors checked
+and revised all AI-assisted text and code, and take full responsibility
+for the content.
+}
+
+\DIFaddend \subsection*{References}\label{references}
+\addcontentsline{toc}{subsection}{References}
+
+\renewcommand{\bibsection}{}
+\bibliography{refs.bib}
+
+\newpage{}
+
+\appendix
+
+\section{\texorpdfstring{Proof of
+Lemma~\ref{lem-confident}}{Proof of Lemma~}}\label{proof-of-lem-confident}
+
+\begin{proof}
+Define \(\mathbb{P}_n(s)=n^{-1}\sum_{i=1}^{n}1[S_i\le s]\). \DIFdelbegin \DIFdel{For now, assume that, on the set \(s\ge s_\star\),
+\(\widehat{\mathbb{P}}_n(s)={\mathbb{P}}_n(s)\) almost surely. If this
+is satisfied, then }\begin{flalign*}
+\DIFdel{\operatorname{Pr}\left\{\sup _{s \ge s_\star}\left|\widehat{\mathbb{P}}_n(s)-G(s)\right|>\epsilon\right\}}&\DIFdel{=\operatorname{Pr}\left\{\sup _{s \ge s_\star}\left|\mathbb{P}_n(s)-G(s)\right|>\epsilon\right\}\nonumber}\\&\DIFdel{\le \operatorname{Pr}\left\{\sup _{s \in \mathbb{S}}\left|\mathbb{P}_n(s)-G(s)\right|>\epsilon\right\} \nonumber}\\&\DIFdel{=2 e^{-2 n \epsilon^2},%DIFDELCMD < \label{eq:result}%%%
+}\end{flalign*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Fix an index
+\(i\) with \(\widetilde{S}_i\geq s_{\star}\). For any \(j\), consider
+the two possibilities. If \(\widetilde{S}_j\geq s_{\star}\), strict
+monotonicity gives }\[\DIFadd{\widetilde{S}_j\leq\widetilde{S}_i\quad\Longleftrightarrow\quad h\left(\widetilde{S}_j\right)\leq h\left(\widetilde{S}_i\right)\quad\Longleftrightarrow\quad S_j\leq S_i.}\]\DIFaddend  \DIFdelbegin \DIFdel{where the last inequality follows from }\DIFdelend \DIFaddbegin \DIFadd{If \(\widetilde{S}_j<s_{\star}\), then both inequalities hold,
+because }\[\DIFadd{\widetilde{S}_j<s_{\star}\leq\widetilde{S}_i,\quad S_j\leq h\left(s_{\star}\right)\leq h\left(\widetilde{S}_i\right)=S_i.}\] \DIFadd{Consequently,
+\(1\left[\widetilde{S}_j\leq\widetilde{S}_i\right]=1\left[S_j\leq S_i\right]\)
+for every \(j\). Summing over \(j\) yields the exact identity }\[\DIFadd{\widehat{\mathbb{P}}_n(\widetilde{S}_i)=\mathbb{P}_n\left(S_i\right).}\] \DIFadd{Therefore, simultaneously for all eligible indices, }\[\DIFadd{\left|\widehat{\mathbb{P}}_n(\widetilde{S}_i)-G\left(S_i\right)\right|=\left|\mathbb{P}_n\left(S_i\right)-G\left(S_i\right)\right|\leq\sup_{s\in\mathbb{R}}\left|\mathbb{P}_n(s)-G(s)\right|.}\] \DIFadd{Take \(\epsilon=\sqrt{\log(2/\delta)/(2n)}\). From }\DIFaddend the
+Dvoretzky-Kiefer-Wolfowitz theorem, \DIFdelbegin \DIFdel{for every \(\epsilon>0\). Taking
+\(\epsilon=\sqrt{\log(2/\alpha)/(2n)}\), we see that }\begin{align*}\DIFdel{\Pr\left\{\sup_{s\in\mathbb{S}}|\mathbb{P}_n(s)-G(s)|>\epsilon\right\}}&\DIFdel{\le 2e^{-2n\epsilon^2}}\\&\DIFdel{=2e^{-2n\left(\frac{\log(2/\alpha)}{2n}\right)}}\\&\DIFdel{=2e^{-\log(2/\alpha)}}\\&\DIFdel{=\alpha.}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{align*}\DIFadd{\Pr\left\{\exists i\;:\;\;\widetilde{S}_i\ge s_\star,\;\left|\widehat{\mathbb{P}}_n(\widetilde{S}_i)-G\left(S_i\right)\right|>\epsilon\right\}}&\DIFadd{\le\Pr\left\{\sup_{s\in\mathbb{S}}|\mathbb{P}_n(s)-G(s)|>\epsilon\right\}}\\&\DIFadd{\le 2e^{-2n\epsilon^2}}\\&\DIFadd{=2e^{-2n\left(\frac{\log(2/\delta)}{2n}\right)}}\\&\DIFadd{=2e^{-\log(2/\delta)}}\\&\DIFadd{=\delta.}\end{align*}\DIFaddend  \DIFdelbegin \DIFdel{Hence, }\DIFdelend \DIFaddbegin \DIFadd{Re-arranging terms yields the stated inequality: for all
+\(\widetilde{S}_i\ge s_\star\), we have
+\(\widehat{\mathbb{P}}_n(\widetilde{S}_i)-\epsilon\le G(S_i)\le\widehat{\mathbb{P}}_n(\widetilde{S}_i)+\epsilon\)
+}\DIFaddend with probability at least \DIFdelbegin \DIFdel{\(1-\alpha\),
+\(\sup_{s\ge s_\star}|\widehat{\mathbb{P}}_n(s)-G(s)|\le\epsilon\).
+Fixing an \(s\ge s_\star\) and re-arranging terms yields the
+stated inequality }\[\DIFdel{\widehat{\mathbb{P}}_n(s)-\epsilon\le G(s)\le\widehat{\mathbb{P}}_n(s)+\epsilon.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{\(1-\delta\).
+}\end{proof}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{For the above argument to hold, it must be that, on the set
+\(s\ge s_\star\), \(\widehat{\mathbb{P}}_n(s)={\mathbb{P}}_n(s)\) almost
+surely. We now show that this is satisfied if and only if
+Assumption~\ref{def-empirical_pis} is satisfied. }\DIFdelend \DIFaddbegin \section{\texorpdfstring{Proof of
+Theorem~\ref{thm-gpd}}{Proof of Theorem~}}\label{proof-of-thm-gpd}
+\DIFaddend 
+
+\DIFdelbegin \textbf{\DIFdel{Case 1: \(\Rightarrow\)}}%DIFAUXCMD
+\DIFdel{. Take \(s\ge s_\star\). Consider the random variable \(1[S_i\le s]=1\) and note that, by Assumption
+Assumption~
+\ref{def-empirical_pis},
+  it must be that
+\(1[h(\widehat{S}_i)\le h(s)]=1[S_i\le s]\) almost surely. However,
+since \(h(\cdot)\) is strictly increasing, it has an inverse that is
+also strictly increasing, so that (almost surely)
+  }\[\DIFdel{1}[\DIFdel{h(\widehat{S}_i)\le h(s)}]\DIFdel{=1}[\DIFdel{\widehat{S}_i\le s}]\DIFdel{.}\]%DIFAUXCMD
+%DIFDELCMD <  %%%
+\DIFdel{Hence, for \(s\ge s_\star\), \(\widehat{\mathbb{P}}_n(s)={\mathbb{P}}_n(s)\) and \eqref{eq:result} is satisfied}\DIFdelend \DIFaddbegin \DIFadd{We first state and prove two lemmas.
+}
+
+\subsection{\DIFadd{Lemmas}}\label{lemmas}
+
+\DIFadd{In this section, \(S\) denotes a generic random variable satisfying the
+stated conditions; in Theorem~\ref{thm-gpd} it is the surprisal
+\(\widetilde{S}\). Let \(X=S-\mu\), and let
+\(\mathcal{X}=\text{supp}(X)\). In this appendix, redefine \(G\) as
+the distribution function of \(X\), define \(\bar{G}=1-G\). Define
+the sequence \(b_n\) by the relation \(\bar{G}(b_n)=1/n\), for all
+\(n\) large enough, and let \(a_n=1/\{n\cdot g(b_n)\}>0\), where
+\(g\) denotes the density of \(G\). Define
+\(M_n=\max\{S_1-\mu,\dots,S_n-\mu\}\). We maintain the following
+regularity conditions on \(X\)}\DIFaddend .
+
+\DIFdelbegin \textbf{\DIFdel{Case 2: \(\Leftarrow\)}}%DIFAUXCMD
+\DIFdel{.
+Now, assume that
+\(\widehat{\mathbb{P}}_n(s)={\mathbb{P}}_n(s)\) for all \(s\ge s_\star\). Then, the sets }\[\DIFdel{\mathbb{S}:=\{S_1,\dots,S_n:S_i>s_\star\}\text{ and }\widehat{\mathbb{S}}:=\{\widehat{S}_1,\dots,\widehat{S}_n:\widehat{S}_i>s_\star\}}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{definition}[Regularity
+Condition]\protect\hypertarget{def-regular}{}\label{def-regular}
+
+\DIFadd{~
+}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  \DIFadd{For some \(t_0<x_+:=\sup\{x\in\mathcal{X}:G(x)<1\}=\infty\),
+  \(G\) is absolutely continuous on \((t_0,x_+)\) with a strictly
+  positive and continuously differentiable density \(g\). (ii)
+  \(\bar{G}(t)\rightarrow 0\) as \(t\rightarrow x_+\). (iii) The
+  reciprocal hazard function \(r(t)=\bar{G}(t)/g(t)\) satisfies }\[\DIFadd{\lim_{t\uparrow x_+}\frac{d}{dt}r(t)=\xi\in\mathbb{R}.}\]\DIFaddend 
+\DIFdelbegin \DIFdel{must satisfy \(|\mathbb{S}|=|\widehat{\mathbb{S}}|\), since
+\(\widehat{\mathbb{P}}_n(s)={\mathbb{P}}_n(s)\). Thus, the values in
+\(\widehat{\mathbb{S}}\) and \(\mathbb{S}\) must be the same up to a
+re-ordering of elements. Hence, there exists a bijection such that
+\(S_i=h(\widehat{S}_i)\) for all \(s>s_\star\).
+}%DIFDELCMD < \end{proof}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \end{enumerate}
+\DIFaddend 
+
+\DIFdelbegin \section{%DIFDELCMD < \texorpdfstring{Proof of
+%DIFDELCMD < Theorem~\ref{thm-three_types}}{Proof of Theorem~}%%%
+}%DIFAUXCMD
+\addtocounter{section}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{proof-of-thm-three_types}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \end{definition}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{We prove each of the three cases in turn.
+}\DIFdelend \DIFaddbegin \DIFadd{Define }\[\DIFadd{G_\xi(x):=\begin{cases}\exp\{-(1+\xi x)^{-1/\xi}\},\quad\xi\ne 0,\quad1+\xi x>0,\\\exp\{-e^{-x}\},\quad\xi=0\end{cases}.}\]
+\DIFaddend 
+
+\DIFdelbegin \subsection{%DIFDELCMD < \texorpdfstring{\(S\) has sub-Gaussian
+%DIFDELCMD < tails}{S has sub-Gaussian tails}%%%
+}%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{s-has-sub-gaussian-tails}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \begin{lemma}[]\DIFdelbegin %DIFDELCMD < \protect\hypertarget{lem-bounds}{}\label{lem-bounds}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \protect\hypertarget{lem-GEVconv}{}\label{lem-GEVconv}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{Suppose \(\bm{y}_1,\dots,\bm{y}_n\) are iid from a density \(f\), and
+let \(M_n=\max\{s_1,\dots,s_n\}\) where \(s_i=-\log f(\bm{y}_i)\). If \(S=-\log f(\bm{Y})\in\mathbb{R}\), and satisfies, for all
+\(\lambda\in\mathbb{R}\), and some \(\nu>0\), }\[\DIFdel{\E\exp\{\lambda(S-\E[S])\}\le\exp\{\lambda^2\nu^2/2\},}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Let Assumption~\ref{def-regular} be satisfied. If
+Assumption~\ref{def-bounded} is satisfied then, for every
+\(x\in\mathbb{R}\), }\[\DIFadd{\Pr\left(\frac{M_n-b_n}{a_n}\le x\right)\longrightarrow G_0(x).}\]\DIFaddend  \DIFdelbegin \DIFdel{then, for \(s\in\mathbb{R}_+\), }\[\DIFdel{\Pr\{M_n-\E[S]\ge s\}\le 1-\left(1-e^{-\frac{1}{2}s^2/\nu^2}\right)^n.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{If instead Assumption~\ref{def-poly} is satisfied, then }\[\DIFadd{\Pr\left(\frac{M_n-b_n}{a_n}\le x\right)\longrightarrow G_\xi(x),\quad 0\le\xi\le 1/q.}\]\DIFaddend 
+
+\end{lemma}
+
+\DIFdelbegin %DIFDELCMD < \begin{proof}
+%DIFDELCMD < %%%
+\DIFdel{For any \(\lambda>0\),
+}\begin{align*}\DIFdel{\Pr\{S\ge s\}=\Pr\left\{e^{\lambda(S-\E[S])}\ge e^{\lambda(s-\E[S])}\right\}}&\DIFdel{\le e^{-\lambda(s-\mu)}\E e^{\lambda(S-\mu)}}\\&\DIFdel{\le e^{-\lambda(s-\mu)}e^{\lambda^2\nu^2/2}.}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{proof}
+\DIFadd{The proof proceeds in four steps.
+}
+
+\textbf{\DIFadd{Step 1: Upper tail threshold.}} \DIFadd{For \(T>\max(t_0,0)\) and
+\(t\ge T\), the fundamental theorem of calculus gives }\[\DIFadd{\frac{r(t)}{t}-\xi=\frac{r(T)-\xi T}{t}+\frac{1}{t}\int_T^t\{r'(u)-\xi\}\,du.}\]\DIFaddend  \DIFdelbegin \DIFdel{Now, we can maximize the right-hand side of the above bound
+in \(\lambda\), which yields the optimal value
+\(\lambda=(s-\mu)/\{M^2\}\). Plugging this in
+we have the bound }\[\DIFdel{\Pr\{S\ge s\}\le e^{-\frac{1}{2}(s-\mu)^2/\nu^2}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Given \(\varepsilon>0\), choose \(T\) so that
+\(|r'(u)-\xi|\le\varepsilon\) for all \(u\ge T\). The absolute value of
+the integral term is then at most \(\varepsilon(t-T)/t\), and the first
+term tends to zero. Since \(\varepsilon\) is arbitrary, }\begin{equation}\DIFadd{\frac{r(t)}{t}\longrightarrow\xi.\label{eq:scale-order}}\end{equation}\DIFaddend  \DIFdelbegin \DIFdel{The stated result now follows by noting that }\begin{align*}\DIFdel{\Pr\left(M_n-\E[S]\ge s\right)=1-\Pr\{M_n\le s\}}&\DIFdel{=1-\Pr\{S\le s\}^n}\\&\DIFdel{=1-(1-\Pr\{S\ge s\})^n}\\&\DIFdel{\le 1-\left(1-e^{-\frac{1}{2}s^2/\nu^2}\right)^n.}\end{align*}%DIFAUXCMD
+%DIFDELCMD < \end{proof}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{As \(r(t)>0\) and \(t>0\) for all sufficiently large
+\(t\), this implies \(\xi\ge0\).
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{corollary}[]\protect\hypertarget{cor-one}{}\label{cor-one}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{If Assumption~\ref{def-bounded} is satisfied, then, for }\DIFdelend \DIFaddbegin \DIFadd{Fix \(x\in\mathbb R\) such that \(1+\xi x>0\); when \(\xi=0\), this
+permits every real \(x\). Define }\[\DIFadd{J_x=}[\DIFadd{\min(0,x),\max(0,x)}]\DIFadd{,\qquad c_x=\min_{v\in J_x}(1+\xi v)=\min(1,1+\xi x)>0.}\] \DIFadd{By \eqref{eq:scale-order}, }\[\DIFadd{\sup_{v\in J_x}\left|\frac{t+r(t)v}{t}-(1+\xi v)\right|\le|x|\left|\frac{r(t)}{t}-\xi\right|\longrightarrow0.}\] \DIFadd{Consequently, for }\DIFaddend all \DIFdelbegin \DIFdel{\(s>0\), }\[\DIFdel{\Pr\Big(|M_n-\E[S]|\ge\sqrt{2\nu^2s}+\sqrt{2\nu^2\log(2n)}\Big)\le e^{-s}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{sufficiently large \(t\), }\begin{equation}\DIFadd{\inf_{v\in J_x}\{t+r(t)v\}\ge\frac{c_x}{2}t\longrightarrow\infty.\label{eq:moving-interval}}\end{equation}\DIFaddend  \DIFaddbegin \DIFadd{Thus the entire interval between \(t\) and \(t+r(t)x\)
+eventually lies in \((t_0,\infty)\), and its smallest point tends to
+infinity. This permits the use of Assumption~\ref{def-regular}(iii)
+uniformly along that interval, including when \(x<0\).
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \end{corollary}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Step 2: Tail ratio.}} \DIFadd{Set }\[\DIFadd{\eta_t=\sup_{w\in J_x}|r'(t+r(t)w)-\xi|.}\] \DIFadd{Assumption~\ref{def-regular}(iii) and equation
+\eqref{eq:moving-interval} imply \(\eta_t\to0\). For every \(v\in J_x\),
+the fundamental theorem of calculus gives }\[\DIFadd{\frac{r(t+r(t)v)}{r(t)}=1+\int_0^v r'(t+r(t)w)\,dw.}\] \DIFadd{All integrals with a negative upper limit are interpreted as oriented
+integrals. Hence }\begin{equation}\DIFadd{\sup_{v\in J_x}\left|\frac{r(t+r(t)v)}{r(t)}-(1+\xi v)\right|\le|x|\eta_t\longrightarrow0.\label{eq:local-scale}}\end{equation} \DIFadd{Since \(1+\xi v\ge c_x>0\) on \(J_x\), the ratios on the
+left are eventually bounded below by \(c_x/2\). Taking reciprocals in
+\eqref{eq:local-scale} is therefore valid uniformly on \(J_x\), yielding
+}\begin{equation}\DIFadd{\sup_{v\in J_x}\left|\frac{r(t)}{r(t+r(t)v)}-\frac{1}{1+\xi v}\right|\longrightarrow0.\label{eq:reciprocal-scale}}\end{equation}
+\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{proof}
+%DIFDELCMD < %%%
+\DIFdel{This follows directly from the union bound: }\begin{align*}\DIFdel{\Pr\Big(|M_n|\ge\sqrt{2\nu^2s}+\sqrt{2\nu^2\log(n)}\Big)}&\DIFdel{\le n\Pr\Big\{|S|\ge\sqrt{2}\nu^2s+\sqrt{2\nu^2\log(n)}\Big\}}\\&\DIFdel{\le 2n e^{-[\sqrt{2\nu^2s}+\sqrt{2\nu^2\log(n)}]^2/(2\nu^2)}}\\&\DIFdel{=2n e^{-\frac{1}{2\nu^2}(2s\nu^2)-\frac{2\nu^2\log(2n)}{2\nu^2}-\frac{\sqrt{2\nu^2s}\sqrt{2\nu^2\log(2n)}}{2\nu^2}}}\\&\DIFdel{\le e^{-\sqrt{\log(2n)s}-s}}\\&\DIFdel{\le e^{-s}}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{On \((t_0,\infty)\), positivity of \(\overline G\) and \(g\) gives }\[\DIFadd{\frac{d}{dt}\log\overline G(t)=-\frac{g(t)}{\overline G(t)}=-\frac{1}{r(t)}.}\]\DIFaddend  \DIFdelbegin \DIFdel{The first result follows from the
+iid assumption on \(S\)
+and the union bound, while the second from the assumption that \(S\) is sub-Gaussian. The remaining inequalities follow from reorganizing terms.
+}%DIFDELCMD < \end{proof}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{Thus, for any \(u,v>t_0\), }\begin{equation}\DIFadd{\log\frac{\overline G(v)}{\overline G(u)}=-\int_u^v\frac{dw}{r(w)}.\label{eq:hazard-integral}}\end{equation} \DIFadd{We now evaluate this integral with endpoints \(t\) and
+\(t+r(t)x\). These endpoints and the interval between them are valid by
+\eqref{eq:moving-interval}. Substituting \(u=t+r(t)v\) and using the
+uniform convergence in \eqref{eq:reciprocal-scale} on the fixed interval
+\(J_x\) gives }\[\DIFadd{\begin{aligned}\log\frac{\overline G(t+r(t)x)}{\overline G(t)}&=-\int_t^{t+r(t)x}\frac{du}{r(u)}\\&=-\int_0^x\frac{r(t)}{r(t+r(t)v)}\,dv\\&\longrightarrow-\int_0^x\frac{dv}{1+\xi v}\\&=\begin{cases}-\xi^{-1}\log(1+\xi x),&\xi>0,\\-x,&\xi=0.\end{cases}\end{aligned}}\] \DIFadd{In particular, the absolute difference between the two integrals over
+\([0,x]\) is bounded by \(|x|\) times the supremum in
+\eqref{eq:reciprocal-scale}. Exponentiating proves }\begin{equation}\DIFadd{\frac{\overline G(t+r(t)x)}{\overline G(t)}\longrightarrow\tau_\xi(x):=\begin{cases}(1+\xi x)^{-1/\xi},&\xi>0,\\e^{-x},&\xi=0,\end{cases}\qquad 1+\xi x>0.\label{eq:tail-ratio}}\end{equation}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{Corollary~\ref{cor-one} is
+useful as it clarifies that if the surprisal
+is sub-Gaussian,
+then the maximal surprisal will follow a reversed
+Weibull distribution, and
+thus is within the class of extreme value
+distributions. }\DIFdelend \DIFaddbegin \textbf{\DIFadd{Step 3: Convert the tail ratio.}} \DIFadd{The function \(\overline G\) is
+continuous and strictly decreasing on \((t_0,\infty)\), and tends to
+zero as \(t\to\infty\). It is strictly positive at every finite \(t\),
+because \(x_+=\infty\). Therefore \(\overline G(b_n)=1/n\) has a unique
+solution in \((t_0,\infty)\) for all sufficiently large \(n\), and
+\(b_n\to\infty\). With \(a_n=r(b_n)\), equation \eqref{eq:tail-ratio}
+gives }\begin{equation}\DIFadd{n\overline G(b_n+a_nx)=\frac{\overline G(b_n+r(b_n)x)}{\overline G(b_n)}\longrightarrow\tau_\xi(x),\qquad 1+\xi x>0.\label{eq:normalized-tail}}\end{equation} \DIFadd{Write \(q_n=\overline G(b_n+a_nx)\). Then \(q_n\to0\) and
+\(nq_n\to\tau_\xi(x)\), so }\[\DIFadd{n\log(1-q_n)=-nq_n\{1+o(1)\}\longrightarrow-\tau_\xi(x).}\] \DIFadd{Independence now yields }\[\DIFadd{\Pr\left(\frac{M_n-b_n}{a_n}\le x\right)=G(b_n+a_nx)^n=(1-q_n)^n\longrightarrow\exp\{-\tau_\xi(x)\}=G_\xi(x).}\]
+\DIFaddend 
+
+\DIFdelbegin \subsection{%DIFDELCMD < \texorpdfstring{\(S\) has an exponential
+%DIFDELCMD < moment}{S has an exponential moment}%%%
+}%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{s-has-an-exponential-moment}
+%DIFDELCMD < 
+
+%DIFDELCMD < \begin{lemma}[]\protect\hypertarget{lem-bounds_sub}{}\label{lem-bounds_sub}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Suppose \(\bm{y}_1,\dots,\bm{y}_n\) are iid from a density \(f\), }\DIFdelend \DIFaddbegin \DIFadd{If \(\xi=0\), this proves the first part of the result for every
+\(x\in\mathbb R\). If \(\xi>0\) }\DIFaddend and \DIFdelbegin \DIFdel{let \(M_n=\max\{s_1,\dots,s_n\}\) where \(s_i=-\log f(\bm{y}_i)\). If Assumption~\ref{def-subbounded} is satisfied, then , for \(s\in\mathbb{R}_+\), }\[\DIFdel{\Pr\left(M_n-\E[S]\ge s\right)\le 1-\begin{cases}(1-e^{-\frac{1}{2}s^2/\nu^2})^n&\text{ if }0\le s\le\nu^2/b\\(1-e^{-s/2b})^n&\text{ if }s>\nu^2/b\end{cases}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{\(x\le-1/\xi\), then for every
+\(z>-1/\xi\), monotonicity gives }\[\DIFadd{0\le\limsup_{n\to\infty}\Pr\left(\frac{M_n-b_n}{a_n}\le x\right)\le G_\xi(z).}\]\DIFaddend  \DIFaddbegin \DIFadd{Letting \(z\downarrow-1/\xi\) makes the right-hand side tend to
+zero. Thus the result also holds at and below the lower support
+boundary.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \end{lemma}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \textbf{\DIFadd{Step 4: Moment Implications.}} \DIFadd{For every \(q>0\), Tonelli's
+theorem gives the tail-integral identity }\begin{equation}\DIFadd{\mathbb E}[\DIFadd{X_+^q}]\DIFadd{=q\int_0^\infty t^{q-1}\overline G(t)\,dt,\label{eq:tail-moments}}\end{equation} \DIFadd{with equality also when the expectation is infinite, and
+where \(X_+=\max(X,0)\).
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{proof}
+%DIFDELCMD < %%%
+\DIFdel{The result follows a similar argument as for Lemma~\ref{lem-bounds}, up
+until we maximize the tail bound.
+In particular}\DIFdelend \DIFaddbegin \DIFadd{Suppose first that \(\xi>0\). By \eqref{eq:scale-order}}\DIFaddend , for any
+\DIFdelbegin \DIFdel{\(\lambda>0\),
+}\begin{align*}\DIFdel{\Pr\left\{S-\E[S]\ge s\right\}=\Pr\left\{e^{\lambda(S-\E[S])}\ge e^{\lambda s}\right\}}&\DIFdel{\le e^{-\lambda s}\E e^{\lambda(S-\E[S])}}\\&\DIFdel{\le e^{-\lambda s}e^{\lambda^2\nu^2/2}.}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{\(\varepsilon\in(0,\xi)\) there is a \(T>\max(t_0,0)\) such that }\[\DIFadd{(\xi-\varepsilon)t\le r(t)\le(\xi+\varepsilon)t,\qquad t\ge T.}\]\DIFaddend  \DIFdelbegin \DIFdel{Now, we must consider a constrained optimization to ensure
+the right-hand side exists. In particular, we know from the proof of
+Lemma~\ref{lem-bounds} that the unconstrained optimum is \(\lambda=s/\nu^2\), which corresponds to the constrained optimum on the
+set \(0\le t<\nu^2/b\).
+However, when \(s\ge\nu^2/b\), the maximum is achieved at \(\lambda=1/b\), and putting this together yields }\[\DIFdel{\Pr\left\{S-\E[S]\ge s\right\}\le\begin{cases}e^{-\frac{1}{2}s^2/\nu^2}&\text{ if }0\le s\le\nu^2/b;\\e^{-s/2b}&\text{ if }s>\nu^2/b.\end{cases}}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Taking reciprocals and integrating gives }\[\DIFadd{\frac{\log(t/T)}{\xi+\varepsilon}\le\int_T^t\frac{du}{r(u)}\le\frac{\log(t/T)}{\xi-\varepsilon}.}\]\DIFaddend  \DIFdelbegin \DIFdel{The stated result again follows by noting that }\begin{align*}\DIFdel{\Pr\left\{M_n-\E[S]\ge s\right\}}&\DIFdel{=1-\Pr\left\{M_n\le s\right\}}\\&\DIFdel{=1-\Pr\left\{S\le s\right\}^n}\\&\DIFdel{\le 1-\begin{cases}(1-e^{-\frac{1}{2}s^2/\nu^2})^n&\text{ if }0\le s\le\nu^2/b;\\(1-e^{-s/2b})^n&\text{ if }s>\nu^2/b.\end{cases}}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Using \eqref{eq:hazard-integral}, we obtain }\begin{equation}\DIFadd{\overline G(T)(t/T)^{-1/(\xi-\varepsilon)}\le\overline G(t)\le\overline G(T)(t/T)^{-1/(\xi+\varepsilon)},\qquad t\ge T.\label{eq:power-bounds}}\end{equation}\DIFaddend  \DIFdelbegin %DIFDELCMD < \end{proof}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{If \(q<1/\xi\), choose \(\varepsilon>0\) sufficiently
+small that \(q<1/(\xi+\varepsilon)\). The upper bound in
+\eqref{eq:power-bounds} then makes the tail integral in
+\eqref{eq:tail-moments} finite. If \(q>1/\xi\), choose \(\varepsilon>0\)
+sufficiently small that \(q>1/(\xi-\varepsilon)\). The lower bound makes
+that integral infinite. The integral over \([0,T]\) is always at most
+\(T^q\). Consequently, }\begin{equation}\DIFadd{\begin{cases}\mathbb E[X_+^q]<\infty,&0<q<1/\xi,\\\mathbb E[X_+^q]=\infty,&q>1/\xi.\end{cases}\label{eq:moment-index}}\end{equation} \DIFadd{These conclusions impose no restriction on whether the
+moment of order exactly \(1/\xi\) is finite.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{Results similar to Lemma~\ref{lem-bounds_sub} also hold for
+\(\Pr\left\{M_n-\E[S]\le s\right\}\), and for \(\Pr\left\{|M_n-\E[S]|\ge s\right\}\) with an additional factor of
+\(2\), i.e., }\[\DIFdel{\Pr\left\{|M_n-\E[S]|\ge s\right\}\le 1-\begin{cases}(1-2e^{-\frac{1}{2}s^2/\nu^2})^n&\text{ if }0\le s\le\nu^2/b\\(1-2e^{-s/2b})^n&\text{ if }s>\nu^2/b.\end{cases}}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Suppose next that \(\xi=0\). Equation \eqref{eq:scale-order} gives
+\(r(t)=o(t)\). For any \(A>0\), choose \(T>\max(t_0,0)\) sufficiently
+large that \(r(t)\le t/A\) for \(t\ge T\). Equation
+\eqref{eq:hazard-integral} then implies }\[\DIFadd{\overline G(t)=\overline G(T)\exp\left\{-\int_T^t\frac{du}{r(u)}\right\}\le\overline G(T)(t/T)^{-A},\qquad t\ge T.}\]\DIFaddend  \DIFaddbegin \DIFadd{For each \(q>0\), taking \(A>q\) in \eqref{eq:tail-moments} proves
+}\begin{equation}\DIFadd{\mathbb E}[\DIFadd{X_+^q}]\DIFadd{<\infty\qquad\text{for every }q>0\quad\text{when }\xi=0.\label{eq:gumbel-moments}}\end{equation}
+\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{corollary}[]\protect\hypertarget{cor-two}{}\label{cor-two}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{Under Assumption~\ref{def-bounded}, }\[\DIFadd{\mathbb E}[\DIFadd{e^{\lambda X_+}}]\DIFadd{\le 1+\mathbb E}[\DIFadd{e^{\lambda X}}]\DIFadd{<\infty.}\] \DIFadd{For every \(q>0\), the function \(u^q e^{-\lambda u}\) is bounded on
+\([0,\infty)\), so every positive-part moment is finite. Equation
+\eqref{eq:moment-index} therefore excludes \(\xi>0\). Together with
+\(\xi\ge0\), this gives \(\xi=0\).
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{Under Assumption~\ref{def-subbounded}, for \(s>\nu^2/b\), as
+\(n\rightarrow\infty\) }\[\DIFdel{\Pr\left(|M_n-\E[S]|\ge(2b)s+(2b)\log(2n)\right)\le 1-e^{-e^{-s}}+o(1/n).}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Under Assumption~\ref{def-poly}, if \(\xi>0\), equation
+\eqref{eq:moment-index} requires \(q\le1/\xi\), or \(\xi\le1/q\). The
+same upper bound holds when \(\xi=0\). If additionally
+\(\mathbb E[X_+^r]=\infty\) for some \(r>q\), equation
+\eqref{eq:gumbel-moments} excludes \(\xi=0\). Equation
+\eqref{eq:moment-index} then requires \(r\ge1/\xi\), which gives
+\(\xi\ge1/r\).
+}
+
+\DIFadd{Let \(p_*:=\sup\{q>0:\E\max(X,0)^q<\infty\}\). Equation
+\eqref{eq:gumbel-moments} gives \(p_*=\infty\) when \(\xi=0\), whereas
+\eqref{eq:moment-index} gives \(p_*=1/\xi>0\) when \(\xi>0\), regardless
+of the finiteness of the boundary moment. Thus a finite moment index
+satisfies \(\xi=1/p_*\).
+}\end{proof}
+
+\DIFadd{Recall, for \(y\ge 0\), }\[\DIFadd{H_{\xi}(y):=\begin{cases}1-(1+\xi y)^{-1/\xi},&\xi\neq 0,\quad 1+\xi y>0\\1-e^{-y},&\xi=0,\end{cases}}\]\DIFaddend  \DIFaddbegin \DIFadd{and \(H_{\xi}(y)=1\) for \(y\geq-1/\xi\) when \(\xi<0\).
+Recall that \(X=S-\mu\). Theorem~\ref{thm-gpd} in the main text
+follows from the following Lemma.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \end{corollary}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \begin{lemma}[]\protect\hypertarget{lem-GPDconv}{}\label{lem-GPDconv}
+\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{proof}
+%DIFDELCMD < %%%
+\DIFdel{Apply Assumption~\ref{def-subbounded} to see that }\begin{align*}\DIFdel{\Pr\left(|M_n-\E[S]|\ge(2b)s+(2b)\log(2n)\right)}&\DIFdel{\le 1-\left\{1-2e^{-[2bs+2b\log(2n)]/2b}\right\}^n}\\&\DIFdel{=1-\big(1-e^{-s}/n\big)^n}\\&\DIFdel{=1-e^{-e^{-s}}-\left[\big(1-e^{-s}/n\big)^n-e^{e^{-s}}\right].}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Let Assumption~\ref{def-regular} be satisfied. If
+Assumption~\ref{def-bounded} is satisfied, then }\[\DIFadd{\Pr\left(\frac{X-b_n}{a_n}>y\big{|}X>b_n\right)\longrightarrow e^{-y}.}\]\DIFaddend  \DIFdelbegin \DIFdel{The result now follows by noting that, for all \(s>0\), }\[\DIFdel{\left[\big(1-e^{-s}/n\big)^n-e^{-e^{-s}}\right]=o(1)\le 0.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{If Assumption~\ref{def-poly} is satisfied, then }\[\DIFadd{\Pr\left(\frac{X-b_n}{a_n}>y\big{|}X>b_n\right)\longrightarrow(1+\xi y)^{-1/\xi},\quad(1+\xi y)>0.}\]\DIFaddend 
+\DIFdelbegin %DIFDELCMD < \end{proof}
+%DIFDELCMD < %%%
+\DIFdelend 
+
+\DIFdelbegin \DIFdel{Corollary~\ref{cor-two} is useful as it shows that if the surprisal has
+a sub-exponential tail, then the resulting maximum surprisal tail
+probability converges to
+that of an extreme value distribution.
+In
+particular}\DIFdelend \DIFaddbegin \end{lemma}
+
+\begin{proof}
+\DIFadd{We prove a general form of the result and then specialize the result to
+the assumed moment conditions.
+}
+
+\DIFadd{Recall \(G(s)=\Pr(X\le s)\). From Lemma~\ref{lem-GEVconv} and
+independence}\DIFaddend , we have that \DIFdelbegin \DIFdel{Corollary~\ref{cor-two} implies }\[\DIFdel{\sup_{s:s>\nu^2/b}\left|\Pr\Big\{|M_n-\mu|\ge\big[2bs+2b\log(2n)\big]\Big\}-\big(1-e^{e^{-s}}\big)\right|=o(1).}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{\(G(b_n+a_nx)^{n}\rightarrow G_\xi(x)\) for
+any \(x\) such that \(1+\xi x>0\). Let \(\bar{G}=1-G\). However,
+}\begin{flalign}
+\DIFadd{\label{eq:conv1}
+n\bar{G}(b_n+a_n x)\rightarrow -\log G_\xi(x),
+}\end{flalign}\DIFaddend  \DIFdelbegin \DIFdel{To see that this implies that \(M_n-\E[S]\),
+appropriately
+standardized, converges to an extreme value distribution, we first
+recall that }\[\DIFdel{\Pr\{X_n>x\}-\Pr\{X>x\}=1-\Pr\{X_n\le x\}-\left[1-\Pr\{X\le x\}\right]=\Pr\{X\le x\}-\Pr\{X_n\le x\}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{since \(\log(1-t)\sim-t\) for \(t\downarrow0\) and
+sufficiently small, and since
+\(\bar{G}(b_n+a_nx)=\Pr(X>b_n+a_n x)\rightarrow0\) as
+\(n\rightarrow\infty\). Let \(\tau_\xi(x):=-\log G_\xi(x)\).
+}
+
+\DIFadd{For given \(u<x_+\), but sufficiently close, let
+\(m(u)=\lfloor 1/\bar{G}(u)\rfloor\). The result of
+Lemma~\ref{lem-GEVconv} excludes the case where an atom at a finite
+upper endpoint exists; hence, as \(u\uparrow x_+\),
+}\begin{flalign}\DIFadd{\label{eq:gpd1}
+ \bar{G}(u)\rightarrow0,\quad m(u)\rightarrow\infty,\quad m(u)\bar{G}(u)\rightarrow1.
+}\end{flalign}\DIFaddend 
+\DIFdelbegin \DIFdel{Hence,
+}\[\DIFdel{\sup_{x\in\mathbb{X}}|\Pr\{X_n\le x\}-\Pr\{X\le x\}|=\sup_{x\in\mathbb{X}}|\Pr\{X_n>x\}-\Pr\{X>x\}|,}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin 
+
+\DIFadd{We now show that, }\[\DIFadd{z(u)=\frac{u-b_{m(u)}}{a_{m(u)}}\xrightarrow{u\rightarrow x_+}0.}\]\DIFaddend  \DIFdelbegin \DIFdel{so thatwhen \(X_n\) and \(X\) are both continuous we see that
+Corollary~\ref{cor-two} implies that the CDF of \((M_n-\E[S]-2b\log(2n))/2b\) converges to that of the Type-1 extreme
+value distribution (i.e., Gumbel distribution); i.e., using
+Corollary~\ref{cor-two} and the above }\DIFdelend \DIFaddbegin \DIFadd{For any \(\varepsilon>0\), and sufficiently small, \eqref{eq:conv1}
+implies that }\[\DIFadd{m(u)\bar{G}\{b_{m(u)}-a_{m(u)}\varepsilon\}\rightarrow\tau_\xi(-\varepsilon);\quad m(u)\bar{G}\{b_{m(u)}+a_{m(u)}\varepsilon\}\rightarrow\tau_\xi(\varepsilon).}\] \DIFadd{From \eqref{eq:gpd1}, and monotonicity of \(\bar{G}\), we have, for
+sufficiently large \(u\), }\[\DIFadd{b_{m(u)}-a_{m(u)}\varepsilon<u<b_{m(u)}+a_{m(u)}\varepsilon,}\] \DIFadd{and so }\DIFaddend we have that \DIFdelbegin \[\DIFdel{\sup_{s:s>\nu^2/b}\left|\Pr\left(|M_n-\mu|\le[2bs+2b\log(2n)]\right\}-e^{e^{-s}}\right|=o(1).}\]%DIFAUXCMD
+%DIFDELCMD <  %%%
+\DIFdel{This is one notion of convergence in distribution}\DIFdelend \DIFaddbegin \DIFadd{\(z(u)\rightarrow0\)}\DIFaddend .
+
+\DIFdelbegin \subsection{%DIFDELCMD < \texorpdfstring{\(S\) has a polynomial
+%DIFDELCMD < moment}{S has a polynomial moment}%%%
+}%DIFAUXCMD
+\addtocounter{subsection}{-1}%DIFAUXCMD
+%DIFDELCMD < \label{s-has-a-polynomial-moment}
+%DIFDELCMD < 
+
+%DIFDELCMD < \protect\phantomsection\label{lem:bounds_poly}
+%DIFDELCMD < %%%
+\DIFdel{Suppose \(\bm{y}_1,\dots,\bm{y}_n\) are iid from a density \(f\), and let \(M_n=\max\{s_1,\dots,s_n\}\) where \(s_i=-\log f(\bm{y}_i)\).
+If Assumption~\ref{def-polybounded} is satisfied, then, for \(s>0\) and
+such that \(s>C>0\), }\[\DIFdel{\Pr\left(|M_n-\E[S]|\ge s\right)\le 1-(1-C^p/s^p)^n.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Fix \(x\ge0\) with \(1+\xi x>0\), and choose \(\varepsilon>0\) small
+enough so that eventually }\[\DIFadd{x-\varepsilon\le x+z(u)\le x+\varepsilon}\]\DIFaddend  \DIFdelbegin \DIFdel{Hence, }\[\DIFdel{\sup_{s:s>C}\left|\Pr\big(|M_n-\E[S]|\le(s\cdot n^{1/p})\big)-e^{-s^{-p}}\right|=o(1).}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Now, since \(a_{m(u)}>0\), for \(u=b_{m(u)}+a_{m(u)}z(u)\), we have
+}\[\DIFadd{b_{m(u)}+a_{m(u)}(x-\varepsilon)\le u+a_{m(u)}x\le b_{m(u)}+a_{m(u)}(x+\varepsilon).}\]\DIFaddend  \DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < \begin{proof}
+%DIFDELCMD < %%%
+\DIFdel{By Markov's inequality, }\[\DIFdel{\Pr\left\{|S-\E[S]|\ge s\right\}\le\frac{\E|S|^p}{s^p}\le\frac{C^p}{s^p}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{However, \(\bar{G}\) is decreasing so that }\[\DIFadd{m(u)\bar{G}\{b_{m(u)}+a_{m(u)}(x+\varepsilon)\}\le m(u)\bar{G}\{u+a_{m(u)}x\}\le m(u)\bar{G}\{b_{m(u)}+a_{m(u)}(x-\varepsilon)\}}\]\DIFaddend  \DIFdelbegin \DIFdel{To derive the first stated result,
+again note that }\begin{align*}\DIFdel{\Pr\left\{|M_n-\E[S]|\ge s\right\}}&\DIFdel{=1-\Pr\left\{|M_n-\E[S]|\le s\right\}}\\&\DIFdel{=1-\Pr\left\{|S-\E[S]|\le s\right\}^n}\\&\DIFdel{=1-\left(1-\Pr\left\{|S-\E[S]|\ge s\right\}\right)^n}\\&\DIFdel{\le 1-(1-C^p/s^p)^n.}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{From \eqref{eq:conv1}, the outer-term in the above equation converge
+to \(\tau_\xi(x+\varepsilon)\) and \(\tau_\xi(x-\varepsilon)\),
+respectively. Therefore, since \(\tau_\xi(x)\) is continuous, taking
+\(\varepsilon\rightarrow0\) implies that }\[\DIFadd{m(u)\bar{G}\{u+a_{m(u)}x\}=m(u)\bar{G}\left[b_{m(u)}+a_{m(u)}\{z(u)+x\}\right]\rightarrow\tau_\xi(x).}\]\DIFaddend  \DIFaddbegin \DIFadd{Consequently, for \(\omega(u)=a_{m(u)}\), }\[\DIFadd{\Pr\left\{\frac{X-u}{\omega(u)}>x\mid X>u\right\}=\frac{m(u)\bar{G}\{u+a_{m(u)}x\}}{m(u)\bar{G}(u)}\rightarrow\tau_\xi(x)=1-H_\xi(x).}\]
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{To derive the second stated result, apply the first result
+with
+\(t=sn^{1/p}C>1\), which clearly holds for some \(n\) large enough, to see that }\[\DIFdel{\Pr\left\{|M_n-\E[S]|\ge t\right\}\le 1-\left(1-\frac{C^p}{(Csn^{1/p})^p}\right)^n}\\\DIFdel{=1-\left(1-s^{-p}/n\right)^n.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Given the above convergence, a point-wise version of the stated result
+now follows by the results in Lemma~\ref{lem-GEVconv}.
+}
+
+\DIFadd{The above convergence can be extended to uniform convergence directly.
+Define, }\[\DIFadd{K_u(y)=\operatorname{Pr}\left(\left.\frac{X-u}{\omega(u)}\leq y\right\rvert\,X>u\right).}\]\DIFaddend  \DIFdelbegin \DIFdel{Now, recall that, for \(x\ge0\),
+}\[\DIFdel{\lim_{n\rightarrow\infty}(1-x/n)^n=e^{-x}.}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Clearly, the earlier argument implies, for every \(y\ge 0\),
+\(K_u(y)\longrightarrow H_{\xi}(y)\). However, \(K_u\) and \(H_\xi\)
+are distribution functions and \(H_{\xi}\) is continuous and proper, we
+have }\[\DIFadd{\sup_{y\geq 0}\left|K_u(y)-H_{\xi}(y)\right|\longrightarrow 0}\]\DIFaddend  \DIFdelbegin \DIFdel{Since \(x\mapsto e^{-x}\) is bounded for all \(x\ge0\), it follows
+that }\[\DIFdel{\sup_{s:s>C}\left|\Pr\left\{|M_n-\E[S]|\ge t\right\}-e^{-s^{-p}}\right|=o(1).}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{as claimed.
+}\DIFaddend \end{proof}
+
+
+
+
+
+\end{document}
